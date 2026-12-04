@@ -11,7 +11,7 @@ from . import config, vision
 from .colour import delta_e_hex
 from .dashboard_template import DASHBOARD_TEMPLATE
 
-COMPARISONS = [("close", "Close vs Clear"), ("very_close", "Very close vs Clear")]
+COMPARISONS = [(lvl, f"{config.LEVEL_LABEL[lvl]} vs Clear") for lvl in config.LEVELS[1:]]
 
 
 def latest_responses(path):
@@ -182,36 +182,33 @@ def write_results_md(results, path):
 
 def write_review_sheet(cases, grades, palette, pilot_ids, csv_path, html_path):
     """Review sheet for manual checks. Every manual_check starts as 'pending'."""
-    cols = ["case_id", "pilot", "question", "expected_answer", "cities_2022", "cities_2023",
-            "clear_image", "close_image", "very_close_image", "delta_e_close", "delta_e_very_close",
-            "clear_raw_answer", "clear_status", "clear_grade",
-            "close_raw_answer", "close_status", "close_grade",
-            "very_close_raw_answer", "very_close_status", "very_close_grade",
-            "manual_check", "manual_notes"]
+    levels = config.LEVELS
+    cols = (["case_id", "pilot", "question", "expected_answer", "series_left_bar", "cities_2022", "cities_2023"]
+            + [f"{l}_image" for l in levels]
+            + [f"delta_e_{l}" for l in levels]
+            + [f"{l}_{f}" for l in levels for f in ("raw_answer", "status", "grade")]
+            + ["manual_check", "manual_notes"])
     rel = lambda level, cid: f"../tasks/images/{cid}_{level}.png"  # noqa: E731
+    grade_txt = lambda r: ("correct" if r["correct"] else "incorrect") if r["scored"] else f"unscored ({r['reason']})"  # noqa: E731
     rows = []
     for case in cases:
         cid = case["case_id"]
-        g = {lvl: grades[(cid, lvl)] for lvl in config.LEVELS}
-        grade_txt = lambda r: ("correct" if r["correct"] else "incorrect") if r["scored"] else f"unscored ({r['reason']})"  # noqa: E731
-        rows.append({
+        g = {lvl: grades[(cid, lvl)] for lvl in levels}
+        row = {
             "case_id": cid, "pilot": "yes" if cid in pilot_ids else "no",
             "question": case["question"], "expected_answer": case["expected_answer"],
+            "series_left_bar": case["series_left"],
             "cities_2022": "; ".join(f"{c['name']}={c['p2022']}" for c in case["cities"]),
             "cities_2023": "; ".join(f"{c['name']}={c['p2023']}" for c in case["cities"]),
-            "clear_image": rel("clear", cid), "close_image": rel("close", cid),
-            "very_close_image": rel("very_close", cid),
-            "delta_e_close": f"{palette['close']['measured_delta_e']:.2f}",
-            "delta_e_very_close": f"{palette['very_close']['measured_delta_e']:.2f}",
-            "clear_raw_answer": g["clear"]["raw_answer"], "clear_status": g["clear"]["status"],
-            "clear_grade": grade_txt(g["clear"]),
-            "close_raw_answer": g["close"]["raw_answer"], "close_status": g["close"]["status"],
-            "close_grade": grade_txt(g["close"]),
-            "very_close_raw_answer": g["very_close"]["raw_answer"],
-            "very_close_status": g["very_close"]["status"],
-            "very_close_grade": grade_txt(g["very_close"]),
             "manual_check": "pending", "manual_notes": "",
-        })
+        }
+        for lvl in levels:
+            row[f"{lvl}_image"] = rel(lvl, cid)
+            row[f"delta_e_{lvl}"] = f"{palette[lvl]['measured_delta_e']:.2f}"
+            row[f"{lvl}_raw_answer"] = g[lvl]["raw_answer"]
+            row[f"{lvl}_status"] = g[lvl]["status"]
+            row[f"{lvl}_grade"] = grade_txt(g[lvl])
+        rows.append(row)
     csv_path.parent.mkdir(parents=True, exist_ok=True)
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)
@@ -222,22 +219,23 @@ def write_review_sheet(cases, grades, palette, pilot_ids, csv_path, html_path):
     body = []
     for row in rows:
         imgs = "".join(
-            f'<figure><img src="{esc(row[k])}" alt="{k}"><figcaption>{lvl}</figcaption></figure>'
-            for k, lvl in (("clear_image", "Clear"), ("close_image", "Close"), ("very_close_image", "Very close")))
+            f'<figure><img src="{esc(row[l + "_image"])}" alt="{l}"><figcaption>{config.LEVEL_LABEL[l]}</figcaption></figure>'
+            for l in levels)
+        head_cells = "".join(f"<th>{config.LEVEL_LABEL[l]} (&Delta;E {esc(row['delta_e_' + l])})</th>" for l in levels)
+        raw_cells = "".join(f"<td>{esc(row[l + '_raw_answer'])}</td>" for l in levels)
+        grade_cells = "".join(f"<td>{esc(row[l + '_grade'])}</td>" for l in levels)
         body.append(
             f'<section class="case"><header><h2>{esc(row["case_id"])}</h2>'
             f'<span class="pill">{"pilot" if row["pilot"] == "yes" else "scaled"}</span>'
+            f'<span class="pill">left bar = {esc(row["series_left_bar"])}</span>'
             f'<span class="pill pending">manual check: pending</span></header>'
             f'<p class="q">{esc(row["question"])}</p>'
             f'<p><b>Expected (from source values):</b> {esc(row["expected_answer"])}</p>'
             f'<p class="small"><b>2022:</b> {esc(row["cities_2022"])}<br><b>2023:</b> {esc(row["cities_2023"])}</p>'
             f'<div class="imgs">{imgs}</div>'
-            f'<table><tr><th></th><th>Clear</th><th>Close (&Delta;E {esc(row["delta_e_close"])})</th>'
-            f'<th>Very close (&Delta;E {esc(row["delta_e_very_close"])})</th></tr>'
-            f'<tr><th>Raw answer</th><td>{esc(row["clear_raw_answer"])}</td><td>{esc(row["close_raw_answer"])}</td>'
-            f'<td>{esc(row["very_close_raw_answer"])}</td></tr>'
-            f'<tr><th>Grade</th><td>{esc(row["clear_grade"])}</td><td>{esc(row["close_grade"])}</td>'
-            f'<td>{esc(row["very_close_grade"])}</td></tr></table></section>')
+            f'<table><tr><th></th>{head_cells}</tr>'
+            f'<tr><th>Raw answer</th>{raw_cells}</tr>'
+            f'<tr><th>Grade</th>{grade_cells}</tr></table></section>')
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Review sheet</title>
@@ -249,13 +247,12 @@ h1{{margin:0 0 4px}} .lead{{color:#5b6475;margin:0 0 20px}}
 .pill{{font-size:12px;background:#e8eefc;color:#1f4e8c;padding:3px 10px;border-radius:99px}}
 .pill.pending{{background:#fff4e0;color:#8a5a00}}
 .q{{font-weight:600}} .small{{font-size:13px;color:#4a5263}}
-.imgs{{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}}
+.imgs{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}}
 .imgs img{{width:100%;border-radius:8px;border:1px solid #e2e5eb}} figcaption{{font-size:13px;color:#5b6475;text-align:center}}
 table{{border-collapse:collapse;width:100%;font-size:14px}} th,td{{border-top:1px solid #e6e9ef;padding:8px;text-align:left}}
-@media (max-width:760px){{.imgs{{grid-template-columns:1fr}}}}
 </style></head><body>
 <h1>Manual review sheet</h1>
-<p class="lead">Source values, expected answers, all three chart versions, raw model answers and grader decisions. Verify by hand; every manual check is pending.</p>
+<p class="lead">Source values, expected answers, all colour versions, raw model answers and grader decisions. Verify by hand; every manual check is pending.</p>
 {''.join(body)}
 <footer class="small">Built by Neeraj Kumar</footer>
 </body></html>"""
@@ -275,20 +272,19 @@ def pick_hero(cases, grades):
 
 
 def build_dashboard(cases, grades, results, validation, out_dir):
-    from . import config as cfg
     out_dir.mkdir(parents=True, exist_ok=True)
     hero = pick_hero(cases, grades)
     hero_block = ""
     if hero:
         cards = []
-        for lvl in cfg.LEVELS:
+        for lvl in config.LEVELS:
             g = grades[(hero["case_id"], lvl)]
-            img = cfg.IMAGE_DIR / f"{hero['case_id']}_{lvl}.png"
+            img = config.IMAGE_DIR / f"{hero['case_id']}_{lvl}.png"
             de = "baseline" if lvl == "clear" else f"&Delta;E {results['palette'][lvl]['measured_delta_e']:.1f}"
             badge = ("ok", "Correct") if g["correct"] else ("bad", "Incorrect" if g["scored"] else "Unscored")
             cards.append(
-                f'<figure class="hero-card"><div class="hero-tag">{cfg.LEVEL_LABEL[lvl]} <span>{de}</span></div>'
-                f'<img src="{_b64_png(img)}" alt="{html.escape(cfg.LEVEL_LABEL[lvl])} colour version of the chart">'
+                f'<figure class="hero-card"><div class="hero-tag">{config.LEVEL_LABEL[lvl]} <span>{de}</span></div>'
+                f'<img src="{_b64_png(img)}" alt="{html.escape(config.LEVEL_LABEL[lvl])} colour version of the chart">'
                 f'<figcaption><div><span class="lbl">Verified answer</span>{html.escape(hero["expected_answer"])}</div>'
                 f'<div><span class="lbl">Model answer</span>{html.escape(g["raw_answer"] or "(none)")}</div>'
                 f'<span class="badge {badge[0]}">{badge[1]}</span></figcaption></figure>')
@@ -312,9 +308,18 @@ def build_dashboard(cases, grades, results, validation, out_dir):
         return f"{palette[level]['measured_delta_e']:.2f}"
 
     agg_rows = "".join(
-        f"<tr><td>{cfg.LEVEL_LABEL[l]}</td><td>{de_cell(l)}</td>"
+        f"<tr><td>{config.LEVEL_LABEL[l]}</td><td>{de_cell(l)}</td>"
         f"<td>{stat(lv[l]['accuracy_pct'], '%')}</td><td>{lv[l]['scored']}</td></tr>"
-        for l in cfg.LEVELS)
+        for l in config.LEVELS)
+    kpis = "".join(
+        f'<div class="kpi"><div class="v">{stat(lv[l]["accuracy_pct"], "%")}</div>'
+        f'<div class="k">{config.LEVEL_LABEL[l]} accuracy</div></div>' for l in config.LEVELS)
+    kpis += "".join(
+        f'<div class="kpi"><div class="v">{pp(comp[v]["net_change_pp"])}</div>'
+        f'<div class="k">Net change, {config.LEVEL_LABEL[v].lower()} vs clear</div></div>'
+        for v, _ in COMPARISONS)
+    de_note = ", ".join(f"{config.LEVEL_LABEL[l].lower()} {palette[l]['measured_delta_e']:.1f}"
+                        for l in config.LEVELS[1:])
     pair_rows = "".join(
         f"<tr><td>{label}</td><td>{c['matched_n']}</td><td>{stat(c['clear_accuracy_pct'], '%')}</td>"
         f"<td>{stat(c['variant_accuracy_pct'], '%')}</td><td>{pp(c['net_change_pp'])}</td>"
@@ -329,23 +334,24 @@ def build_dashboard(cases, grades, results, validation, out_dir):
         f"<li><span class='badge {'ok' if ok else 'bad'}'>{'PASS' if ok else 'FAIL'}</span> {html.escape(name)}</li>"
         for name, ok in checks.get("checks", []))
     chart_data = json.dumps({
-        "levels": [cfg.LEVEL_LABEL[l] for l in cfg.LEVELS],
-        "acc": [lv[l]["accuracy_pct"] or 0 for l in cfg.LEVELS],
-        "c2i": [None, comp["close"]["correct_to_incorrect"], comp["very_close"]["correct_to_incorrect"]],
-        "i2c": [None, comp["close"]["incorrect_to_correct"], comp["very_close"]["incorrect_to_correct"]],
+        "levels": [config.LEVEL_LABEL[l] for l in config.LEVELS],
+        "acc": [lv[l]["accuracy_pct"] or 0 for l in config.LEVELS],
+        "c2i": [None] + [comp[v]["correct_to_incorrect"] for v, _ in COMPARISONS],
+        "i2c": [None] + [comp[v]["incorrect_to_correct"] for v, _ in COMPARISONS],
         "pairs": [label for _, label in COMPARISONS],
-        "net": [comp[v]["net_change_pp"] for v, _ in COMPARISONS],
     })
     values = dict(
         hero_id=html.escape(hero_id),
         hero_cards=hero_block,
-        question=html.escape(cfg.QUESTION),
+        question=html.escape(config.QUESTION),
         cases=results["cases_total"],
         model=html.escape(results["run"]["model"]),
         temp=results["run"]["temperature"],
         agg_rows=agg_rows,
         pair_rows=pair_rows,
         exclusions=ex_items,
+        kpis=kpis,
+        de_note=de_note,
         ds_name=html.escape(ds["name"]),
         ds_url=html.escape(ds["url"]),
         ds_date=html.escape(ds["retrieved_date"]),
@@ -357,13 +363,6 @@ def build_dashboard(cases, grades, results, validation, out_dir):
         check_summary=html.escape(checks.get("summary", "not run")),
         chart_data=chart_data,
         generated=html.escape(results["generated_utc"]),
-        clear_acc=stat(lv["clear"]["accuracy_pct"], "%"),
-        close_acc=stat(lv["close"]["accuracy_pct"], "%"),
-        vc_acc=stat(lv["very_close"]["accuracy_pct"], "%"),
-        close_net=pp(comp["close"]["net_change_pp"]),
-        vc_net=pp(comp["very_close"]["net_change_pp"]),
-        close_de=f"{palette['close']['measured_delta_e']:.1f}",
-        vc_de=f"{palette['very_close']['measured_delta_e']:.1f}",
         clear_de=f"{palette['clear']['measured_delta_e']:.1f}",
     )
     page = DASHBOARD_TEMPLATE

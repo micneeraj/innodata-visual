@@ -1,0 +1,24 @@
+Rendering 30 chart images ...
+Generated 10 cases from 753 candidate groups. Exclusions: {'answer_change_below_resolution': 676, 'no_decline_in_group': 43, 'answer_gap_below_resolution': 7, 'tie_in_changes': 16, 'duplicate_display_name': 1}
+Key from GEMINI_API_KEY (environment). Requests to send: 9 (recorded: 21)
+[1/9] VTF-004 close      -> api_error   None
+[2/9] VTF-007 very_close -> api_error   None
+[3/9] VTF-006 very_close -> api_error   None
+[4/9] VTF-006 close      -> api_error   None
+[5/9] VTF-002 clear      -> api_error   None
+[6/9] VTF-010 very_close -> api_error   None
+[7/9] VTF-002 very_close -> api_error   None
+[8/9] VTF-001 very_close -> api_error   None
+[9/9] VTF-009 clear      -> api_error   None
+Running automated checks ...
+Traceback (most recent call last):
+  File "C:\Users\neeraj\Desktop\innodata-visual\run_pipeline.py", line 248, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\neeraj\Desktop\innodata-visual\run_pipeline.py", line 228, in main
+    validation = run_tests()
+                 ^^^^^^^^^^^
+  File "C:\Users\neeraj\Desktop\innodata-visual\run_pipeline.py", line 173, in run_tests
+    name = t.shortDescription() or t.id().split(".")[-1]
+           ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'shortDescription'

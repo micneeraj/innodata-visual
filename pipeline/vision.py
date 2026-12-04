@@ -99,6 +99,7 @@ def prompt_text(question):
 
 def prompt_hash():
     return hashlib.sha256(json.dumps({
+        "design": config.DESIGN_VERSION,
         "prompt": config.ANSWER_PROMPT, "model": config.MODEL_ID,
         "temperature": config.TEMPERATURE, "schema": RESPONSE_SCHEMA,
         "max_tokens": config.MAX_OUTPUT_TOKENS,
@@ -120,7 +121,6 @@ def _build_payload(image_bytes, question):
             "maxOutputTokens": config.MAX_OUTPUT_TOKENS,
             "responseMimeType": "application/json",
             "responseSchema": RESPONSE_SCHEMA,
-            "thinkingConfig": {"thinkingBudget": 0},
         },
     }
 

@@ -1,0 +1,168 @@
+{
+  "generated_utc": "2026-12-04T19:01:40+00:00",
+  "run": {
+    "mode": "replay",
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0,
+    "max_output_tokens": 256,
+    "thinking_config": "not set (Flash-Lite rejects thinkingBudget)",
+    "max_retries": 2,
+    "seed": 20261204,
+    "cases": 10,
+    "generated_utc": "2026-12-04T19:01:40+00:00"
+  },
+  "dataset": {
+    "name": "US Census Bureau, Vintage 2023 city and town population totals (sub-est2023.csv)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/cities/totals/sub-est2023.csv",
+    "retrieved_date": "2026-12-05",
+    "local_snapshot": "data/sub-est2023.csv",
+    "sha256": "493161c5f342e587b10fcbfbfca6768f8b828c80ff9ac2283ef16225ccd653e9",
+    "encoding": "latin-1",
+    "fields_used": [
+      "SUMLEV",
+      "STATE",
+      "PLACE",
+      "NAME",
+      "STNAME",
+      "FUNCSTAT",
+      "POPESTIMATE2022",
+      "POPESTIMATE2023"
+    ],
+    "populations_used": "POPESTIMATE2022, POPESTIMATE2023",
+    "rows_read": 81374,
+    "place_rows_usable": 4781,
+    "load_stats": {
+      "rows_read": 81374,
+      "not_place_level": 61890,
+      "place_rows": 19484,
+      "outside_population_band": 14681,
+      "excluded_nonpositive": 8,
+      "not_active_function_status": 14
+    },
+    "population_band": [
+      5000,
+      500000
+    ],
+    "licence_note": "US Government work; public domain, redistributable."
+  },
+  "palette": {
+    "clear": {
+      "2022": "#1f4e8c",
+      "2023": "#d95f02",
+      "target_delta_e": null,
+      "measured_delta_e": 50.604,
+      "contrast_2022_vs_white": 8.31,
+      "contrast_2023_vs_white": 3.76
+    },
+    "close": {
+      "2022": "#1f4e8c",
+      "2023": "#53507d",
+      "target_delta_e": 12.0,
+      "measured_delta_e": 11.872,
+      "contrast_2022_vs_white": 8.31,
+      "contrast_2023_vs_white": 7.47
+    },
+    "very_close": {
+      "2022": "#1f4e8c",
+      "2023": "#384f87",
+      "target_delta_e": 4.0,
+      "measured_delta_e": 3.966,
+      "contrast_2022_vs_white": 8.31,
+      "contrast_2023_vs_white": 7.97
+    },
+    "extreme": {
+      "2022": "#1f4e8c",
+      "2023": "#2e4e89",
+      "target_delta_e": 2.0,
+      "measured_delta_e": 2.147,
+      "contrast_2022_vs_white": 8.31,
+      "contrast_2023_vs_white": 8.18
+    }
+  },
+  "cases_total": 10,
+  "level_summary": {
+    "clear": {
+      "scored": 10,
+      "correct": 8,
+      "accuracy_pct": 80.0,
+      "status_counts": {
+        "ok": 10
+      }
+    },
+    "close": {
+      "scored": 10,
+      "correct": 6,
+      "accuracy_pct": 60.0,
+      "status_counts": {
+        "ok": 10
+      }
+    },
+    "very_close": {
+      "scored": 10,
+      "correct": 6,
+      "accuracy_pct": 60.0,
+      "status_counts": {
+        "ok": 10
+      }
+    },
+    "extreme": {
+      "scored": 10,
+      "correct": 6,
+      "accuracy_pct": 60.0,
+      "status_counts": {
+        "ok": 10
+      }
+    }
+  },
+  "comparisons": {
+    "close": {
+      "matched_n": 10,
+      "exclusions": {},
+      "clear_correct": 8,
+      "variant_correct": 6,
+      "clear_accuracy_pct": 80.0,
+      "variant_accuracy_pct": 60.0,
+      "net_change_pp": -20.0,
+      "correct_to_incorrect": 2,
+      "incorrect_to_correct": 0,
+      "both_correct": 6,
+      "both_incorrect": 2,
+      "correct_to_incorrect_rate_pct": 25.0,
+      "mcnemar_exact_p": 0.5,
+      "reconciles": true
+    },
+    "very_close": {
+      "matched_n": 10,
+      "exclusions": {},
+      "clear_correct": 8,
+      "variant_correct": 6,
+      "clear_accuracy_pct": 80.0,
+      "variant_accuracy_pct": 60.0,
+      "net_change_pp": -20.0,
+      "correct_to_incorrect": 2,
+      "incorrect_to_correct": 0,
+      "both_correct": 6,
+      "both_incorrect": 2,
+      "correct_to_incorrect_rate_pct": 25.0,
+      "mcnemar_exact_p": 0.5,
+      "reconciles": true
+    },
+    "extreme": {
+      "matched_n": 10,
+      "exclusions": {},
+      "clear_correct": 8,
+      "variant_correct": 6,
+      "clear_accuracy_pct": 80.0,
+      "variant_accuracy_pct": 60.0,
+      "net_change_pp": -20.0,
+      "correct_to_incorrect": 2,
+      "incorrect_to_correct": 0,
+      "both_correct": 6,
+      "both_incorrect": 2,
+      "correct_to_incorrect_rate_pct": 25.0,
+      "mcnemar_exact_p": 0.5,
+      "reconciles": true
+    }
+  }
+}

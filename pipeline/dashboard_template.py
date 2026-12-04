@@ -42,7 +42,7 @@ section{margin-bottom:28px}
 .card h2{margin:0 0 4px;font-size:19px}
 .card .sub{color:var(--muted);margin:0 0 18px;font-size:14px}
 .grid-hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:22px;align-items:start}
-.hero-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hero-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .hero-card{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .hero-tag{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-weight:600;font-size:13px;border-bottom:1px solid var(--line)}
 .hero-tag span{color:var(--brand-2);font-variant-numeric:tabular-nums}
@@ -68,7 +68,7 @@ footer{color:var(--muted);text-align:center;padding:24px 0 40px;font-size:13px}
 code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:13px}
 @media (max-width:900px){
   .grid-hero,.charts,.two-col{grid-template-columns:1fr}
-  .hero-cards{grid-template-columns:1fr}
+  .hero-cards{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 }
 @media (max-width:420px){ .wrap{padding:0 12px} .kpis{grid-template-columns:1fr} }
 </style>
@@ -99,20 +99,14 @@ code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-ra
       <aside>
         <h2>Aggregate results</h2>
         <p class="sub">Matched cases only, see the comparison table below.</p>
-        <div class="kpis">
-          <div class="kpi"><div class="v">@@CLEAR_ACC@@</div><div class="k">Clear accuracy</div></div>
-          <div class="kpi"><div class="v">@@CLOSE_ACC@@</div><div class="k">Close accuracy</div></div>
-          <div class="kpi"><div class="v">@@VC_ACC@@</div><div class="k">Very close accuracy</div></div>
-          <div class="kpi"><div class="v">@@CLOSE_NET@@</div><div class="k">Net change, close vs clear</div></div>
-          <div class="kpi"><div class="v">@@VC_NET@@</div><div class="k">Net change, very close vs clear</div></div>
-        </div>
+        <div class="kpis">@@KPIS@@</div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Level</th><th>&Delta;E (CIEDE2000)</th><th>Accuracy</th><th>Scored</th></tr></thead>
             <tbody>@@AGG_ROWS@@</tbody>
           </table>
         </div>
-        <p class="note">Measured &Delta;E from the clear baseline: close @@CLOSE_DE@@, very close @@VC_DE@@. Clear series pair: @@CLEAR_DE@@ apart.</p>
+        <p class="note">Measured &Delta;E from the clear baseline: @@DE_NOTE@@. Clear series pair: @@CLEAR_DE@@ apart.</p>
         <p class="note"><b>Dataset:</b> @@DS_NAME@@, retrieved @@DS_DATE@@. <a href="@@DS_URL@@">Source file</a>.</p>
       </aside>
     </div>
@@ -144,7 +138,8 @@ code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-ra
         <li><b>Source numbers.</b> Each city's 2022 and 2023 population estimate is read straight from the Census file. Nothing is typed in by hand.</li>
         <li><b>Ground truth by arithmetic.</b> For each group of 4 to 6 similar-sized places, the change is 2023 minus 2022. The expected answer is the city with the most negative change. A model never produces this answer.</li>
         <li><b>Readability rule.</b> Cases are dropped if there is a tie, no decline, duplicate names, or if the gap between the top two declines is below 1.5% of the axis height.</li>
-        <li><b>Colour levels.</b> The 2022 series stays dark blue. The 2023 colour is moved toward it in CIELAB until CIEDE2000 hits the target (close about 12, very close about 4). The measured value is recorded.</li>
+        <li><b>Colour levels.</b> The 2022 series stays dark blue. The 2023 colour is moved toward it in CIELAB until CIEDE2000 hits the target (close about 12, very close about 4, extreme about 2). The measured value is recorded.</li>
+        <li><b>Series order.</b> Which series sits on the left bar is drawn at random for each case with a fixed seed, and stays the same across all colour levels of that case. Position therefore carries no year information; the legend colour is the only cue.</li>
         <li><b>Model protocol.</b> One fresh request per image, image plus question only, JSON output, temperature 0, seeded request order. Up to two retries on transient API errors.</li>
         <li><b>Grading.</b> Normalised string match with explicit aliases. Refusals and unparseable answers count as incorrect. Requests that still fail after retries are excluded and reported.</li>
       </ol>
@@ -171,7 +166,7 @@ Chart.defaults.font.family = '"Segoe UI", system-ui, sans-serif';
 new Chart(document.getElementById('accChart'), {
   type: 'bar',
   data: { labels: DATA.levels, datasets: [{ label: 'Accuracy (%)', data: DATA.acc,
-    backgroundColor: ['#1f4e8c', '#7a6aa8', '#d95f02'], borderRadius: 8 }] },
+    backgroundColor: ['#1f4e8c', '#7a6aa8', '#d95f02', '#2a9d8f'], borderRadius: 8 }] },
   options: { responsive: true, maintainAspectRatio: false,
     plugins: { legend: { display: false }, title: { display: true, text: 'Accuracy by colour level', align: 'start' } },
     scales: { y: { beginAtZero: true, max: 100, grid: { color: grid } }, x: { grid: { display: false } } } }

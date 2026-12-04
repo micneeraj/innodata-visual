@@ -32,8 +32,13 @@ def render_case(case, colour_2023, out_path):
     ax.set_facecolor(config.BACKGROUND)
     ax.grid(axis="y", color=config.GRID_COLOUR, linewidth=1.0, zorder=0)
     ax.set_axisbelow(True)
-    ax.bar(x - width / 2, v22, width, color=config.SERIES_2022, zorder=3)
-    ax.bar(x + width / 2, v23, width, color=colour_2023, zorder=3)
+    # Which series is on the left is fixed per case (case["series_left"]), identical in every colour level.
+    left_is_2022 = case["series_left"] == "2022"
+    left_vals, right_vals = (v22, v23) if left_is_2022 else (v23, v22)
+    left_col, right_col = ((config.SERIES_2022, colour_2023) if left_is_2022
+                           else (colour_2023, config.SERIES_2022))
+    ax.bar(x - width / 2, left_vals, width, color=left_col, zorder=3)
+    ax.bar(x + width / 2, right_vals, width, color=right_col, zorder=3)
 
     ax.set_xticks(x)
     ax.set_xticklabels(names, fontsize=13)

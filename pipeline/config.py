@@ -32,13 +32,15 @@ BACKGROUND = "#ffffff"
 GRID_COLOUR = "#e3e3e3"
 SERIES_2022 = "#1f4e8c"                   # fixed in every level
 SERIES_2023_CLEAR = "#d95f02"
-LEVEL_TARGET_DE = {"close": 12.0, "very_close": 4.0}
-LEVELS = ["clear", "close", "very_close"]
-LEVEL_LABEL = {"clear": "Clear", "close": "Close", "very_close": "Very close"}
+LEVEL_TARGET_DE = {"close": 12.0, "very_close": 4.0, "extreme": 2.0}
+LEVELS = ["clear", "close", "very_close", "extreme"]
+LEVEL_LABEL = {"clear": "Clear", "close": "Close", "very_close": "Very close", "extreme": "Extreme"}
+SERIES_ORDERS = ("2022", "2023")          # which series sits on the left bar; chosen per case
+DESIGN_VERSION = "v2-randomised-series-order"  # part of the cache key; v1 answers are not reused
 
 # Vision model
 PROVIDER = "gemini"
-MODEL_ID = "gemini-3.5-flash"
+MODEL_ID = "gemini-3.1-flash-lite"
 API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL_ID}:generateContent"
 TEMPERATURE = 0
 MAX_OUTPUT_TOKENS = 256

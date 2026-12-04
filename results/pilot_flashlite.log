@@ -1,0 +1,38 @@
+Rendering 30 chart images ...
+Generated 10 cases from 753 candidate groups. Exclusions: {'answer_change_below_resolution': 676, 'no_decline_in_group': 43, 'answer_gap_below_resolution': 7, 'tie_in_changes': 16, 'duplicate_display_name': 1}
+Key from GEMINI_API_KEY (environment). Requests to send: 30 (recorded: 0)
+[1/30] VTF-005 clear      -> ok          'Florence'
+[2/30] VTF-007 clear      -> ok          'Susanville'
+[3/30] VTF-003 close      -> ok          'Moberly'
+[4/30] VTF-003 very_close -> ok          'Moberly'
+[5/30] VTF-005 close      -> ok          'Florence'
+[6/30] VTF-002 close      -> ok          'Mount Pleasant'
+[7/30] VTF-008 close      -> ok          'Crescent'
+[8/30] VTF-010 close      -> ok          'Ionia'
+[9/30] VTF-007 close      -> ok          'Susanville'
+[10/30] VTF-009 close      -> ok          'Tallulah'
+[11/30] VTF-005 very_close -> ok          'Florence'
+[12/30] VTF-004 clear      -> ok          'Twentynine Palms'
+[13/30] VTF-001 close      -> ok          'St. Joseph'
+[14/30] VTF-008 clear      -> ok          'Crescent'
+[15/30] VTF-007 very_close -> ok          'Susanville'
+[16/30] VTF-010 clear      -> ok          'Ionia'
+[17/30] VTF-004 close      -> ok          'Twentynine Palms'
+[18/30] VTF-010 very_close -> ok          'Ionia'
+[19/30] VTF-009 very_close -> ok          'Tallulah'
+[20/30] VTF-009 clear      -> ok          'Tallulah'
+[21/30] VTF-006 very_close -> ok          'Fort Myers Beach'
+[22/30] VTF-006 close      -> ok          'Fort Myers Beach'
+[23/30] VTF-002 clear      -> ok          'Mount Pleasant'
+[24/30] VTF-002 very_close -> ok          'Mount Pleasant'
+[25/30] VTF-003 clear      -> ok          'Moberly'
+[26/30] VTF-001 very_close -> ok          'St. Joseph'
+[27/30] VTF-004 very_close -> ok          'Twentynine Palms'
+[28/30] VTF-001 clear      -> ok          'St. Joseph'
+[29/30] VTF-006 clear      -> ok          'Fort Myers Beach'
+[30/30] VTF-008 very_close -> ok          'Crescent'
+Running automated checks ...
+14 of 14 automated checks passed; run 2026-12-04T18:53:52+00:00
+Done.
+Close vs Clear: n=10 clear=100.0% variant=100.0% net=+0.00pp c2i=0 i2c=0
+Very close vs Clear: n=10 clear=100.0% variant=100.0% net=+0.00pp c2i=0 i2c=0

@@ -34,6 +34,14 @@
       "measured_delta_e": 3.966,
       "contrast_2022_vs_white": 8.31,
       "contrast_2023_vs_white": 7.97
+    },
+    "extreme": {
+      "2022": "#1f4e8c",
+      "2023": "#2e4e89",
+      "target_delta_e": 2.0,
+      "measured_delta_e": 2.147,
+      "contrast_2022_vs_white": 8.31,
+      "contrast_2023_vs_white": 8.18
     }
   },
   "dataset": {
@@ -73,6 +81,7 @@
   "cases_list": [
     {
       "case_id": "VTF-001",
+      "series_left": "2023",
       "question": "Which city had the largest decline from 2022 to 2023?",
       "expected_answer": "St. Joseph",
       "expected_change": -307,
@@ -139,21 +148,25 @@
       "images": {
         "clear": "tasks/images/VTF-001_clear.png",
         "close": "tasks/images/VTF-001_close.png",
-        "very_close": "tasks/images/VTF-001_very_close.png"
+        "very_close": "tasks/images/VTF-001_very_close.png",
+        "extreme": "tasks/images/VTF-001_extreme.png"
       },
       "delta_e": {
         "clear": 50.604,
         "close": 11.872,
-        "very_close": 3.966
+        "very_close": 3.966,
+        "extreme": 2.147
       },
       "colours_2023": {
         "clear": "#d95f02",
         "close": "#53507d",
-        "very_close": "#384f87"
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
       }
     },
     {
       "case_id": "VTF-002",
+      "series_left": "2022",
       "question": "Which city had the largest decline from 2022 to 2023?",
       "expected_answer": "Mount Pleasant",
       "expected_change": -597,
@@ -209,21 +222,25 @@
       "images": {
         "clear": "tasks/images/VTF-002_clear.png",
         "close": "tasks/images/VTF-002_close.png",
-        "very_close": "tasks/images/VTF-002_very_close.png"
+        "very_close": "tasks/images/VTF-002_very_close.png",
+        "extreme": "tasks/images/VTF-002_extreme.png"
       },
       "delta_e": {
         "clear": 50.604,
         "close": 11.872,
-        "very_close": 3.966
+        "very_close": 3.966,
+        "extreme": 2.147
       },
       "colours_2023": {
         "clear": "#d95f02",
         "close": "#53507d",
-        "very_close": "#384f87"
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
       }
     },
     {
       "case_id": "VTF-003",
+      "series_left": "2022",
       "question": "Which city had the largest decline from 2022 to 2023?",
       "expected_answer": "Moberly",
       "expected_change": -482,
@@ -290,21 +307,25 @@
       "images": {
         "clear": "tasks/images/VTF-003_clear.png",
         "close": "tasks/images/VTF-003_close.png",
-        "very_close": "tasks/images/VTF-003_very_close.png"
+        "very_close": "tasks/images/VTF-003_very_close.png",
+        "extreme": "tasks/images/VTF-003_extreme.png"
       },
       "delta_e": {
         "clear": 50.604,
         "close": 11.872,
-        "very_close": 3.966
+        "very_close": 3.966,
+        "extreme": 2.147
       },
       "colours_2023": {
         "clear": "#d95f02",
         "close": "#53507d",
-        "very_close": "#384f87"
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
       }
     },
     {
       "case_id": "VTF-004",
+      "series_left": "2022",
       "question": "Which city had the largest decline from 2022 to 2023?",
       "expected_answer": "Twentynine Palms",
       "expected_change": -1161,
@@ -360,21 +381,25 @@
       "images": {
         "clear": "tasks/images/VTF-004_clear.png",
         "close": "tasks/images/VTF-004_close.png",
-        "very_close": "tasks/images/VTF-004_very_close.png"
+        "very_close": "tasks/images/VTF-004_very_close.png",
+        "extreme": "tasks/images/VTF-004_extreme.png"
       },
       "delta_e": {
         "clear": 50.604,
         "close": 11.872,
-        "very_close": 3.966
+        "very_close": 3.966,
+        "extreme": 2.147
       },
       "colours_2023": {
         "clear": "#d95f02",
         "close": "#53507d",
-        "very_close": "#384f87"
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
       }
     },
     {
       "case_id": "VTF-005",
+      "series_left": "2023",
       "question": "Which city had the largest decline from 2022 to 2023?",
       "expected_answer": "Florence",
       "expected_change": -1187,
@@ -430,21 +455,25 @@
       "images": {
         "clear": "tasks/images/VTF-005_clear.png",
         "close": "tasks/images/VTF-005_close.png",
-        "very_close": "tasks/images/VTF-005_very_close.png"
+        "very_close": "tasks/images/VTF-005_very_close.png",
+        "extreme": "tasks/images/VTF-005_extreme.png"
       },
       "delta_e": {
         "clear": 50.604,
         "close": 11.872,
-        "very_close": 3.966
+        "very_close": 3.966,
+        "extreme": 2.147
       },
       "colours_2023": {
         "clear": "#d95f02",
         "close": "#53507d",
-        "very_close": "#384f87"
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
       }
     },
     {
       "case_id": "VTF-006",
+      "series_left": "2022",
       "question": "Which city had the largest decline from 2022 to 2023?",
       "expected_answer": "Fort Myers Beach",
       "expected_change": -414,
@@ -500,21 +529,25 @@
       "images": {
         "clear": "tasks/images/VTF-006_clear.png",
         "close": "tasks/images/VTF-006_close.png",
-        "very_close": "tasks/images/VTF-006_very_close.png"
+        "very_close": "tasks/images/VTF-006_very_close.png",
+        "extreme": "tasks/images/VTF-006_extreme.png"
       },
       "delta_e": {
         "clear": 50.604,
         "close": 11.872,
-        "very_close": 3.966
+        "very_close": 3.966,
+        "extreme": 2.147
       },
       "colours_2023": {
         "clear": "#d95f02",
         "close": "#53507d",
-        "very_close": "#384f87"
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
       }
     },
     {
       "case_id": "VTF-007",
+      "series_left": "2022",
       "question": "Which city had the largest decline from 2022 to 2023?",
       "expected_answer": "Susanville",
       "expected_change": -1073,
@@ -581,21 +614,25 @@
       "images": {
         "clear": "tasks/images/VTF-007_clear.png",
         "close": "tasks/images/VTF-007_close.png",
-        "very_close": "tasks/images/VTF-007_very_close.png"
+        "very_close": "tasks/images/VTF-007_very_close.png",
+        "extreme": "tasks/images/VTF-007_extreme.png"
       },
       "delta_e": {
         "clear": 50.604,
         "close": 11.872,
-        "very_close": 3.966
+        "very_close": 3.966,
+        "extreme": 2.147
       },
       "colours_2023": {
         "clear": "#d95f02",
         "close": "#53507d",
-        "very_close": "#384f87"
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
       }
     },
     {
       "case_id": "VTF-008",
+      "series_left": "2023",
       "question": "Which city had the largest decline from 2022 to 2023?",
       "expected_answer": "Crescent",
       "expected_change": -407,
@@ -673,21 +710,25 @@
       "images": {
         "clear": "tasks/images/VTF-008_clear.png",
         "close": "tasks/images/VTF-008_close.png",
-        "very_close": "tasks/images/VTF-008_very_close.png"
+        "very_close": "tasks/images/VTF-008_very_close.png",
+        "extreme": "tasks/images/VTF-008_extreme.png"
       },
       "delta_e": {
         "clear": 50.604,
         "close": 11.872,
-        "very_close": 3.966
+        "very_close": 3.966,
+        "extreme": 2.147
       },
       "colours_2023": {
         "clear": "#d95f02",
         "close": "#53507d",
-        "very_close": "#384f87"
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
       }
     },
     {
       "case_id": "VTF-009",
+      "series_left": "2022",
       "question": "Which city had the largest decline from 2022 to 2023?",
       "expected_answer": "Tallulah",
       "expected_change": -157,
@@ -765,21 +806,25 @@
       "images": {
         "clear": "tasks/images/VTF-009_clear.png",
         "close": "tasks/images/VTF-009_close.png",
-        "very_close": "tasks/images/VTF-009_very_close.png"
+        "very_close": "tasks/images/VTF-009_very_close.png",
+        "extreme": "tasks/images/VTF-009_extreme.png"
       },
       "delta_e": {
         "clear": 50.604,
         "close": 11.872,
-        "very_close": 3.966
+        "very_close": 3.966,
+        "extreme": 2.147
       },
       "colours_2023": {
         "clear": "#d95f02",
         "close": "#53507d",
-        "very_close": "#384f87"
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
       }
     },
     {
       "case_id": "VTF-010",
+      "series_left": "2023",
       "question": "Which city had the largest decline from 2022 to 2023?",
       "expected_answer": "Ionia",
       "expected_change": -685,
@@ -857,17 +902,20 @@
       "images": {
         "clear": "tasks/images/VTF-010_clear.png",
         "close": "tasks/images/VTF-010_close.png",
-        "very_close": "tasks/images/VTF-010_very_close.png"
+        "very_close": "tasks/images/VTF-010_very_close.png",
+        "extreme": "tasks/images/VTF-010_extreme.png"
       },
       "delta_e": {
         "clear": 50.604,
         "close": 11.872,
-        "very_close": 3.966
+        "very_close": 3.966,
+        "extreme": 2.147
       },
       "colours_2023": {
         "clear": "#d95f02",
         "close": "#53507d",
-        "very_close": "#384f87"
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
       }
     }
   ]

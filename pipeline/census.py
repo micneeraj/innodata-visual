@@ -165,8 +165,10 @@ def generate_cases(rows, n_cases, seed=config.SEED):
 
 def _make_case(index, group, info):
     answer = group[info["answer_index"]]
+    order_rng = random.Random(f"{config.SEED}-order-{index}")
     return {
         "case_id": f"VTF-{index:03d}",
+        "series_left": order_rng.choice(config.SERIES_ORDERS),
         "question": config.QUESTION,
         "expected_answer": answer["name"],
         "expected_change": info["changes"][info["answer_index"]],

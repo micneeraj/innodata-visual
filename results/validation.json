@@ -1,0 +1,72 @@
+{
+  "summary": "16 of 16 automated checks passed; run 2026-12-04T19:01:40+00:00",
+  "checks": [
+    [
+      "CIEDE2000 agrees with the published Sharma et al. (2005) test pair 1 (dE = 2.0425).",
+      true
+    ],
+    [
+      "Close and very-close palettes reach their target dE; both series keep 3:1 contrast on white.",
+      true
+    ],
+    [
+      "For every case: values match the Census file, the answer is the most negative change, it is unique,",
+      true
+    ],
+    [
+      "The Census snapshot opens and contains every field the pipeline uses.",
+      true
+    ],
+    [
+      "Each case is a different group of cities, and display names are unique inside each case.",
+      true
+    ],
+    [
+      "Transient HTTP errors are retried twice with backoff, then recorded as api_error.",
+      true
+    ],
+    [
+      "'New York city', 'NYC', 'St. Louis' and 'Saint Louis' are graded as the same place.",
+      true
+    ],
+    [
+      "Correct, wrong, refusal and unparseable are scored; API failures are excluded.",
+      true
+    ],
+    [
+      "Safety blocks are refusals; empty, truncated or non-JSON text is unparseable; valid JSON is ok.",
+      true
+    ],
+    [
+      "Transition counts in results.json equal a fresh count from grades.csv.",
+      true
+    ],
+    [
+      "Net change equals (incorrect-to-correct minus correct-to-incorrect) / matched n, and the",
+      true
+    ],
+    [
+      "Re-rendering a case gives pixel-identical output.",
+      true
+    ],
+    [
+      "Clear, close and very-close images have identical size, and every differing pixel sits on a blend between",
+      true
+    ],
+    [
+      "Every colour version of a case shares one left-bar series; only the 2023 colour differs.",
+      true
+    ],
+    [
+      "Each case's left-bar series is recomputed from the seed and both orders occur.",
+      true
+    ],
+    [
+      "`run_pipeline.py --replay --no-tests` completes and rewrites the outputs from recorded responses.",
+      true
+    ]
+  ],
+  "ran": 16,
+  "failures": 0,
+  "errors": 0
+}

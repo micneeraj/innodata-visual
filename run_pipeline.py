@@ -100,12 +100,13 @@ def write_tasks(cases, palette, dataset, exclusions, attempts):
     (config.TASK_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     with open(config.TASK_DIR / "manifest.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["case_id", "question", "expected_answer", "expected_change", "axis_max",
-                    "cities", "clear_image", "close_image", "very_close_image", "seed"])
+        w.writerow(["case_id", "question", "expected_answer", "expected_change", "axis_max", "series_left_bar",
+                    "cities"] + [f"{l}_image" for l in config.LEVELS] + ["seed"])
         for c in cases:
-            w.writerow([c["case_id"], c["question"], c["expected_answer"], c["expected_change"],
-                        c["axis_max"], " | ".join(f"{x['name']} ({x['p2022']}->{x['p2023']})" for x in c["cities"]),
-                        c["images"]["clear"], c["images"]["close"], c["images"]["very_close"], config.SEED])
+            w.writerow([c["case_id"], c["question"], c["expected_answer"], c["expected_change"], c["axis_max"],
+                        c["series_left"],
+                        " | ".join(f"{x['name']} ({x['p2022']}->{x['p2023']})" for x in c["cities"])]
+                       + [c["images"][l] for l in config.LEVELS] + [config.SEED])
 
 
 def run_live(cases, responses_path):
@@ -213,7 +214,7 @@ def main(argv=None):
     report.write_grades_csv(grades, config.RESULTS_DIR / "grades.csv")
     run_info = {"mode": mode, "provider": config.PROVIDER, "model": config.MODEL_ID,
                 "temperature": config.TEMPERATURE, "max_output_tokens": config.MAX_OUTPUT_TOKENS,
-                "thinking_budget": 0, "max_retries": config.MAX_RETRIES,
+                "thinking_config": "not set (Flash-Lite rejects thinkingBudget)", "max_retries": config.MAX_RETRIES,
                 "seed": config.SEED, "cases": len(cases),
                 "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     results = report.build_results(cases, grades, palette, dataset, run_info)

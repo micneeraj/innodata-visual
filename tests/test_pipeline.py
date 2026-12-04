@@ -4,6 +4,7 @@ Run with:  python -m unittest discover -s tests -v
 """
 import csv
 import json
+import random
 import subprocess
 import sys
 import tempfile
@@ -70,8 +71,9 @@ class ColourMathTests(unittest.TestCase):
             self.assertEqual(palette[level]["2022"], config.SERIES_2022)
         for level, p in palette.items():
             self.assertGreaterEqual(min(p["contrast_2022_vs_white"], p["contrast_2023_vs_white"]), 3.0, level)
-        self.assertGreater(palette["clear"]["measured_delta_e"], palette["close"]["measured_delta_e"])
-        self.assertGreater(palette["close"]["measured_delta_e"], palette["very_close"]["measured_delta_e"])
+        des = [palette[l]["measured_delta_e"] for l in config.LEVELS]
+        self.assertEqual(des, sorted(des, reverse=True), "levels must step down in colour distance")
+        self.assertLessEqual(abs(palette["extreme"]["measured_delta_e"] - 2.0), 0.75)
 
 
 class GradingTests(unittest.TestCase):
@@ -176,6 +178,26 @@ class DatasetAndCaseTests(unittest.TestCase):
             keys.add(key)
 
 
+class SeriesOrderTests(unittest.TestCase):
+    def test_series_order_is_seeded_and_varies_across_cases(self):
+        """Each case's left-bar series is recomputed from the seed and both orders occur."""
+        m = _load_manifest()
+        orders = []
+        for index, case in enumerate(m["cases_list"], start=1):
+            expected = random.Random(f"{config.SEED}-order-{index}").choice(config.SERIES_ORDERS)
+            self.assertEqual(case["series_left"], expected, case["case_id"])
+            orders.append(case["series_left"])
+        self.assertEqual(set(orders), set(config.SERIES_ORDERS), "both left-bar orders must appear")
+
+    def test_series_order_is_identical_across_colour_levels(self):
+        """Every colour version of a case shares one left-bar series; only the 2023 colour differs."""
+        m = _load_manifest()
+        for case in m["cases_list"]:
+            self.assertIn(case["series_left"], config.SERIES_ORDERS)
+            self.assertEqual(set(case["images"]), set(config.LEVELS), case["case_id"])
+            self.assertEqual(set(case["delta_e"]), set(config.LEVELS), case["case_id"])
+
+
 class RenderInvarianceTests(unittest.TestCase):
     def test_variants_differ_only_in_series_colour(self):
         """Clear, close and very-close images have identical size, and every differing pixel sits on a blend between
@@ -185,7 +207,7 @@ class RenderInvarianceTests(unittest.TestCase):
         bases = [_rgb(config.BACKGROUND), _rgb(config.GRID_COLOUR), _rgb(config.SERIES_2022)]
         for case in m["cases_list"]:
             base_img = np.asarray(Image.open(config.ROOT / case["images"]["clear"]).convert("RGB"), dtype=float)
-            for level in ("close", "very_close"):
+            for level in config.LEVELS[1:]:
                 img = np.asarray(Image.open(config.ROOT / case["images"][level]).convert("RGB"), dtype=float)
                 self.assertEqual(base_img.shape, img.shape, f"{case['case_id']} {level}: size")
                 diff = np.any(base_img != img, axis=2)

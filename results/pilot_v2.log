@@ -1,0 +1,49 @@
+Rendering 40 chart images ...
+Generated 10 cases from 753 candidate groups. Exclusions: {'answer_change_below_resolution': 676, 'no_decline_in_group': 43, 'answer_gap_below_resolution': 7, 'tie_in_changes': 16, 'duplicate_display_name': 1}
+Key from GEMINI_API_KEY (environment). Requests to send: 40 (recorded: 0)
+[1/40] VTF-004 extreme    -> ok          'Twentynine Palms'
+[2/40] VTF-009 close      -> ok          'Tallulah'
+[3/40] VTF-005 clear      -> ok          'Florence'
+[4/40] VTF-003 clear      -> ok          'Moberly'
+[5/40] VTF-001 close      -> ok          'Bulverde'
+[6/40] VTF-007 clear      -> ok          'Susanville'
+[7/40] VTF-007 extreme    -> ok          'Susanville'
+[8/40] VTF-009 clear      -> ok          'Tallulah'
+[9/40] VTF-002 extreme    -> ok          'Mount Pleasant'
+[10/40] VTF-010 extreme    -> ok          'Castle Pines'
+[11/40] VTF-006 close      -> ok          'Fort Myers Beach'
+[12/40] VTF-002 clear      -> ok          'Mount Pleasant'
+[13/40] VTF-003 close      -> ok          'Moberly'
+[14/40] VTF-008 close      -> ok          'None'
+[15/40] VTF-001 extreme    -> ok          'Bulverde'
+[16/40] VTF-005 extreme    -> ok          'Millbrae'
+[17/40] VTF-004 very_close -> ok          'Twentynine Palms'
+[18/40] VTF-007 very_close -> ok          'Susanville'
+[19/40] VTF-010 close      -> ok          'Castle Pines'
+[20/40] VTF-004 clear      -> ok          'Twentynine Palms'
+[21/40] VTF-008 very_close -> ok          'Tequesta'
+[22/40] VTF-007 close      -> ok          'Susanville'
+[23/40] VTF-005 very_close -> ok          'Millbrae'
+[24/40] VTF-001 very_close -> ok          'Bulverde'
+[25/40] VTF-008 clear      -> ok          'Crescent'
+[26/40] VTF-009 very_close -> ok          'Tallulah'
+[27/40] VTF-010 very_close -> ok          'Castle Pines'
+[28/40] VTF-003 very_close -> ok          'Moberly'
+[29/40] VTF-006 clear      -> ok          'Fort Myers Beach'
+[30/40] VTF-005 close      -> ok          'Millbrae'
+[31/40] VTF-010 clear      -> ok          'Castle Pines'
+[32/40] VTF-006 extreme    -> ok          'Fort Myers Beach'
+[33/40] VTF-009 extreme    -> ok          'Tallulah'
+[34/40] VTF-002 very_close -> ok          'Mount Pleasant'
+[35/40] VTF-003 extreme    -> ok          'Moberly'
+[36/40] VTF-004 close      -> ok          'Twentynine Palms'
+[37/40] VTF-002 close      -> ok          'Mount Pleasant'
+[38/40] VTF-006 very_close -> ok          'Fort Myers Beach'
+[39/40] VTF-001 clear      -> ok          'Bulverde'
+[40/40] VTF-008 extreme    -> ok          'Tequesta'
+Running automated checks ...
+16 of 16 automated checks passed; run 2026-12-04T19:01:40+00:00
+Done.
+Close vs Clear: n=10 clear=80.0% variant=60.0% net=-20.00pp c2i=2 i2c=0
+Very close vs Clear: n=10 clear=80.0% variant=60.0% net=-20.00pp c2i=2 i2c=0
+Extreme vs Clear: n=10 clear=80.0% variant=60.0% net=-20.00pp c2i=2 i2c=0

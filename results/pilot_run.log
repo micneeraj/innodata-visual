@@ -1,0 +1,33 @@
+Rendering 30 chart images ...
+Generated 10 cases from 753 candidate groups. Exclusions: {'answer_change_below_resolution': 676, 'no_decline_in_group': 43, 'answer_gap_below_resolution': 7, 'tie_in_changes': 16, 'duplicate_display_name': 1}
+Key from GEMINI_API_KEY (environment). Requests to send: 16 (recorded: 14)
+[1/16] VTF-006 very_close -> api_error   None
+[2/16] VTF-007 very_close -> api_error   None
+[3/16] VTF-004 very_close -> ok          'Twentynine Palms'
+[4/16] VTF-009 very_close -> ok          'Tallulah'
+[5/16] VTF-006 close      -> api_error   None
+[6/16] VTF-009 clear      -> api_error   None
+[7/16] VTF-002 clear      -> api_error   None
+[8/16] VTF-002 very_close -> api_error   None
+[9/16] VTF-001 very_close -> api_error   None
+[10/16] VTF-008 very_close -> ok          'Crescent'
+[11/16] VTF-006 clear      -> ok          'Fort Myers Beach'
+[12/16] VTF-010 clear      -> ok          'Ionia'
+[13/16] VTF-003 clear      -> ok          'Moberly'
+[14/16] VTF-004 close      -> api_error   None
+[15/16] VTF-010 very_close -> api_error   None
+[16/16] VTF-001 clear      -> ok          'St. Joseph'
+Running automated checks ...
+Traceback (most recent call last):
+  File "C:\Users\neeraj\Desktop\innodata-visual\run_pipeline.py", line 248, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\neeraj\Desktop\innodata-visual\run_pipeline.py", line 228, in main
+    validation = run_tests()
+                 ^^^^^^^^^^^
+  File "C:\Users\neeraj\Desktop\innodata-visual\run_pipeline.py", line 159, in run_tests
+    suite = loader.discover(str(ROOT / "tests"), pattern="test_*.py", top_level_dir=str(ROOT))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\neeraj\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 308, in discover
+    raise ImportError('Start directory is not importable: %r' % start_dir)
+ImportError: Start directory is not importable: 'C:\\Users\\neeraj\\Desktop\\innodata-visual\\tests'
