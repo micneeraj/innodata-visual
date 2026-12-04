@@ -130,6 +130,17 @@ code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-ra
     <ul class="plain" style="margin-top:6px">@@EXCLUSIONS@@</ul>
   </section>
 
+  <section class="card">
+    <h2>Accuracy by series order</h2>
+    <p class="sub">Left bar = which series sits on the left. "Wrong = years reversed" counts wrong answers that name the city with the largest increase, which is what the answer would be if the two years were swapped.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Level</th><th>Left bar</th><th>Scored</th><th>Correct</th><th>Accuracy</th><th>Wrong</th><th>Wrong = years reversed</th></tr></thead>
+        <tbody>@@ORDER_ROWS@@</tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="two-col">
     <div class="card">
       <h2>Methodology</h2>

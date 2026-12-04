@@ -44,7 +44,12 @@ def grade_all(cases, responses):
                 attempts = rec.get("attempts", 0)
                 http = rec.get("http_status")
             g = vision.grade(case["expected_answer"], status, answer)
+            rev = reversed_answer(case)
+            reversed_match = bool(g["scored"] and not g["correct"] and answer is not None
+                                  and vision.normalise_name(answer) == vision.normalise_name(rev))
             rows[(case["case_id"], level)] = {
+                "series_left": case["series_left"], "reversed_answer": rev,
+                "reversed_match": reversed_match,
                 "case_id": case["case_id"], "level": level, "status": status,
                 "raw_answer": answer if answer is not None else "",
                 "raw_text": raw, "finish_reason": finish or "", "attempts": attempts,
@@ -104,6 +109,32 @@ def comparison(cases, grades, variant):
     }
 
 
+def reversed_answer(case):
+    """Answer if the two years were swapped. Swapping 2022 and 2023 negates every change, so the largest
+    decline after the swap is the city with the most positive original change (2023 minus 2022). If no
+    city grew, this is still the least-negative change, because the swap is what defines the answer."""
+    return max(((c["change"], c["name"]) for c in case["cities"]))[1]
+
+
+def order_breakdown(cases, grades):
+    """Accuracy and wrong-answer counts by colour level and left-bar series order."""
+    out = {}
+    for lvl in config.LEVELS:
+        out[lvl] = {}
+        for order in config.SERIES_ORDERS:
+            rows = [grades[(c["case_id"], lvl)] for c in cases if c["series_left"] == order]
+            sc = [r for r in rows if r["scored"]]
+            correct = sum(1 for r in sc if r["correct"])
+            wrong = [r for r in sc if not r["correct"]]
+            out[lvl][order] = {
+                "cases": len(rows), "scored": len(sc), "correct": correct,
+                "accuracy_pct": round(100 * correct / len(sc), 2) if sc else None,
+                "wrong": len(wrong),
+                "wrong_matching_reversed": sum(1 for r in wrong if r["reversed_match"]),
+            }
+    return out
+
+
 def level_summary(cases, grades):
     out = {}
     for level in config.LEVELS:
@@ -119,8 +150,9 @@ def level_summary(cases, grades):
 
 
 def write_grades_csv(grades, path):
-    cols = ["case_id", "level", "status", "raw_answer", "expected", "scored",
-            "correct", "reason", "finish_reason", "attempts", "http_status", "raw_text"]
+    cols = ["case_id", "level", "series_left", "status", "raw_answer", "expected", "scored",
+            "correct", "reason", "reversed_answer", "reversed_match", "finish_reason", "attempts",
+            "http_status", "raw_text"]
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)
@@ -142,6 +174,7 @@ def build_results(cases, grades, palette, dataset, run_info):
         "cases_total": len(cases),
         "level_summary": levels,
         "comparisons": comps,
+        "order_breakdown": order_breakdown(cases, grades),
     }
 
 
@@ -173,6 +206,15 @@ def write_results_md(results, path):
         lines.append(f"| {label} | {c['matched_n']} | {c['clear_accuracy_pct']}% | {c['variant_accuracy_pct']}% | "
                      f"{c['net_change_pp']:+.2f} | {c['correct_to_incorrect']} | {c['incorrect_to_correct']} | "
                      f"{rate} | {c['mcnemar_exact_p']} |")
+    lines += ["", "## By series order (left bar)", "",
+              "| Level | Left bar | Scored | Correct | Accuracy | Wrong | Wrong = years-reversed answer |",
+              "|---|---|---|---|---|---|---|"]
+    for lvl in config.LEVELS:
+        for order in config.SERIES_ORDERS:
+            b = results["order_breakdown"][lvl][order]
+            acc = f"{b['accuracy_pct']:.1f}%" if b["accuracy_pct"] is not None else "n/a"
+            lines.append(f"| {config.LEVEL_LABEL[lvl]} | {order} | {b['scored']} | {b['correct']} | {acc} | "
+                         f"{b['wrong']} | {b['wrong_matching_reversed']} |")
     lines += ["", "Exclusions per comparison:", ""]
     for variant, label in COMPARISONS:
         ex = results["comparisons"][variant]["exclusions"]
@@ -340,7 +382,14 @@ def build_dashboard(cases, grades, results, validation, out_dir):
         "i2c": [None] + [comp[v]["incorrect_to_correct"] for v, _ in COMPARISONS],
         "pairs": [label for _, label in COMPARISONS],
     })
+    ob = results["order_breakdown"]
+    order_rows = "".join(
+        f"<tr><td>{config.LEVEL_LABEL[l]}</td><td>{order}</td><td>{ob[l][order]['scored']}</td>"
+        f"<td>{ob[l][order]['correct']}</td><td>{stat(ob[l][order]['accuracy_pct'], '%')}</td>"
+        f"<td>{ob[l][order]['wrong']}</td><td>{ob[l][order]['wrong_matching_reversed']}</td></tr>"
+        for l in config.LEVELS for order in config.SERIES_ORDERS)
     values = dict(
+        order_rows=order_rows,
         hero_id=html.escape(hero_id),
         hero_cards=hero_block,
         question=html.escape(config.QUESTION),

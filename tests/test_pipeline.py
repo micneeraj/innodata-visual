@@ -272,6 +272,32 @@ class ReconciliationTests(unittest.TestCase):
             self.assertEqual(i2c, c["incorrect_to_correct"], variant)
 
 
+class BreakdownTests(unittest.TestCase):
+    def test_reversed_answer_is_largest_change(self):
+        """The years-reversed answer is the city with the largest change; it differs from the expected answer."""
+        m = _load_manifest()
+        for case in m["cases_list"]:
+            rev = report.reversed_answer(case)
+            # after swapping the years every change flips sign; the largest decline then is argmin(-change)
+            swapped = {c["name"]: -c["change"] for c in case["cities"]}
+            self.assertEqual(rev, min(swapped, key=swapped.get), case["case_id"])
+            top = max(case["cities"], key=lambda c: c["change"])["name"]
+            self.assertEqual(rev, top, case["case_id"])
+            self.assertNotEqual(rev, case["expected_answer"], case["case_id"])
+
+    def test_order_breakdown_reconciles_with_level_totals(self):
+        """Left-bar split adds back to each level's totals, and reversed matches never exceed wrong answers."""
+        res = _load_results()
+        for lvl in config.LEVELS:
+            ls = res["level_summary"][lvl]
+            parts = res["order_breakdown"][lvl]
+            self.assertEqual(sum(parts[o]["scored"] for o in config.SERIES_ORDERS), ls["scored"], lvl)
+            self.assertEqual(sum(parts[o]["correct"] for o in config.SERIES_ORDERS), ls["correct"], lvl)
+            for o in config.SERIES_ORDERS:
+                self.assertLessEqual(parts[o]["wrong_matching_reversed"], parts[o]["wrong"], (lvl, o))
+                self.assertEqual(parts[o]["wrong"], parts[o]["scored"] - parts[o]["correct"], (lvl, o))
+
+
 class SmokeTest(unittest.TestCase):
     def test_replay_mode_rebuilds_outputs_without_api_calls(self):
         """`run_pipeline.py --replay --no-tests` completes and rewrites the outputs from recorded responses."""
