@@ -78,7 +78,7 @@ code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-ra
     <h1>Does a smaller colour gap make a vision model misread a chart?</h1>
     <p class="lead">Which city had the largest decline from 2022 to 2023? Same data, same question, same layout. Only the colour of the 2023 bars changes, and each level is measured in CIEDE2000.</p>
     <div class="strip">
-      <span>10 paired cases</span>
+      <span>60 paired cases</span>
       <span>Model: gemini-3.1-flash-lite</span>
       <span>Temperature 0</span>
       <span>Source: US Census Bureau</span>
@@ -97,11 +97,11 @@ code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-ra
       <aside>
         <h2>Aggregate results</h2>
         <p class="sub">Matched cases only, see the comparison table below.</p>
-        <div class="kpis"><div class="kpi"><div class="v">80.0%</div><div class="k">Clear accuracy</div></div><div class="kpi"><div class="v">60.0%</div><div class="k">Close accuracy</div></div><div class="kpi"><div class="v">60.0%</div><div class="k">Very close accuracy</div></div><div class="kpi"><div class="v">60.0%</div><div class="k">Extreme accuracy</div></div><div class="kpi"><div class="v">-20.0 pp</div><div class="k">Net change, close vs clear</div></div><div class="kpi"><div class="v">-20.0 pp</div><div class="k">Net change, very close vs clear</div></div><div class="kpi"><div class="v">-20.0 pp</div><div class="k">Net change, extreme vs clear</div></div></div>
+        <div class="kpis"><div class="kpi"><div class="v">75.0%</div><div class="k">Clear accuracy</div></div><div class="kpi"><div class="v">62.5%</div><div class="k">Close accuracy</div></div><div class="kpi"><div class="v">60.0%</div><div class="k">Very close accuracy</div></div><div class="kpi"><div class="v">56.0%</div><div class="k">Extreme accuracy</div></div><div class="kpi"><div class="v">-15.8 pp</div><div class="k">Net change, close vs clear</div></div><div class="kpi"><div class="v">-23.5 pp</div><div class="k">Net change, very close vs clear</div></div><div class="kpi"><div class="v">-17.6 pp</div><div class="k">Net change, extreme vs clear</div></div></div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Level</th><th>&Delta;E (CIEDE2000)</th><th>Accuracy</th><th>Scored</th></tr></thead>
-            <tbody><tr><td>Clear</td><td>&mdash;</td><td>80.0%</td><td>10</td></tr><tr><td>Close</td><td>11.87</td><td>60.0%</td><td>10</td></tr><tr><td>Very close</td><td>3.97</td><td>60.0%</td><td>10</td></tr><tr><td>Extreme</td><td>2.15</td><td>60.0%</td><td>10</td></tr></tbody>
+            <tbody><tr><td>Clear</td><td>&mdash;</td><td>75.0%</td><td>32</td></tr><tr><td>Close</td><td>11.87</td><td>62.5%</td><td>32</td></tr><tr><td>Very close</td><td>3.97</td><td>60.0%</td><td>30</td></tr><tr><td>Extreme</td><td>2.15</td><td>56.0%</td><td>25</td></tr></tbody>
           </table>
         </div>
         <p class="note">Measured &Delta;E from the clear baseline: close 11.9, very close 4.0, extreme 2.1. Clear series pair: 50.6 apart.</p>
@@ -117,7 +117,7 @@ code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-ra
       <table>
         <thead><tr><th>Comparison</th><th>Matched n</th><th>Clear</th><th>Variant</th><th>Net change</th>
           <th>Correct to incorrect</th><th>Incorrect to correct</th><th>C-to-I rate</th><th>McNemar p</th></tr></thead>
-        <tbody><tr><td>Close vs Clear</td><td>10</td><td>80.0%</td><td>60.0%</td><td>-20.0 pp</td><td>2</td><td>0</td><td>25.0%</td><td>0.5</td></tr><tr><td>Very close vs Clear</td><td>10</td><td>80.0%</td><td>60.0%</td><td>-20.0 pp</td><td>2</td><td>0</td><td>25.0%</td><td>0.5</td></tr><tr><td>Extreme vs Clear</td><td>10</td><td>80.0%</td><td>60.0%</td><td>-20.0 pp</td><td>2</td><td>0</td><td>25.0%</td><td>0.5</td></tr></tbody>
+        <tbody><tr><td>Close vs Clear</td><td>19</td><td>79.0%</td><td>63.2%</td><td>-15.8 pp</td><td>3</td><td>0</td><td>20.0%</td><td>0.25</td></tr><tr><td>Very close vs Clear</td><td>17</td><td>76.5%</td><td>52.9%</td><td>-23.5 pp</td><td>4</td><td>0</td><td>30.8%</td><td>0.125</td></tr><tr><td>Extreme vs Clear</td><td>17</td><td>70.6%</td><td>52.9%</td><td>-17.6 pp</td><td>3</td><td>0</td><td>25.0%</td><td>0.25</td></tr></tbody>
       </table>
     </div>
     <div class="charts" style="margin-top:22px">
@@ -125,7 +125,19 @@ code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-ra
       <div class="chart-box"><canvas id="transChart" aria-label="Transition counts"></canvas></div>
     </div>
     <p class="note"><b>Exclusions:</b></p>
-    <ul class="plain" style="margin-top:6px"><li><b>Close vs Clear:</b> none</li><li><b>Very close vs Clear:</b> none</li><li><b>Extreme vs Clear:</b> none</li></ul>
+    <ul class="plain" style="margin-top:6px"><li><b>Close vs Clear:</b> {&quot;clear: not_run&quot;: 27, &quot;close: not_run&quot;: 28, &quot;clear: api_error&quot;: 1}</li><li><b>Very close vs Clear:</b> {&quot;clear: not_run&quot;: 27, &quot;very_close: not_run&quot;: 30, &quot;clear: api_error&quot;: 1}</li><li><b>Extreme vs Clear:</b> {&quot;clear: not_run&quot;: 27, &quot;extreme: not_run&quot;: 35, &quot;clear: api_error&quot;: 1}</li></ul>
+  </section>
+
+  <section class="card">
+    <h2>Accuracy by series order</h2>
+    <p class="note"><b>PARTIAL RUN:</b> this breakdown uses 10 of 60 cases with a final answer at every level.</p>
+    <p class="sub">Left bar = which series sits on the left. "Wrong = years reversed" counts wrong answers that name the city with the largest increase, which is what the answer would be if the two years were swapped.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Level</th><th>Left bar</th><th>Scored</th><th>Correct</th><th>Accuracy</th><th>Wrong</th><th>Wrong = years reversed</th></tr></thead>
+        <tbody><tr><td>Clear</td><td>2022</td><td>6</td><td>6</td><td>100.0%</td><td>0</td><td>0</td></tr><tr><td>Clear</td><td>2023</td><td>4</td><td>2</td><td>50.0%</td><td>2</td><td>2</td></tr><tr><td>Close</td><td>2022</td><td>6</td><td>6</td><td>100.0%</td><td>0</td><td>0</td></tr><tr><td>Close</td><td>2023</td><td>4</td><td>0</td><td>0.0%</td><td>4</td><td>3</td></tr><tr><td>Very close</td><td>2022</td><td>6</td><td>6</td><td>100.0%</td><td>0</td><td>0</td></tr><tr><td>Very close</td><td>2023</td><td>4</td><td>0</td><td>0.0%</td><td>4</td><td>4</td></tr><tr><td>Extreme</td><td>2022</td><td>6</td><td>6</td><td>100.0%</td><td>0</td><td>0</td></tr><tr><td>Extreme</td><td>2023</td><td>4</td><td>0</td><td>0.0%</td><td>4</td><td>4</td></tr></tbody>
+      </table>
+    </div>
   </section>
 
   <section class="two-col">
@@ -144,10 +156,10 @@ code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-ra
     </div>
     <div class="card">
       <h2>Validation</h2>
-      <p class="sub">16 of 16 automated checks passed; run 2026-12-04T19:01:40+00:00</p>
-      <ul class="plain" style="list-style:none;padding-left:0"><li><span class='badge ok'>PASS</span> CIEDE2000 agrees with the published Sharma et al. (2005) test pair 1 (dE = 2.0425).</li><li><span class='badge ok'>PASS</span> Close and very-close palettes reach their target dE; both series keep 3:1 contrast on white.</li><li><span class='badge ok'>PASS</span> For every case: values match the Census file, the answer is the most negative change, it is unique,</li><li><span class='badge ok'>PASS</span> The Census snapshot opens and contains every field the pipeline uses.</li><li><span class='badge ok'>PASS</span> Each case is a different group of cities, and display names are unique inside each case.</li><li><span class='badge ok'>PASS</span> Transient HTTP errors are retried twice with backoff, then recorded as api_error.</li><li><span class='badge ok'>PASS</span> &#x27;New York city&#x27;, &#x27;NYC&#x27;, &#x27;St. Louis&#x27; and &#x27;Saint Louis&#x27; are graded as the same place.</li><li><span class='badge ok'>PASS</span> Correct, wrong, refusal and unparseable are scored; API failures are excluded.</li><li><span class='badge ok'>PASS</span> Safety blocks are refusals; empty, truncated or non-JSON text is unparseable; valid JSON is ok.</li><li><span class='badge ok'>PASS</span> Transition counts in results.json equal a fresh count from grades.csv.</li><li><span class='badge ok'>PASS</span> Net change equals (incorrect-to-correct minus correct-to-incorrect) / matched n, and the</li><li><span class='badge ok'>PASS</span> Re-rendering a case gives pixel-identical output.</li><li><span class='badge ok'>PASS</span> Clear, close and very-close images have identical size, and every differing pixel sits on a blend between</li><li><span class='badge ok'>PASS</span> Every colour version of a case shares one left-bar series; only the 2023 colour differs.</li><li><span class='badge ok'>PASS</span> Each case&#x27;s left-bar series is recomputed from the seed and both orders occur.</li><li><span class='badge ok'>PASS</span> `run_pipeline.py --replay --no-tests` completes and rewrites the outputs from recorded responses.</li></ul>
+      <p class="sub">18 of 18 automated checks passed; run 2026-12-04T19:29:14+00:00</p>
+      <ul class="plain" style="list-style:none;padding-left:0"><li><span class='badge ok'>PASS</span> Left-bar split equals a fresh recount from grades.csv over complete cases; reversed matches never exceed wrong answers.</li><li><span class='badge ok'>PASS</span> The years-reversed answer is the city with the largest change; it differs from the expected answer.</li><li><span class='badge ok'>PASS</span> CIEDE2000 agrees with the published Sharma et al. (2005) test pair 1 (dE = 2.0425).</li><li><span class='badge ok'>PASS</span> Close and very-close palettes reach their target dE; both series keep 3:1 contrast on white.</li><li><span class='badge ok'>PASS</span> For every case: values match the Census file, the answer is the most negative change, it is unique,</li><li><span class='badge ok'>PASS</span> The Census snapshot opens and contains every field the pipeline uses.</li><li><span class='badge ok'>PASS</span> Each case is a different group of cities, and display names are unique inside each case.</li><li><span class='badge ok'>PASS</span> Transient HTTP errors are retried twice with backoff, then recorded as api_error.</li><li><span class='badge ok'>PASS</span> &#x27;New York city&#x27;, &#x27;NYC&#x27;, &#x27;St. Louis&#x27; and &#x27;Saint Louis&#x27; are graded as the same place.</li><li><span class='badge ok'>PASS</span> Correct, wrong, refusal and unparseable are scored; API failures are excluded.</li><li><span class='badge ok'>PASS</span> Safety blocks are refusals; empty, truncated or non-JSON text is unparseable; valid JSON is ok.</li><li><span class='badge ok'>PASS</span> Transition counts in results.json equal a fresh count from grades.csv.</li><li><span class='badge ok'>PASS</span> Net change equals (incorrect-to-correct minus correct-to-incorrect) / matched n, and the</li><li><span class='badge ok'>PASS</span> Re-rendering a case gives pixel-identical output.</li><li><span class='badge ok'>PASS</span> Clear, close and very-close images have identical size, and every differing pixel sits on a blend between</li><li><span class='badge ok'>PASS</span> Every colour version of a case shares one left-bar series; only the 2023 colour differs.</li><li><span class='badge ok'>PASS</span> Each case&#x27;s left-bar series is recomputed from the seed and both orders occur.</li><li><span class='badge ok'>PASS</span> `run_pipeline.py --replay --no-tests` completes and rewrites the outputs from recorded responses.</li></ul>
       <p class="note">Dataset: 81374 rows read, 4781 usable place rows. Snapshot SHA-256 <code>493161c5f342e587b10fcbfbfca6768f8b828c80ff9ac2283ef16225ccd653e9</code>. Fields used: SUMLEV, STATE, PLACE, NAME, STNAME, FUNCSTAT, POPESTIMATE2022, POPESTIMATE2023.</p>
-      <p class="note">Generated 2026-12-04T19:01:11+00:00.</p>
+      <p class="note">Generated 2026-12-04T19:29:26+00:00.</p>
     </div>
   </section>
 </main>
@@ -155,7 +167,7 @@ code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-ra
 <footer class="wrap">Built by Neeraj Kumar</footer>
 
 <script>
-const DATA = {"levels": ["Clear", "Close", "Very close", "Extreme"], "acc": [80.0, 60.0, 60.0, 60.0], "c2i": [null, 2, 2, 2], "i2c": [null, 0, 0, 0], "pairs": ["Close vs Clear", "Very close vs Clear", "Extreme vs Clear"]};
+const DATA = {"levels": ["Clear", "Close", "Very close", "Extreme"], "acc": [75.0, 62.5, 60.0, 56.0], "c2i": [null, 3, 4, 3], "i2c": [null, 0, 0, 0], "pairs": ["Close vs Clear", "Very close vs Clear", "Extreme vs Clear"]};
 const css = getComputedStyle(document.documentElement);
 const ink = css.getPropertyValue('--ink').trim() || '#151b2b';
 const grid = 'rgba(128,134,150,0.18)';

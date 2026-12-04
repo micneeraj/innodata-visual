@@ -163,6 +163,8 @@ def write_grades_csv(grades, path):
 
 def build_results(cases, grades, palette, dataset, run_info):
     comps = {variant: comparison(cases, grades, variant) for variant, _ in COMPARISONS}
+    complete = [c for c in cases if all(grades[(c["case_id"], l)]["status"] not in ("not_run", "api_error")
+                                        for l in config.LEVELS)]
     levels = level_summary(cases, grades)
     for c in comps.values():
         assert c["reconciles"], "transition counts do not reconcile with net change"
@@ -174,7 +176,9 @@ def build_results(cases, grades, palette, dataset, run_info):
         "cases_total": len(cases),
         "level_summary": levels,
         "comparisons": comps,
-        "order_breakdown": order_breakdown(cases, grades),
+        "order_breakdown": order_breakdown(complete, grades),
+        "complete_cases": len(complete),
+        "run_is_partial": len(complete) < len(cases),
     }
 
 
@@ -184,8 +188,12 @@ def write_results(results, path):
 
 
 def write_results_md(results, path):
-    lines = ["# Results", "", f"Cases: {results['cases_total']}  |  Model: `{results['run']['model']}`  |  "
-             f"Temperature: {results['run']['temperature']}", ""]
+    lines = ["# Results", ""]
+    if results["run_is_partial"]:
+        lines += [f"**PARTIAL RUN:** {results['complete_cases']} of {results['cases_total']} cases have a final "
+                  "answer at every level. All figures below cover only the answers recorded so far.", ""]
+    lines += [f"Cases: {results['cases_total']}  |  Model: `{results['run']['model']}`  |  "
+              f"Temperature: {results['run']['temperature']}", ""]
     lines += ["## Per level", "", "| Level | Delta E (CIEDE2000) | Scored | Correct | Accuracy |",
               "|---|---|---|---|---|"]
     for lvl in config.LEVELS:
@@ -206,7 +214,9 @@ def write_results_md(results, path):
         lines.append(f"| {label} | {c['matched_n']} | {c['clear_accuracy_pct']}% | {c['variant_accuracy_pct']}% | "
                      f"{c['net_change_pp']:+.2f} | {c['correct_to_incorrect']} | {c['incorrect_to_correct']} | "
                      f"{rate} | {c['mcnemar_exact_p']} |")
-    lines += ["", "## By series order (left bar)", "",
+    partial_note = (f" PARTIAL RUN: breakdown uses {results['complete_cases']} of {results['cases_total']} "
+                    "cases with a final answer at every level.") if results["run_is_partial"] else ""
+    lines += ["", "## By series order (left bar)" + (" (partial)" if results["run_is_partial"] else ""), "", partial_note.strip(), "",
               "| Level | Left bar | Scored | Correct | Accuracy | Wrong | Wrong = years-reversed answer |",
               "|---|---|---|---|---|---|---|"]
     for lvl in config.LEVELS:
@@ -383,6 +393,8 @@ def build_dashboard(cases, grades, results, validation, out_dir):
         "pairs": [label for _, label in COMPARISONS],
     })
     ob = results["order_breakdown"]
+    partial_banner = (f'<p class="note"><b>PARTIAL RUN:</b> this breakdown uses {results["complete_cases"]} of '
+                      f'{results["cases_total"]} cases with a final answer at every level.</p>') if results["run_is_partial"] else ""
     order_rows = "".join(
         f"<tr><td>{config.LEVEL_LABEL[l]}</td><td>{order}</td><td>{ob[l][order]['scored']}</td>"
         f"<td>{ob[l][order]['correct']}</td><td>{stat(ob[l][order]['accuracy_pct'], '%')}</td>"
@@ -390,6 +402,7 @@ def build_dashboard(cases, grades, results, validation, out_dir):
         for l in config.LEVELS for order in config.SERIES_ORDERS)
     values = dict(
         order_rows=order_rows,
+        partial_banner=partial_banner,
         hero_id=html.escape(hero_id),
         hero_cards=hero_block,
         question=html.escape(config.QUESTION),

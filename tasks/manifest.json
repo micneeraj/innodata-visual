@@ -1,14 +1,14 @@
 {
   "seed": 20261204,
   "question": "Which city had the largest decline from 2022 to 2023?",
-  "cases": 10,
-  "candidate_attempts": 753,
+  "cases": 60,
+  "candidate_attempts": 2691,
   "exclusions": {
-    "answer_change_below_resolution": 676,
-    "no_decline_in_group": 43,
-    "answer_gap_below_resolution": 7,
-    "tie_in_changes": 16,
-    "duplicate_display_name": 1
+    "answer_change_below_resolution": 2370,
+    "no_decline_in_group": 170,
+    "answer_gap_below_resolution": 29,
+    "tie_in_changes": 58,
+    "duplicate_display_name": 4
   },
   "palette": {
     "clear": {
@@ -904,6 +904,4377 @@
         "close": "tasks/images/VTF-010_close.png",
         "very_close": "tasks/images/VTF-010_very_close.png",
         "extreme": "tasks/images/VTF-010_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-011",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Fort Myers Beach",
+      "expected_change": -414,
+      "answer_gap_people": 362,
+      "axis_max": 6600,
+      "group_size": 5,
+      "cities": [
+        {
+          "name": "Fort Myers Beach",
+          "state": "Florida",
+          "state_code": "12",
+          "place_code": "24150",
+          "raw_name": "Fort Myers Beach town",
+          "p2022": 5665,
+          "p2023": 5251,
+          "change": -414,
+          "source_csv_line": 5155
+        },
+        {
+          "name": "Bartonville",
+          "state": "Illinois",
+          "state_code": "17",
+          "place_code": "04039",
+          "raw_name": "Bartonville village",
+          "p2022": 5804,
+          "p2023": 5779,
+          "change": -25,
+          "source_csv_line": 8020
+        },
+        {
+          "name": "Buckhannon",
+          "state": "West Virginia",
+          "state_code": "54",
+          "place_code": "11188",
+          "raw_name": "Buckhannon city",
+          "p2022": 5107,
+          "p2023": 5055,
+          "change": -52,
+          "source_csv_line": 76584
+        },
+        {
+          "name": "Collegeville",
+          "state": "Pennsylvania",
+          "state_code": "42",
+          "place_code": "15192",
+          "raw_name": "Collegeville borough",
+          "p2022": 5327,
+          "p2023": 5351,
+          "change": 24,
+          "source_csv_line": 61549
+        },
+        {
+          "name": "Eaton Rapids",
+          "state": "Michigan",
+          "state_code": "26",
+          "place_code": "24540",
+          "raw_name": "Eaton Rapids city",
+          "p2022": 5180,
+          "p2023": 5165,
+          "change": -15,
+          "source_csv_line": 29000
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-011_clear.png",
+        "close": "tasks/images/VTF-011_close.png",
+        "very_close": "tasks/images/VTF-011_very_close.png",
+        "extreme": "tasks/images/VTF-011_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-012",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Corcoran",
+      "expected_change": -837,
+      "answer_gap_people": 676,
+      "axis_max": 30000,
+      "group_size": 5,
+      "cities": [
+        {
+          "name": "Fairhope",
+          "state": "Alabama",
+          "state_code": "01",
+          "place_code": "25240",
+          "raw_name": "Fairhope city",
+          "p2022": 23866,
+          "p2023": 24974,
+          "change": 1108,
+          "source_csv_line": 140
+        },
+        {
+          "name": "Elmira",
+          "state": "New York",
+          "state_code": "36",
+          "place_code": "24229",
+          "raw_name": "Elmira city",
+          "p2022": 26136,
+          "p2023": 26176,
+          "change": 40,
+          "source_csv_line": 46334
+        },
+        {
+          "name": "Big Spring",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "08236",
+          "raw_name": "Big Spring city",
+          "p2022": 22534,
+          "p2023": 22373,
+          "change": -161,
+          "source_csv_line": 71195
+        },
+        {
+          "name": "Tarpon Springs",
+          "state": "Florida",
+          "state_code": "12",
+          "place_code": "71150",
+          "raw_name": "Tarpon Springs city",
+          "p2022": 25871,
+          "p2023": 25872,
+          "change": 1,
+          "source_csv_line": 5412
+        },
+        {
+          "name": "Corcoran",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "16224",
+          "raw_name": "Corcoran city",
+          "p2022": 22881,
+          "p2023": 22044,
+          "change": -837,
+          "source_csv_line": 2946
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-012_clear.png",
+        "close": "tasks/images/VTF-012_close.png",
+        "very_close": "tasks/images/VTF-012_very_close.png",
+        "extreme": "tasks/images/VTF-012_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-013",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Twentynine Palms",
+      "expected_change": -1161,
+      "answer_gap_people": 785,
+      "axis_max": 42000,
+      "group_size": 5,
+      "cities": [
+        {
+          "name": "La Verne",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "40830",
+          "raw_name": "La Verne city",
+          "p2022": 30274,
+          "p2023": 29898,
+          "change": -376,
+          "source_csv_line": 3078
+        },
+        {
+          "name": "Huntley",
+          "state": "Illinois",
+          "state_code": "17",
+          "place_code": "36750",
+          "raw_name": "Huntley village",
+          "p2022": 28124,
+          "p2023": 28269,
+          "change": 145,
+          "source_csv_line": 8501
+        },
+        {
+          "name": "Syracuse",
+          "state": "Utah",
+          "state_code": "49",
+          "place_code": "74810",
+          "raw_name": "Syracuse city",
+          "p2022": 35538,
+          "p2023": 37022,
+          "change": 1484,
+          "source_csv_line": 74451
+        },
+        {
+          "name": "Twentynine Palms",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "80994",
+          "raw_name": "Twentynine Palms city",
+          "p2022": 29895,
+          "p2023": 28734,
+          "change": -1161,
+          "source_csv_line": 3298
+        },
+        {
+          "name": "Rochester",
+          "state": "New Hampshire",
+          "state_code": "33",
+          "place_code": "65140",
+          "raw_name": "Rochester city",
+          "p2022": 33126,
+          "p2023": 33519,
+          "change": 393,
+          "source_csv_line": 44008
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-013_clear.png",
+        "close": "tasks/images/VTF-013_close.png",
+        "very_close": "tasks/images/VTF-013_very_close.png",
+        "extreme": "tasks/images/VTF-013_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-014",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Calipatria",
+      "expected_change": -261,
+      "answer_gap_people": 233,
+      "axis_max": 9600,
+      "group_size": 5,
+      "cities": [
+        {
+          "name": "New Cumberland",
+          "state": "Pennsylvania",
+          "state_code": "42",
+          "place_code": "53464",
+          "raw_name": "New Cumberland borough",
+          "p2022": 7575,
+          "p2023": 7547,
+          "change": -28,
+          "source_csv_line": 61989
+        },
+        {
+          "name": "Calipatria",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "09878",
+          "raw_name": "Calipatria city",
+          "p2022": 6449,
+          "p2023": 6188,
+          "change": -261,
+          "source_csv_line": 2913
+        },
+        {
+          "name": "Strasburg",
+          "state": "Virginia",
+          "state_code": "51",
+          "place_code": "76000",
+          "raw_name": "Strasburg town",
+          "p2022": 7214,
+          "p2023": 7260,
+          "change": 46,
+          "source_csv_line": 75422
+        },
+        {
+          "name": "Perryville",
+          "state": "Missouri",
+          "state_code": "29",
+          "place_code": "57116",
+          "raw_name": "Perryville city",
+          "p2022": 8497,
+          "p2023": 8506,
+          "change": 9,
+          "source_csv_line": 39469
+        },
+        {
+          "name": "Kill Devil Hills",
+          "state": "North Carolina",
+          "state_code": "37",
+          "place_code": "35720",
+          "raw_name": "Kill Devil Hills town",
+          "p2022": 7803,
+          "p2023": 7778,
+          "change": -25,
+          "source_csv_line": 49820
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-014_clear.png",
+        "close": "tasks/images/VTF-014_close.png",
+        "very_close": "tasks/images/VTF-014_very_close.png",
+        "extreme": "tasks/images/VTF-014_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-015",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Twentynine Palms",
+      "expected_change": -1161,
+      "answer_gap_people": 1037,
+      "axis_max": 47000,
+      "group_size": 4,
+      "cities": [
+        {
+          "name": "Midlothian",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "48096",
+          "raw_name": "Midlothian city",
+          "p2022": 38676,
+          "p2023": 41352,
+          "change": 2676,
+          "source_csv_line": 71802
+        },
+        {
+          "name": "Twentynine Palms",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "80994",
+          "raw_name": "Twentynine Palms city",
+          "p2022": 29895,
+          "p2023": 28734,
+          "change": -1161,
+          "source_csv_line": 3298
+        },
+        {
+          "name": "Leawood",
+          "state": "Kansas",
+          "state_code": "20",
+          "place_code": "39075",
+          "raw_name": "Leawood city",
+          "p2022": 33713,
+          "p2023": 33980,
+          "change": 267,
+          "source_csv_line": 21569
+        },
+        {
+          "name": "Texarkana",
+          "state": "Arkansas",
+          "state_code": "05",
+          "place_code": "68810",
+          "raw_name": "Texarkana city",
+          "p2022": 29347,
+          "p2023": 29223,
+          "change": -124,
+          "source_csv_line": 2129
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-015_clear.png",
+        "close": "tasks/images/VTF-015_close.png",
+        "very_close": "tasks/images/VTF-015_very_close.png",
+        "extreme": "tasks/images/VTF-015_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-016",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Bee Cave",
+      "expected_change": -239,
+      "answer_gap_people": 215,
+      "axis_max": 12000,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Wood-Ridge",
+          "state": "New Jersey",
+          "state_code": "34",
+          "place_code": "82570",
+          "raw_name": "Wood-Ridge borough",
+          "p2022": 10140,
+          "p2023": 10197,
+          "change": 57,
+          "source_csv_line": 44635
+        },
+        {
+          "name": "Hailey",
+          "state": "Idaho",
+          "state_code": "16",
+          "place_code": "34390",
+          "raw_name": "Hailey city",
+          "p2022": 9658,
+          "p2023": 9824,
+          "change": 166,
+          "source_csv_line": 7534
+        },
+        {
+          "name": "Bee Cave",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "07156",
+          "raw_name": "Bee Cave city",
+          "p2022": 8860,
+          "p2023": 8621,
+          "change": -239,
+          "source_csv_line": 71178
+        },
+        {
+          "name": "Burlington",
+          "state": "Washington",
+          "state_code": "53",
+          "place_code": "08920",
+          "raw_name": "Burlington city",
+          "p2022": 9755,
+          "p2023": 10358,
+          "change": 603,
+          "source_csv_line": 75932
+        },
+        {
+          "name": "Mayfield",
+          "state": "Kentucky",
+          "state_code": "21",
+          "place_code": "50898",
+          "raw_name": "Mayfield city",
+          "p2022": 9737,
+          "p2023": 9713,
+          "change": -24,
+          "source_csv_line": 25635
+        },
+        {
+          "name": "Winfield",
+          "state": "Illinois",
+          "state_code": "17",
+          "place_code": "82400",
+          "raw_name": "Winfield village",
+          "p2022": 10053,
+          "p2023": 10054,
+          "change": 1,
+          "source_csv_line": 9223
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-016_clear.png",
+        "close": "tasks/images/VTF-016_close.png",
+        "very_close": "tasks/images/VTF-016_very_close.png",
+        "extreme": "tasks/images/VTF-016_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-017",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Mount Pleasant",
+      "expected_change": -597,
+      "answer_gap_people": 484,
+      "axis_max": 13000,
+      "group_size": 4,
+      "cities": [
+        {
+          "name": "East Grand Forks",
+          "state": "Minnesota",
+          "state_code": "27",
+          "place_code": "17612",
+          "raw_name": "East Grand Forks city",
+          "p2022": 9042,
+          "p2023": 8929,
+          "change": -113,
+          "source_csv_line": 32773
+        },
+        {
+          "name": "Mount Pleasant",
+          "state": "Iowa",
+          "state_code": "19",
+          "place_code": "54705",
+          "raw_name": "Mount Pleasant city",
+          "p2022": 9178,
+          "p2023": 8581,
+          "change": -597,
+          "source_csv_line": 19691
+        },
+        {
+          "name": "Waynesboro",
+          "state": "Pennsylvania",
+          "state_code": "42",
+          "place_code": "81824",
+          "raw_name": "Waynesboro borough",
+          "p2022": 11032,
+          "p2023": 11067,
+          "change": 35,
+          "source_csv_line": 62312
+        },
+        {
+          "name": "Highland Heights",
+          "state": "Ohio",
+          "state_code": "39",
+          "place_code": "35252",
+          "raw_name": "Highland Heights city",
+          "p2022": 8562,
+          "p2023": 8537,
+          "change": -25,
+          "source_csv_line": 54189
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-017_clear.png",
+        "close": "tasks/images/VTF-017_close.png",
+        "very_close": "tasks/images/VTF-017_very_close.png",
+        "extreme": "tasks/images/VTF-017_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-018",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Corcoran",
+      "expected_change": -837,
+      "answer_gap_people": 773,
+      "axis_max": 32000,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Corcoran",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "16224",
+          "raw_name": "Corcoran city",
+          "p2022": 22881,
+          "p2023": 22044,
+          "change": -837,
+          "source_csv_line": 2946
+        },
+        {
+          "name": "Fate",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "25572",
+          "raw_name": "Fate city",
+          "p2022": 22808,
+          "p2023": 24626,
+          "change": 1818,
+          "source_csv_line": 71457
+        },
+        {
+          "name": "Pearl",
+          "state": "Mississippi",
+          "state_code": "28",
+          "place_code": "55760",
+          "raw_name": "Pearl city",
+          "p2022": 27671,
+          "p2023": 28117,
+          "change": 446,
+          "source_csv_line": 38209
+        },
+        {
+          "name": "Lafayette",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "39122",
+          "raw_name": "Lafayette city",
+          "p2022": 25112,
+          "p2023": 25048,
+          "change": -64,
+          "source_csv_line": 3059
+        },
+        {
+          "name": "Wadsworth",
+          "state": "Ohio",
+          "state_code": "39",
+          "place_code": "80304",
+          "raw_name": "Wadsworth city",
+          "p2022": 24530,
+          "p2023": 24709,
+          "change": 179,
+          "source_csv_line": 54682
+        },
+        {
+          "name": "Hudson",
+          "state": "Ohio",
+          "state_code": "39",
+          "place_code": "36651",
+          "raw_name": "Hudson city",
+          "p2022": 22915,
+          "p2023": 22968,
+          "change": 53,
+          "source_csv_line": 54205
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-018_clear.png",
+        "close": "tasks/images/VTF-018_close.png",
+        "very_close": "tasks/images/VTF-018_very_close.png",
+        "extreme": "tasks/images/VTF-018_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-019",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Wetumpka",
+      "expected_change": -141,
+      "answer_gap_people": 148,
+      "axis_max": 8400,
+      "group_size": 5,
+      "cities": [
+        {
+          "name": "Twin Lakes",
+          "state": "Wisconsin",
+          "state_code": "55",
+          "place_code": "81250",
+          "raw_name": "Twin Lakes village",
+          "p2022": 6355,
+          "p2023": 6362,
+          "change": 7,
+          "source_csv_line": 77673
+        },
+        {
+          "name": "Colusa",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "14946",
+          "raw_name": "Colusa city",
+          "p2022": 6451,
+          "p2023": 6527,
+          "change": 76,
+          "source_csv_line": 2942
+        },
+        {
+          "name": "Wetumpka",
+          "state": "Alabama",
+          "state_code": "01",
+          "place_code": "81720",
+          "raw_name": "Wetumpka city",
+          "p2022": 7359,
+          "p2023": 7218,
+          "change": -141,
+          "source_csv_line": 455
+        },
+        {
+          "name": "Lyman",
+          "state": "South Carolina",
+          "state_code": "45",
+          "place_code": "43315",
+          "raw_name": "Lyman town",
+          "p2022": 6504,
+          "p2023": 6709,
+          "change": 205,
+          "source_csv_line": 67351
+        },
+        {
+          "name": "Palmyra",
+          "state": "New Jersey",
+          "state_code": "34",
+          "place_code": "55800",
+          "raw_name": "Palmyra borough",
+          "p2022": 7463,
+          "p2023": 7489,
+          "change": 26,
+          "source_csv_line": 44525
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-019_clear.png",
+        "close": "tasks/images/VTF-019_close.png",
+        "very_close": "tasks/images/VTF-019_very_close.png",
+        "extreme": "tasks/images/VTF-019_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-020",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "McRae-Helena",
+      "expected_change": -1471,
+      "answer_gap_people": 1456,
+      "axis_max": 7500,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Kingston",
+          "state": "Tennessee",
+          "state_code": "47",
+          "place_code": "39620",
+          "raw_name": "Kingston city",
+          "p2022": 6118,
+          "p2023": 6218,
+          "change": 100,
+          "source_csv_line": 70330
+        },
+        {
+          "name": "Carver",
+          "state": "Minnesota",
+          "state_code": "27",
+          "place_code": "10144",
+          "raw_name": "Carver city",
+          "p2022": 6394,
+          "p2023": 6613,
+          "change": 219,
+          "source_csv_line": 32674
+        },
+        {
+          "name": "Goddard",
+          "state": "Kansas",
+          "state_code": "20",
+          "place_code": "26725",
+          "raw_name": "Goddard city",
+          "p2022": 5556,
+          "p2023": 5708,
+          "change": 152,
+          "source_csv_line": 21470
+        },
+        {
+          "name": "Belding",
+          "state": "Michigan",
+          "state_code": "26",
+          "place_code": "06900",
+          "raw_name": "Belding city",
+          "p2022": 5970,
+          "p2023": 5972,
+          "change": 2,
+          "source_csv_line": 28893
+        },
+        {
+          "name": "Hartford",
+          "state": "Indiana",
+          "state_code": "18",
+          "place_code": "32242",
+          "raw_name": "Hartford City city",
+          "p2022": 5989,
+          "p2023": 5974,
+          "change": -15,
+          "source_csv_line": 15523
+        },
+        {
+          "name": "McRae-Helena",
+          "state": "Georgia",
+          "state_code": "13",
+          "place_code": "49100",
+          "raw_name": "McRae-Helena city",
+          "p2022": 6230,
+          "p2023": 4759,
+          "change": -1471,
+          "source_csv_line": 6302
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-020_clear.png",
+        "close": "tasks/images/VTF-020_close.png",
+        "very_close": "tasks/images/VTF-020_very_close.png",
+        "extreme": "tasks/images/VTF-020_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-021",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "McRae-Helena",
+      "expected_change": -1471,
+      "answer_gap_people": 1471,
+      "axis_max": 9000,
+      "group_size": 4,
+      "cities": [
+        {
+          "name": "Walkertown",
+          "state": "North Carolina",
+          "state_code": "37",
+          "place_code": "70660",
+          "raw_name": "Walkertown town",
+          "p2022": 5872,
+          "p2023": 5950,
+          "change": 78,
+          "source_csv_line": 50082
+        },
+        {
+          "name": "Brighton",
+          "state": "Michigan",
+          "state_code": "26",
+          "place_code": "10620",
+          "raw_name": "Brighton city",
+          "p2022": 7537,
+          "p2023": 7958,
+          "change": 421,
+          "source_csv_line": 28916
+        },
+        {
+          "name": "Ridley Park",
+          "state": "Pennsylvania",
+          "state_code": "42",
+          "place_code": "64832",
+          "raw_name": "Ridley Park borough",
+          "p2022": 7216,
+          "p2023": 7216,
+          "change": 0,
+          "source_csv_line": 62117
+        },
+        {
+          "name": "McRae-Helena",
+          "state": "Georgia",
+          "state_code": "13",
+          "place_code": "49100",
+          "raw_name": "McRae-Helena city",
+          "p2022": 6230,
+          "p2023": 4759,
+          "change": -1471,
+          "source_csv_line": 6302
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-021_clear.png",
+        "close": "tasks/images/VTF-021_close.png",
+        "very_close": "tasks/images/VTF-021_very_close.png",
+        "extreme": "tasks/images/VTF-021_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-022",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "California",
+      "expected_change": -1378,
+      "answer_gap_people": 1126,
+      "axis_max": 22000,
+      "group_size": 4,
+      "cities": [
+        {
+          "name": "Dickson",
+          "state": "Tennessee",
+          "state_code": "47",
+          "place_code": "20620",
+          "raw_name": "Dickson city",
+          "p2022": 16326,
+          "p2023": 16744,
+          "change": 418,
+          "source_csv_line": 70252
+        },
+        {
+          "name": "Albany",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "00674",
+          "raw_name": "Albany city",
+          "p2022": 19349,
+          "p2023": 19097,
+          "change": -252,
+          "source_csv_line": 2859
+        },
+        {
+          "name": "Tenafly",
+          "state": "New Jersey",
+          "state_code": "34",
+          "place_code": "72420",
+          "raw_name": "Tenafly borough",
+          "p2022": 15189,
+          "p2023": 15178,
+          "change": -11,
+          "source_csv_line": 44601
+        },
+        {
+          "name": "California",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "09780",
+          "raw_name": "California City city",
+          "p2022": 15180,
+          "p2023": 13802,
+          "change": -1378,
+          "source_csv_line": 2911
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-022_clear.png",
+        "close": "tasks/images/VTF-022_close.png",
+        "very_close": "tasks/images/VTF-022_very_close.png",
+        "extreme": "tasks/images/VTF-022_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-023",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Florence",
+      "expected_change": -1187,
+      "answer_gap_people": 1279,
+      "axis_max": 34000,
+      "group_size": 5,
+      "cities": [
+        {
+          "name": "Rosemount",
+          "state": "Minnesota",
+          "state_code": "27",
+          "place_code": "55726",
+          "raw_name": "Rosemount city",
+          "p2022": 27070,
+          "p2023": 27590,
+          "change": 520,
+          "source_csv_line": 33217
+        },
+        {
+          "name": "Eagle Pass",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "21892",
+          "raw_name": "Eagle Pass city",
+          "p2022": 28174,
+          "p2023": 28282,
+          "change": 108,
+          "source_csv_line": 71408
+        },
+        {
+          "name": "Florence",
+          "state": "Arizona",
+          "state_code": "04",
+          "place_code": "23760",
+          "raw_name": "Florence town",
+          "p2022": 25478,
+          "p2023": 24291,
+          "change": -1187,
+          "source_csv_line": 1488
+        },
+        {
+          "name": "Neenah",
+          "state": "Wisconsin",
+          "state_code": "55",
+          "place_code": "55750",
+          "raw_name": "Neenah city",
+          "p2022": 27361,
+          "p2023": 27453,
+          "change": 92,
+          "source_csv_line": 77497
+        },
+        {
+          "name": "Pooler",
+          "state": "Georgia",
+          "state_code": "13",
+          "place_code": "62104",
+          "raw_name": "Pooler city",
+          "p2022": 28740,
+          "p2023": 29544,
+          "change": 804,
+          "source_csv_line": 6384
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-023_clear.png",
+        "close": "tasks/images/VTF-023_close.png",
+        "very_close": "tasks/images/VTF-023_very_close.png",
+        "extreme": "tasks/images/VTF-023_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-024",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Susanville",
+      "expected_change": -1073,
+      "answer_gap_people": 1073,
+      "axis_max": 17000,
+      "group_size": 5,
+      "cities": [
+        {
+          "name": "Hutchinson",
+          "state": "Minnesota",
+          "state_code": "27",
+          "place_code": "30644",
+          "raw_name": "Hutchinson city",
+          "p2022": 14685,
+          "p2023": 14701,
+          "change": 16,
+          "source_csv_line": 32933
+        },
+        {
+          "name": "Gloucester",
+          "state": "New Jersey",
+          "state_code": "34",
+          "place_code": "26820",
+          "raw_name": "Gloucester City city",
+          "p2022": 11461,
+          "p2023": 11507,
+          "change": 46,
+          "source_csv_line": 44418
+        },
+        {
+          "name": "Clayton",
+          "state": "Ohio",
+          "state_code": "39",
+          "place_code": "15644",
+          "raw_name": "Clayton city",
+          "p2022": 13222,
+          "p2023": 13222,
+          "change": 0,
+          "source_csv_line": 54005
+        },
+        {
+          "name": "Bound Brook",
+          "state": "New Jersey",
+          "state_code": "34",
+          "place_code": "06790",
+          "raw_name": "Bound Brook borough",
+          "p2022": 11955,
+          "p2023": 12371,
+          "change": 416,
+          "source_csv_line": 44347
+        },
+        {
+          "name": "Susanville",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "77364",
+          "raw_name": "Susanville city",
+          "p2022": 13762,
+          "p2023": 12689,
+          "change": -1073,
+          "source_csv_line": 3281
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-024_clear.png",
+        "close": "tasks/images/VTF-024_close.png",
+        "very_close": "tasks/images/VTF-024_very_close.png",
+        "extreme": "tasks/images/VTF-024_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-025",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Bee Cave",
+      "expected_change": -239,
+      "answer_gap_people": 233,
+      "axis_max": 12000,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Newberry",
+          "state": "Florida",
+          "state_code": "12",
+          "place_code": "48200",
+          "raw_name": "Newberry city",
+          "p2022": 7849,
+          "p2023": 8010,
+          "change": 161,
+          "source_csv_line": 5301
+        },
+        {
+          "name": "Berwick",
+          "state": "Pennsylvania",
+          "state_code": "42",
+          "place_code": "05888",
+          "raw_name": "Berwick borough",
+          "p2022": 10267,
+          "p2023": 10261,
+          "change": -6,
+          "source_csv_line": 61439
+        },
+        {
+          "name": "Bee Cave",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "07156",
+          "raw_name": "Bee Cave city",
+          "p2022": 8860,
+          "p2023": 8621,
+          "change": -239,
+          "source_csv_line": 71178
+        },
+        {
+          "name": "Excelsior Springs",
+          "state": "Missouri",
+          "state_code": "29",
+          "place_code": "23086",
+          "raw_name": "Excelsior Springs city",
+          "p2022": 10578,
+          "p2023": 10612,
+          "change": 34,
+          "source_csv_line": 39068
+        },
+        {
+          "name": "Elsmere",
+          "state": "Kentucky",
+          "state_code": "21",
+          "place_code": "24778",
+          "raw_name": "Elsmere city",
+          "p2022": 9147,
+          "p2023": 9147,
+          "change": 0,
+          "source_csv_line": 25506
+        },
+        {
+          "name": "Hermantown",
+          "state": "Minnesota",
+          "state_code": "27",
+          "place_code": "28682",
+          "raw_name": "Hermantown city",
+          "p2022": 10126,
+          "p2023": 10202,
+          "change": 76,
+          "source_csv_line": 32910
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-025_clear.png",
+        "close": "tasks/images/VTF-025_close.png",
+        "very_close": "tasks/images/VTF-025_very_close.png",
+        "extreme": "tasks/images/VTF-025_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-026",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Ionia",
+      "expected_change": -685,
+      "answer_gap_people": 588,
+      "axis_max": 20000,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Beaufort",
+          "state": "South Carolina",
+          "state_code": "45",
+          "place_code": "04690",
+          "raw_name": "Beaufort city",
+          "p2022": 13656,
+          "p2023": 13850,
+          "change": 194,
+          "source_csv_line": 67223
+        },
+        {
+          "name": "Defiance",
+          "state": "Ohio",
+          "state_code": "39",
+          "place_code": "21308",
+          "raw_name": "Defiance city",
+          "p2022": 16966,
+          "p2023": 17043,
+          "change": 77,
+          "source_csv_line": 54049
+        },
+        {
+          "name": "Coldwater",
+          "state": "Michigan",
+          "state_code": "26",
+          "place_code": "17020",
+          "raw_name": "Coldwater city",
+          "p2022": 13282,
+          "p2023": 14439,
+          "change": 1157,
+          "source_csv_line": 28961
+        },
+        {
+          "name": "Grover Beach",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "31393",
+          "raw_name": "Grover Beach city",
+          "p2022": 12644,
+          "p2023": 12547,
+          "change": -97,
+          "source_csv_line": 3021
+        },
+        {
+          "name": "Parlier",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "55856",
+          "raw_name": "Parlier city",
+          "p2022": 14507,
+          "p2023": 14426,
+          "change": -81,
+          "source_csv_line": 3167
+        },
+        {
+          "name": "Ionia",
+          "state": "Michigan",
+          "state_code": "26",
+          "place_code": "40860",
+          "raw_name": "Ionia city",
+          "p2022": 12934,
+          "p2023": 12249,
+          "change": -685,
+          "source_csv_line": 29099
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-026_clear.png",
+        "close": "tasks/images/VTF-026_close.png",
+        "very_close": "tasks/images/VTF-026_very_close.png",
+        "extreme": "tasks/images/VTF-026_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-027",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Florence",
+      "expected_change": -1187,
+      "answer_gap_people": 1102,
+      "axis_max": 30000,
+      "group_size": 5,
+      "cities": [
+        {
+          "name": "Yucca Valley",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "87056",
+          "raw_name": "Yucca Valley town",
+          "p2022": 21749,
+          "p2023": 21664,
+          "change": -85,
+          "source_csv_line": 3337
+        },
+        {
+          "name": "Summit",
+          "state": "New Jersey",
+          "state_code": "34",
+          "place_code": "71430",
+          "raw_name": "Summit city",
+          "p2022": 22321,
+          "p2023": 22344,
+          "change": 23,
+          "source_csv_line": 44596
+        },
+        {
+          "name": "Paramus",
+          "state": "New Jersey",
+          "state_code": "34",
+          "place_code": "55950",
+          "raw_name": "Paramus borough",
+          "p2022": 26343,
+          "p2023": 26282,
+          "change": -61,
+          "source_csv_line": 44526
+        },
+        {
+          "name": "Florence",
+          "state": "Arizona",
+          "state_code": "04",
+          "place_code": "23760",
+          "raw_name": "Florence town",
+          "p2022": 25478,
+          "p2023": 24291,
+          "change": -1187,
+          "source_csv_line": 1488
+        },
+        {
+          "name": "Woodstock",
+          "state": "Illinois",
+          "state_code": "17",
+          "place_code": "83349",
+          "raw_name": "Woodstock city",
+          "p2022": 25646,
+          "p2023": 25699,
+          "change": 53,
+          "source_csv_line": 9237
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-027_clear.png",
+        "close": "tasks/images/VTF-027_close.png",
+        "very_close": "tasks/images/VTF-027_very_close.png",
+        "extreme": "tasks/images/VTF-027_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-028",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Susanville",
+      "expected_change": -1073,
+      "answer_gap_people": 960,
+      "axis_max": 17000,
+      "group_size": 4,
+      "cities": [
+        {
+          "name": "Marshall",
+          "state": "Minnesota",
+          "state_code": "27",
+          "place_code": "40688",
+          "raw_name": "Marshall city",
+          "p2022": 13876,
+          "p2023": 13906,
+          "change": 30,
+          "source_csv_line": 33052
+        },
+        {
+          "name": "Covington",
+          "state": "Georgia",
+          "state_code": "13",
+          "place_code": "20064",
+          "raw_name": "Covington city",
+          "p2022": 14386,
+          "p2023": 14677,
+          "change": 291,
+          "source_csv_line": 6125
+        },
+        {
+          "name": "Susanville",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "77364",
+          "raw_name": "Susanville city",
+          "p2022": 13762,
+          "p2023": 12689,
+          "change": -1073,
+          "source_csv_line": 3281
+        },
+        {
+          "name": "South Charleston",
+          "state": "West Virginia",
+          "state_code": "54",
+          "place_code": "75292",
+          "raw_name": "South Charleston city",
+          "p2022": 13394,
+          "p2023": 13281,
+          "change": -113,
+          "source_csv_line": 76747
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-028_clear.png",
+        "close": "tasks/images/VTF-028_close.png",
+        "very_close": "tasks/images/VTF-028_very_close.png",
+        "extreme": "tasks/images/VTF-028_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-029",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Wynne",
+      "expected_change": -187,
+      "answer_gap_people": 155,
+      "axis_max": 9400,
+      "group_size": 5,
+      "cities": [
+        {
+          "name": "Mills River",
+          "state": "North Carolina",
+          "state_code": "37",
+          "place_code": "43260",
+          "raw_name": "Mills River town",
+          "p2022": 7272,
+          "p2023": 7337,
+          "change": 65,
+          "source_csv_line": 49888
+        },
+        {
+          "name": "Belpre",
+          "state": "Ohio",
+          "state_code": "39",
+          "place_code": "05424",
+          "raw_name": "Belpre city",
+          "p2022": 6623,
+          "p2023": 6614,
+          "change": -9,
+          "source_csv_line": 53905
+        },
+        {
+          "name": "Senatobia",
+          "state": "Mississippi",
+          "state_code": "28",
+          "place_code": "66440",
+          "raw_name": "Senatobia city",
+          "p2022": 8319,
+          "p2023": 8287,
+          "change": -32,
+          "source_csv_line": 38248
+        },
+        {
+          "name": "Wynne",
+          "state": "Arkansas",
+          "state_code": "05",
+          "place_code": "77090",
+          "raw_name": "Wynne city",
+          "p2022": 8198,
+          "p2023": 8011,
+          "change": -187,
+          "source_csv_line": 2182
+        },
+        {
+          "name": "LaFayette",
+          "state": "Georgia",
+          "state_code": "13",
+          "place_code": "44312",
+          "raw_name": "LaFayette city",
+          "p2022": 6982,
+          "p2023": 7044,
+          "change": 62,
+          "source_csv_line": 6269
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-029_clear.png",
+        "close": "tasks/images/VTF-029_close.png",
+        "very_close": "tasks/images/VTF-029_very_close.png",
+        "extreme": "tasks/images/VTF-029_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-030",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Susanville",
+      "expected_change": -1073,
+      "answer_gap_people": 964,
+      "axis_max": 17000,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Susanville",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "77364",
+          "raw_name": "Susanville city",
+          "p2022": 13762,
+          "p2023": 12689,
+          "change": -1073,
+          "source_csv_line": 3281
+        },
+        {
+          "name": "Highland Park",
+          "state": "New Jersey",
+          "state_code": "34",
+          "place_code": "31470",
+          "raw_name": "Highland Park borough",
+          "p2022": 14947,
+          "p2023": 14959,
+          "change": 12,
+          "source_csv_line": 44436
+        },
+        {
+          "name": "Pacific Grove",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "54848",
+          "raw_name": "Pacific Grove city",
+          "p2022": 14866,
+          "p2023": 14757,
+          "change": -109,
+          "source_csv_line": 3159
+        },
+        {
+          "name": "Smithfield",
+          "state": "Utah",
+          "state_code": "49",
+          "place_code": "69640",
+          "raw_name": "Smithfield city",
+          "p2022": 14420,
+          "p2023": 14726,
+          "change": 306,
+          "source_csv_line": 74438
+        },
+        {
+          "name": "Schiller Park",
+          "state": "Illinois",
+          "state_code": "17",
+          "place_code": "68081",
+          "raw_name": "Schiller Park village",
+          "p2022": 11258,
+          "p2023": 11164,
+          "change": -94,
+          "source_csv_line": 9008
+        },
+        {
+          "name": "East Grand Rapids",
+          "state": "Michigan",
+          "state_code": "26",
+          "place_code": "23980",
+          "raw_name": "East Grand Rapids city",
+          "p2022": 11392,
+          "p2023": 11429,
+          "change": 37,
+          "source_csv_line": 28994
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-030_clear.png",
+        "close": "tasks/images/VTF-030_close.png",
+        "very_close": "tasks/images/VTF-030_very_close.png",
+        "extreme": "tasks/images/VTF-030_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-031",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Sierra Vista",
+      "expected_change": -930,
+      "answer_gap_people": 858,
+      "axis_max": 57000,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Hackensack",
+          "state": "New Jersey",
+          "state_code": "34",
+          "place_code": "28680",
+          "raw_name": "Hackensack city",
+          "p2022": 45624,
+          "p2023": 45736,
+          "change": 112,
+          "source_csv_line": 44420
+        },
+        {
+          "name": "Florence",
+          "state": "South Carolina",
+          "state_code": "45",
+          "place_code": "25810",
+          "raw_name": "Florence city",
+          "p2022": 40231,
+          "p2023": 40609,
+          "change": 378,
+          "source_csv_line": 67282
+        },
+        {
+          "name": "Marion",
+          "state": "Iowa",
+          "state_code": "19",
+          "place_code": "49485",
+          "raw_name": "Marion city",
+          "p2022": 41815,
+          "p2023": 42213,
+          "change": 398,
+          "source_csv_line": 19634
+        },
+        {
+          "name": "Everett",
+          "state": "Massachusetts",
+          "state_code": "25",
+          "place_code": "21990",
+          "raw_name": "Everett city",
+          "p2022": 49600,
+          "p2023": 50318,
+          "change": 718,
+          "source_csv_line": 28321
+        },
+        {
+          "name": "Sierra Vista",
+          "state": "Arizona",
+          "state_code": "04",
+          "place_code": "66820",
+          "raw_name": "Sierra Vista city",
+          "p2022": 45361,
+          "p2023": 44431,
+          "change": -930,
+          "source_csv_line": 1532
+        },
+        {
+          "name": "Moline",
+          "state": "Illinois",
+          "state_code": "17",
+          "place_code": "49867",
+          "raw_name": "Moline city",
+          "p2022": 42037,
+          "p2023": 41965,
+          "change": -72,
+          "source_csv_line": 8720
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-031_clear.png",
+        "close": "tasks/images/VTF-031_close.png",
+        "very_close": "tasks/images/VTF-031_very_close.png",
+        "extreme": "tasks/images/VTF-031_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-032",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Winslow",
+      "expected_change": -241,
+      "answer_gap_people": 182,
+      "axis_max": 9900,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Albertville",
+          "state": "Minnesota",
+          "state_code": "27",
+          "place_code": "00730",
+          "raw_name": "Albertville city",
+          "p2022": 8070,
+          "p2023": 8527,
+          "change": 457,
+          "source_csv_line": 32561
+        },
+        {
+          "name": "Glencoe",
+          "state": "Illinois",
+          "state_code": "17",
+          "place_code": "29652",
+          "raw_name": "Glencoe village",
+          "p2022": 8595,
+          "p2023": 8570,
+          "change": -25,
+          "source_csv_line": 8397
+        },
+        {
+          "name": "Winslow",
+          "state": "Arizona",
+          "state_code": "04",
+          "place_code": "83930",
+          "raw_name": "Winslow city",
+          "p2022": 8758,
+          "p2023": 8517,
+          "change": -241,
+          "source_csv_line": 1552
+        },
+        {
+          "name": "Oberlin",
+          "state": "Ohio",
+          "state_code": "39",
+          "place_code": "57834",
+          "raw_name": "Oberlin city",
+          "p2022": 7714,
+          "p2023": 7697,
+          "change": -17,
+          "source_csv_line": 54452
+        },
+        {
+          "name": "Mount Horeb",
+          "state": "Wisconsin",
+          "state_code": "55",
+          "place_code": "54725",
+          "raw_name": "Mount Horeb village",
+          "p2022": 7675,
+          "p2023": 7756,
+          "change": 81,
+          "source_csv_line": 77489
+        },
+        {
+          "name": "Yreka",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "86944",
+          "raw_name": "Yreka city",
+          "p2022": 7867,
+          "p2023": 7808,
+          "change": -59,
+          "source_csv_line": 3334
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-032_clear.png",
+        "close": "tasks/images/VTF-032_close.png",
+        "very_close": "tasks/images/VTF-032_very_close.png",
+        "extreme": "tasks/images/VTF-032_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-033",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Tallulah",
+      "expected_change": -157,
+      "answer_gap_people": 141,
+      "axis_max": 6700,
+      "group_size": 4,
+      "cities": [
+        {
+          "name": "Tallulah",
+          "state": "Louisiana",
+          "state_code": "22",
+          "place_code": "74690",
+          "raw_name": "Tallulah city",
+          "p2022": 5942,
+          "p2023": 5785,
+          "change": -157,
+          "source_csv_line": 26849
+        },
+        {
+          "name": "Ranson",
+          "state": "West Virginia",
+          "state_code": "54",
+          "place_code": "66988",
+          "raw_name": "Ranson corporation",
+          "p2022": 5667,
+          "p2023": 5699,
+          "change": 32,
+          "source_csv_line": 76724
+        },
+        {
+          "name": "Northwood",
+          "state": "Ohio",
+          "state_code": "39",
+          "place_code": "57190",
+          "raw_name": "Northwood city",
+          "p2022": 5195,
+          "p2023": 5211,
+          "change": 16,
+          "source_csv_line": 54442
+        },
+        {
+          "name": "Henryetta",
+          "state": "Oklahoma",
+          "state_code": "40",
+          "place_code": "33750",
+          "raw_name": "Henryetta city",
+          "p2022": 5628,
+          "p2023": 5612,
+          "change": -16,
+          "source_csv_line": 59659
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-033_clear.png",
+        "close": "tasks/images/VTF-033_close.png",
+        "very_close": "tasks/images/VTF-033_very_close.png",
+        "extreme": "tasks/images/VTF-033_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-034",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "California",
+      "expected_change": -1378,
+      "answer_gap_people": 1216,
+      "axis_max": 19000,
+      "group_size": 4,
+      "cities": [
+        {
+          "name": "California",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "09780",
+          "raw_name": "California City city",
+          "p2022": 15180,
+          "p2023": 13802,
+          "change": -1378,
+          "source_csv_line": 2911
+        },
+        {
+          "name": "El Segundo",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "22412",
+          "raw_name": "El Segundo city",
+          "p2022": 16607,
+          "p2023": 16445,
+          "change": -162,
+          "source_csv_line": 2984
+        },
+        {
+          "name": "Lilburn",
+          "state": "Georgia",
+          "state_code": "13",
+          "place_code": "46356",
+          "raw_name": "Lilburn city",
+          "p2022": 15475,
+          "p2023": 15862,
+          "change": 387,
+          "source_csv_line": 6281
+        },
+        {
+          "name": "Tonawanda",
+          "state": "New York",
+          "state_code": "36",
+          "place_code": "74166",
+          "raw_name": "Tonawanda city",
+          "p2022": 14981,
+          "p2023": 14899,
+          "change": -82,
+          "source_csv_line": 46699
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-034_clear.png",
+        "close": "tasks/images/VTF-034_close.png",
+        "very_close": "tasks/images/VTF-034_very_close.png",
+        "extreme": "tasks/images/VTF-034_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-035",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Twentynine Palms",
+      "expected_change": -1161,
+      "answer_gap_people": 1081,
+      "axis_max": 48000,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Fulshear",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "27876",
+          "raw_name": "Fulshear city",
+          "p2022": 33938,
+          "p2023": 42616,
+          "change": 8678,
+          "source_csv_line": 71482
+        },
+        {
+          "name": "Dana Point",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "17946",
+          "raw_name": "Dana Point city",
+          "p2022": 32647,
+          "p2023": 32567,
+          "change": -80,
+          "source_csv_line": 2960
+        },
+        {
+          "name": "Elizabethtown",
+          "state": "Kentucky",
+          "state_code": "21",
+          "place_code": "24274",
+          "raw_name": "Elizabethtown city",
+          "p2022": 31883,
+          "p2023": 32978,
+          "change": 1095,
+          "source_csv_line": 25503
+        },
+        {
+          "name": "Saratoga Springs",
+          "state": "New York",
+          "state_code": "36",
+          "place_code": "65255",
+          "raw_name": "Saratoga Springs city",
+          "p2022": 28584,
+          "p2023": 28544,
+          "change": -40,
+          "source_csv_line": 46648
+        },
+        {
+          "name": "Twentynine Palms",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "80994",
+          "raw_name": "Twentynine Palms city",
+          "p2022": 29895,
+          "p2023": 28734,
+          "change": -1161,
+          "source_csv_line": 3298
+        },
+        {
+          "name": "Union",
+          "state": "Georgia",
+          "state_code": "13",
+          "place_code": "78324",
+          "raw_name": "Union City city",
+          "p2022": 27879,
+          "p2023": 27832,
+          "change": -47,
+          "source_csv_line": 6494
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-035_clear.png",
+        "close": "tasks/images/VTF-035_close.png",
+        "very_close": "tasks/images/VTF-035_very_close.png",
+        "extreme": "tasks/images/VTF-035_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-036",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Calipatria",
+      "expected_change": -261,
+      "answer_gap_people": 198,
+      "axis_max": 8500,
+      "group_size": 4,
+      "cities": [
+        {
+          "name": "Calipatria",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "09878",
+          "raw_name": "Calipatria city",
+          "p2022": 6449,
+          "p2023": 6188,
+          "change": -261,
+          "source_csv_line": 2913
+        },
+        {
+          "name": "Litchfield",
+          "state": "Illinois",
+          "state_code": "17",
+          "place_code": "43965",
+          "raw_name": "Litchfield city",
+          "p2022": 6677,
+          "p2023": 6614,
+          "change": -63,
+          "source_csv_line": 8613
+        },
+        {
+          "name": "Marble Falls",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "46584",
+          "raw_name": "Marble Falls city",
+          "p2022": 7431,
+          "p2023": 7573,
+          "change": 142,
+          "source_csv_line": 71771
+        },
+        {
+          "name": "Greenville",
+          "state": "Illinois",
+          "state_code": "17",
+          "place_code": "31589",
+          "raw_name": "Greenville city",
+          "p2022": 7025,
+          "p2023": 6979,
+          "change": -46,
+          "source_csv_line": 8427
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-036_clear.png",
+        "close": "tasks/images/VTF-036_close.png",
+        "very_close": "tasks/images/VTF-036_very_close.png",
+        "extreme": "tasks/images/VTF-036_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-037",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Albion",
+      "expected_change": -294,
+      "answer_gap_people": 239,
+      "axis_max": 11000,
+      "group_size": 5,
+      "cities": [
+        {
+          "name": "Albion",
+          "state": "Michigan",
+          "state_code": "26",
+          "place_code": "00980",
+          "raw_name": "Albion city",
+          "p2022": 7623,
+          "p2023": 7329,
+          "change": -294,
+          "source_csv_line": 28863
+        },
+        {
+          "name": "Pitman",
+          "state": "New Jersey",
+          "state_code": "34",
+          "place_code": "59070",
+          "raw_name": "Pitman borough",
+          "p2022": 8862,
+          "p2023": 8880,
+          "change": 18,
+          "source_csv_line": 44539
+        },
+        {
+          "name": "Crookston",
+          "state": "Minnesota",
+          "state_code": "27",
+          "place_code": "13870",
+          "raw_name": "Crookston city",
+          "p2022": 7323,
+          "p2023": 7268,
+          "change": -55,
+          "source_csv_line": 32727
+        },
+        {
+          "name": "Los Altos Hills",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "43294",
+          "raw_name": "Los Altos Hills town",
+          "p2022": 8205,
+          "p2023": 8189,
+          "change": -16,
+          "source_csv_line": 3095
+        },
+        {
+          "name": "St. Francis",
+          "state": "Wisconsin",
+          "state_code": "55",
+          "place_code": "70650",
+          "raw_name": "St. Francis city",
+          "p2022": 9416,
+          "p2023": 9377,
+          "change": -39,
+          "source_csv_line": 77608
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-037_clear.png",
+        "close": "tasks/images/VTF-037_close.png",
+        "very_close": "tasks/images/VTF-037_very_close.png",
+        "extreme": "tasks/images/VTF-037_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-038",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Mount Pleasant",
+      "expected_change": -597,
+      "answer_gap_people": 451,
+      "axis_max": 13000,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Fairmont",
+          "state": "Minnesota",
+          "state_code": "27",
+          "place_code": "20330",
+          "raw_name": "Fairmont city",
+          "p2022": 10252,
+          "p2023": 10240,
+          "change": -12,
+          "source_csv_line": 32807
+        },
+        {
+          "name": "Lexington",
+          "state": "Nebraska",
+          "state_code": "31",
+          "place_code": "26910",
+          "raw_name": "Lexington city",
+          "p2022": 10730,
+          "p2023": 10816,
+          "change": 86,
+          "source_csv_line": 42231
+        },
+        {
+          "name": "Brandon",
+          "state": "South Dakota",
+          "state_code": "46",
+          "place_code": "06840",
+          "raw_name": "Brandon city",
+          "p2022": 11104,
+          "p2023": 10958,
+          "change": -146,
+          "source_csv_line": 67903
+        },
+        {
+          "name": "Warrenton",
+          "state": "Missouri",
+          "state_code": "29",
+          "place_code": "77128",
+          "raw_name": "Warrenton city",
+          "p2022": 9190,
+          "p2023": 9298,
+          "change": 108,
+          "source_csv_line": 39677
+        },
+        {
+          "name": "Franklin",
+          "state": "Kentucky",
+          "state_code": "21",
+          "place_code": "28918",
+          "raw_name": "Franklin city",
+          "p2022": 10350,
+          "p2023": 10468,
+          "change": 118,
+          "source_csv_line": 25529
+        },
+        {
+          "name": "Mount Pleasant",
+          "state": "Iowa",
+          "state_code": "19",
+          "place_code": "54705",
+          "raw_name": "Mount Pleasant city",
+          "p2022": 9178,
+          "p2023": 8581,
+          "change": -597,
+          "source_csv_line": 19691
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-038_clear.png",
+        "close": "tasks/images/VTF-038_close.png",
+        "very_close": "tasks/images/VTF-038_very_close.png",
+        "extreme": "tasks/images/VTF-038_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-039",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Sierra Vista",
+      "expected_change": -930,
+      "answer_gap_people": 957,
+      "axis_max": 51000,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Hickory",
+          "state": "North Carolina",
+          "state_code": "37",
+          "place_code": "31060",
+          "raw_name": "Hickory city",
+          "p2022": 44058,
+          "p2023": 44415,
+          "change": 357,
+          "source_csv_line": 49791
+        },
+        {
+          "name": "Cookeville",
+          "state": "Tennessee",
+          "state_code": "47",
+          "place_code": "16920",
+          "raw_name": "Cookeville city",
+          "p2022": 36011,
+          "p2023": 36657,
+          "change": 646,
+          "source_csv_line": 70234
+        },
+        {
+          "name": "Muskegon",
+          "state": "Michigan",
+          "state_code": "26",
+          "place_code": "56320",
+          "raw_name": "Muskegon city",
+          "p2022": 37156,
+          "p2023": 37183,
+          "change": 27,
+          "source_csv_line": 29202
+        },
+        {
+          "name": "Sierra Vista",
+          "state": "Arizona",
+          "state_code": "04",
+          "place_code": "66820",
+          "raw_name": "Sierra Vista city",
+          "p2022": 45361,
+          "p2023": 44431,
+          "change": -930,
+          "source_csv_line": 1532
+        },
+        {
+          "name": "Newnan",
+          "state": "Georgia",
+          "state_code": "13",
+          "place_code": "55020",
+          "raw_name": "Newnan city",
+          "p2022": 44491,
+          "p2023": 44940,
+          "change": 449,
+          "source_csv_line": 6345
+        },
+        {
+          "name": "Schertz",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "66128",
+          "raw_name": "Schertz city",
+          "p2022": 43020,
+          "p2023": 43239,
+          "change": 219,
+          "source_csv_line": 72089
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-039_clear.png",
+        "close": "tasks/images/VTF-039_close.png",
+        "very_close": "tasks/images/VTF-039_very_close.png",
+        "extreme": "tasks/images/VTF-039_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-040",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Ionia",
+      "expected_change": -685,
+      "answer_gap_people": 619,
+      "axis_max": 18000,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Fergus Falls",
+          "state": "Minnesota",
+          "state_code": "27",
+          "place_code": "20906",
+          "raw_name": "Fergus Falls city",
+          "p2022": 14192,
+          "p2023": 14214,
+          "change": 22,
+          "source_csv_line": 32814
+        },
+        {
+          "name": "Los Alamitos",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "43224",
+          "raw_name": "Los Alamitos city",
+          "p2022": 11751,
+          "p2023": 11901,
+          "change": 150,
+          "source_csv_line": 3093
+        },
+        {
+          "name": "Gulfport",
+          "state": "Florida",
+          "state_code": "12",
+          "place_code": "28175",
+          "raw_name": "Gulfport city",
+          "p2022": 11721,
+          "p2023": 11655,
+          "change": -66,
+          "source_csv_line": 5178
+        },
+        {
+          "name": "Ionia",
+          "state": "Michigan",
+          "state_code": "26",
+          "place_code": "40860",
+          "raw_name": "Ionia city",
+          "p2022": 12934,
+          "p2023": 12249,
+          "change": -685,
+          "source_csv_line": 29099
+        },
+        {
+          "name": "Brunswick",
+          "state": "Georgia",
+          "state_code": "13",
+          "place_code": "11560",
+          "raw_name": "Brunswick city",
+          "p2022": 15169,
+          "p2023": 15404,
+          "change": 235,
+          "source_csv_line": 6072
+        },
+        {
+          "name": "Key Biscayne",
+          "state": "Florida",
+          "state_code": "12",
+          "place_code": "36300",
+          "raw_name": "Key Biscayne village",
+          "p2022": 14431,
+          "p2023": 14414,
+          "change": -17,
+          "source_csv_line": 5223
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-040_clear.png",
+        "close": "tasks/images/VTF-040_close.png",
+        "very_close": "tasks/images/VTF-040_very_close.png",
+        "extreme": "tasks/images/VTF-040_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-041",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Ionia",
+      "expected_change": -685,
+      "answer_gap_people": 549,
+      "axis_max": 16000,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Smithfield",
+          "state": "North Carolina",
+          "state_code": "37",
+          "place_code": "62520",
+          "raw_name": "Smithfield town",
+          "p2022": 12126,
+          "p2023": 12468,
+          "change": 342,
+          "source_csv_line": 50023
+        },
+        {
+          "name": "South Charleston",
+          "state": "West Virginia",
+          "state_code": "54",
+          "place_code": "75292",
+          "raw_name": "South Charleston city",
+          "p2022": 13394,
+          "p2023": 13281,
+          "change": -113,
+          "source_csv_line": 76747
+        },
+        {
+          "name": "Lone Tree",
+          "state": "Colorado",
+          "state_code": "08",
+          "place_code": "45955",
+          "raw_name": "Lone Tree city",
+          "p2022": 14178,
+          "p2023": 14063,
+          "change": -115,
+          "source_csv_line": 4087
+        },
+        {
+          "name": "Ionia",
+          "state": "Michigan",
+          "state_code": "26",
+          "place_code": "40860",
+          "raw_name": "Ionia city",
+          "p2022": 12934,
+          "p2023": 12249,
+          "change": -685,
+          "source_csv_line": 29099
+        },
+        {
+          "name": "Mill Valley",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "47710",
+          "raw_name": "Mill Valley city",
+          "p2022": 13928,
+          "p2023": 13792,
+          "change": -136,
+          "source_csv_line": 3117
+        },
+        {
+          "name": "Pierre",
+          "state": "South Dakota",
+          "state_code": "46",
+          "place_code": "49600",
+          "raw_name": "Pierre city",
+          "p2022": 13962,
+          "p2023": 13880,
+          "change": -82,
+          "source_csv_line": 68090
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-041_clear.png",
+        "close": "tasks/images/VTF-041_close.png",
+        "very_close": "tasks/images/VTF-041_very_close.png",
+        "extreme": "tasks/images/VTF-041_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-042",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "McRae-Helena",
+      "expected_change": -1471,
+      "answer_gap_people": 1438,
+      "axis_max": 7000,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "McRae-Helena",
+          "state": "Georgia",
+          "state_code": "13",
+          "place_code": "49100",
+          "raw_name": "McRae-Helena city",
+          "p2022": 6230,
+          "p2023": 4759,
+          "change": -1471,
+          "source_csv_line": 6302
+        },
+        {
+          "name": "Tyrone",
+          "state": "Pennsylvania",
+          "state_code": "42",
+          "place_code": "78168",
+          "raw_name": "Tyrone borough",
+          "p2022": 5361,
+          "p2023": 5328,
+          "change": -33,
+          "source_csv_line": 62281
+        },
+        {
+          "name": "North Manchester",
+          "state": "Indiana",
+          "state_code": "18",
+          "place_code": "54954",
+          "raw_name": "North Manchester town",
+          "p2022": 5252,
+          "p2023": 5225,
+          "change": -27,
+          "source_csv_line": 15685
+        },
+        {
+          "name": "Sayre",
+          "state": "Pennsylvania",
+          "state_code": "42",
+          "place_code": "68096",
+          "raw_name": "Sayre borough",
+          "p2022": 5428,
+          "p2023": 5400,
+          "change": -28,
+          "source_csv_line": 62153
+        },
+        {
+          "name": "Cameron",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "12040",
+          "raw_name": "Cameron city",
+          "p2022": 5419,
+          "p2023": 5511,
+          "change": 92,
+          "source_csv_line": 71260
+        },
+        {
+          "name": "Lake Bluff",
+          "state": "Illinois",
+          "state_code": "17",
+          "place_code": "40910",
+          "raw_name": "Lake Bluff village",
+          "p2022": 5555,
+          "p2023": 5534,
+          "change": -21,
+          "source_csv_line": 8573
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-042_clear.png",
+        "close": "tasks/images/VTF-042_close.png",
+        "very_close": "tasks/images/VTF-042_very_close.png",
+        "extreme": "tasks/images/VTF-042_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-043",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Albion",
+      "expected_change": -294,
+      "answer_gap_people": 221,
+      "axis_max": 12000,
+      "group_size": 5,
+      "cities": [
+        {
+          "name": "Farmington",
+          "state": "Arkansas",
+          "state_code": "05",
+          "place_code": "23170",
+          "raw_name": "Farmington city",
+          "p2022": 9338,
+          "p2023": 9761,
+          "change": 423,
+          "source_csv_line": 1836
+        },
+        {
+          "name": "Charlestown",
+          "state": "Indiana",
+          "state_code": "18",
+          "place_code": "12124",
+          "raw_name": "Charlestown city",
+          "p2022": 8396,
+          "p2023": 8460,
+          "change": 64,
+          "source_csv_line": 15395
+        },
+        {
+          "name": "Albion",
+          "state": "Michigan",
+          "state_code": "26",
+          "place_code": "00980",
+          "raw_name": "Albion city",
+          "p2022": 7623,
+          "p2023": 7329,
+          "change": -294,
+          "source_csv_line": 28863
+        },
+        {
+          "name": "Molalla",
+          "state": "Oregon",
+          "state_code": "41",
+          "place_code": "49450",
+          "raw_name": "Molalla city",
+          "p2022": 10176,
+          "p2023": 10103,
+          "change": -73,
+          "source_csv_line": 60943
+        },
+        {
+          "name": "Guadalupe",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "31414",
+          "raw_name": "Guadalupe city",
+          "p2022": 8569,
+          "p2023": 8622,
+          "change": 53,
+          "source_csv_line": 3022
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-043_clear.png",
+        "close": "tasks/images/VTF-043_close.png",
+        "very_close": "tasks/images/VTF-043_very_close.png",
+        "extreme": "tasks/images/VTF-043_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-044",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Susanville",
+      "expected_change": -1073,
+      "answer_gap_people": 1094,
+      "axis_max": 18000,
+      "group_size": 5,
+      "cities": [
+        {
+          "name": "St. Augustine",
+          "state": "Florida",
+          "state_code": "12",
+          "place_code": "62500",
+          "raw_name": "St. Augustine city",
+          "p2022": 15216,
+          "p2023": 15596,
+          "change": 380,
+          "source_csv_line": 5375
+        },
+        {
+          "name": "Davidson",
+          "state": "North Carolina",
+          "state_code": "37",
+          "place_code": "16400",
+          "raw_name": "Davidson town",
+          "p2022": 14302,
+          "p2023": 14521,
+          "change": 219,
+          "source_csv_line": 49695
+        },
+        {
+          "name": "Bemidji",
+          "state": "Minnesota",
+          "state_code": "27",
+          "place_code": "05068",
+          "raw_name": "Bemidji city",
+          "p2022": 15597,
+          "p2023": 15743,
+          "change": 146,
+          "source_csv_line": 32610
+        },
+        {
+          "name": "Susanville",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "77364",
+          "raw_name": "Susanville city",
+          "p2022": 13762,
+          "p2023": 12689,
+          "change": -1073,
+          "source_csv_line": 3281
+        },
+        {
+          "name": "Gaffney",
+          "state": "South Carolina",
+          "state_code": "45",
+          "place_code": "28060",
+          "raw_name": "Gaffney city",
+          "p2022": 12463,
+          "p2023": 12484,
+          "change": 21,
+          "source_csv_line": 67289
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-044_clear.png",
+        "close": "tasks/images/VTF-044_close.png",
+        "very_close": "tasks/images/VTF-044_very_close.png",
+        "extreme": "tasks/images/VTF-044_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-045",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Cameron",
+      "expected_change": -1340,
+      "answer_gap_people": 1312,
+      "axis_max": 12000,
+      "group_size": 5,
+      "cities": [
+        {
+          "name": "Wauseon",
+          "state": "Ohio",
+          "state_code": "39",
+          "place_code": "81928",
+          "raw_name": "Wauseon city",
+          "p2022": 7462,
+          "p2023": 7443,
+          "change": -19,
+          "source_csv_line": 54695
+        },
+        {
+          "name": "Cameron",
+          "state": "Missouri",
+          "state_code": "29",
+          "place_code": "10828",
+          "raw_name": "Cameron city",
+          "p2022": 8664,
+          "p2023": 7324,
+          "change": -1340,
+          "source_csv_line": 38930
+        },
+        {
+          "name": "Forest",
+          "state": "North Carolina",
+          "state_code": "37",
+          "place_code": "24080",
+          "raw_name": "Forest City town",
+          "p2022": 7347,
+          "p2023": 7387,
+          "change": 40,
+          "source_csv_line": 49741
+        },
+        {
+          "name": "Liberty Hill",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "42664",
+          "raw_name": "Liberty Hill city",
+          "p2022": 9079,
+          "p2023": 10428,
+          "change": 1349,
+          "source_csv_line": 71721
+        },
+        {
+          "name": "Vandalia",
+          "state": "Illinois",
+          "state_code": "17",
+          "place_code": "77317",
+          "raw_name": "Vandalia city",
+          "p2022": 7386,
+          "p2023": 7358,
+          "change": -28,
+          "source_csv_line": 9141
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-045_clear.png",
+        "close": "tasks/images/VTF-045_close.png",
+        "very_close": "tasks/images/VTF-045_very_close.png",
+        "extreme": "tasks/images/VTF-045_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-046",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Tehachapi",
+      "expected_change": -1512,
+      "answer_gap_people": 1513,
+      "axis_max": 16000,
+      "group_size": 5,
+      "cities": [
+        {
+          "name": "Kingston",
+          "state": "Pennsylvania",
+          "state_code": "42",
+          "place_code": "39784",
+          "raw_name": "Kingston borough",
+          "p2022": 13330,
+          "p2023": 13331,
+          "change": 1,
+          "source_csv_line": 61813
+        },
+        {
+          "name": "Fernandina Beach",
+          "state": "Florida",
+          "state_code": "12",
+          "place_code": "22175",
+          "raw_name": "Fernandina Beach city",
+          "p2022": 13394,
+          "p2023": 13647,
+          "change": 253,
+          "source_csv_line": 5149
+        },
+        {
+          "name": "Auburn",
+          "state": "Indiana",
+          "state_code": "18",
+          "place_code": "02674",
+          "raw_name": "Auburn city",
+          "p2022": 13753,
+          "p2023": 13888,
+          "change": 135,
+          "source_csv_line": 15334
+        },
+        {
+          "name": "Beachwood",
+          "state": "New Jersey",
+          "state_code": "34",
+          "place_code": "04180",
+          "raw_name": "Beachwood borough",
+          "p2022": 11112,
+          "p2023": 11153,
+          "change": 41,
+          "source_csv_line": 44334
+        },
+        {
+          "name": "Tehachapi",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "78092",
+          "raw_name": "Tehachapi city",
+          "p2022": 12393,
+          "p2023": 10881,
+          "change": -1512,
+          "source_csv_line": 3284
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-046_clear.png",
+        "close": "tasks/images/VTF-046_close.png",
+        "very_close": "tasks/images/VTF-046_very_close.png",
+        "extreme": "tasks/images/VTF-046_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-047",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Tallulah",
+      "expected_change": -157,
+      "answer_gap_people": 126,
+      "axis_max": 6700,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Mount Zion",
+          "state": "Illinois",
+          "state_code": "17",
+          "place_code": "51206",
+          "raw_name": "Mount Zion village",
+          "p2022": 5909,
+          "p2023": 5878,
+          "change": -31,
+          "source_csv_line": 8747
+        },
+        {
+          "name": "Cornelia",
+          "state": "Georgia",
+          "state_code": "13",
+          "place_code": "19728",
+          "raw_name": "Cornelia city",
+          "p2022": 5007,
+          "p2023": 5309,
+          "change": 302,
+          "source_csv_line": 6124
+        },
+        {
+          "name": "Tallulah",
+          "state": "Louisiana",
+          "state_code": "22",
+          "place_code": "74690",
+          "raw_name": "Tallulah city",
+          "p2022": 5942,
+          "p2023": 5785,
+          "change": -157,
+          "source_csv_line": 26849
+        },
+        {
+          "name": "Colville",
+          "state": "Washington",
+          "state_code": "53",
+          "place_code": "14170",
+          "raw_name": "Colville city",
+          "p2022": 5026,
+          "p2023": 5037,
+          "change": 11,
+          "source_csv_line": 75950
+        },
+        {
+          "name": "Exeter",
+          "state": "Pennsylvania",
+          "state_code": "42",
+          "place_code": "24392",
+          "raw_name": "Exeter borough",
+          "p2022": 5516,
+          "p2023": 5524,
+          "change": 8,
+          "source_csv_line": 61670
+        },
+        {
+          "name": "Douglass Hills",
+          "state": "Kentucky",
+          "state_code": "21",
+          "place_code": "22204",
+          "raw_name": "Douglass Hills city",
+          "p2022": 5407,
+          "p2023": 5403,
+          "change": -4,
+          "source_csv_line": 25493
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-047_clear.png",
+        "close": "tasks/images/VTF-047_close.png",
+        "very_close": "tasks/images/VTF-047_very_close.png",
+        "extreme": "tasks/images/VTF-047_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-048",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "St. Joseph",
+      "expected_change": -307,
+      "answer_gap_people": 268,
+      "axis_max": 9800,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "St. Joseph",
+          "state": "Minnesota",
+          "state_code": "27",
+          "place_code": "57130",
+          "raw_name": "St. Joseph city",
+          "p2022": 7095,
+          "p2023": 6788,
+          "change": -307,
+          "source_csv_line": 33241
+        },
+        {
+          "name": "Lexington",
+          "state": "Tennessee",
+          "state_code": "47",
+          "place_code": "41980",
+          "raw_name": "Lexington city",
+          "p2022": 7919,
+          "p2023": 7988,
+          "change": 69,
+          "source_csv_line": 70343
+        },
+        {
+          "name": "Delafield",
+          "state": "Wisconsin",
+          "state_code": "55",
+          "place_code": "19400",
+          "raw_name": "Delafield city",
+          "p2022": 7174,
+          "p2023": 7203,
+          "change": 29,
+          "source_csv_line": 77273
+        },
+        {
+          "name": "Georgetown",
+          "state": "South Carolina",
+          "state_code": "45",
+          "place_code": "28870",
+          "raw_name": "Georgetown city",
+          "p2022": 8546,
+          "p2023": 8714,
+          "change": 168,
+          "source_csv_line": 67291
+        },
+        {
+          "name": "Eagle",
+          "state": "Colorado",
+          "state_code": "08",
+          "place_code": "22200",
+          "raw_name": "Eagle town",
+          "p2022": 7430,
+          "p2023": 7391,
+          "change": -39,
+          "source_csv_line": 4004
+        },
+        {
+          "name": "Dunn",
+          "state": "North Carolina",
+          "state_code": "37",
+          "place_code": "18320",
+          "raw_name": "Dunn city",
+          "p2022": 8528,
+          "p2023": 8581,
+          "change": 53,
+          "source_csv_line": 49705
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-048_clear.png",
+        "close": "tasks/images/VTF-048_close.png",
+        "very_close": "tasks/images/VTF-048_very_close.png",
+        "extreme": "tasks/images/VTF-048_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-049",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Tehachapi",
+      "expected_change": -1512,
+      "answer_gap_people": 1392,
+      "axis_max": 17000,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Tremonton",
+          "state": "Utah",
+          "state_code": "49",
+          "place_code": "77120",
+          "raw_name": "Tremonton city",
+          "p2022": 11837,
+          "p2023": 12411,
+          "change": 574,
+          "source_csv_line": 74457
+        },
+        {
+          "name": "Vineyard",
+          "state": "Utah",
+          "state_code": "49",
+          "place_code": "80420",
+          "raw_name": "Vineyard town",
+          "p2022": 14537,
+          "p2023": 14500,
+          "change": -37,
+          "source_csv_line": 74463
+        },
+        {
+          "name": "Norridge",
+          "state": "Illinois",
+          "state_code": "17",
+          "place_code": "53377",
+          "raw_name": "Norridge village",
+          "p2022": 14740,
+          "p2023": 14620,
+          "change": -120,
+          "source_csv_line": 8790
+        },
+        {
+          "name": "Lumberton",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "45120",
+          "raw_name": "Lumberton city",
+          "p2022": 14048,
+          "p2023": 14129,
+          "change": 81,
+          "source_csv_line": 71754
+        },
+        {
+          "name": "Claremont",
+          "state": "New Hampshire",
+          "state_code": "33",
+          "place_code": "12900",
+          "raw_name": "Claremont city",
+          "p2022": 13146,
+          "p2023": 13111,
+          "change": -35,
+          "source_csv_line": 43998
+        },
+        {
+          "name": "Tehachapi",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "78092",
+          "raw_name": "Tehachapi city",
+          "p2022": 12393,
+          "p2023": 10881,
+          "change": -1512,
+          "source_csv_line": 3284
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-049_clear.png",
+        "close": "tasks/images/VTF-049_close.png",
+        "very_close": "tasks/images/VTF-049_very_close.png",
+        "extreme": "tasks/images/VTF-049_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-050",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "California",
+      "expected_change": -1378,
+      "answer_gap_people": 1245,
+      "axis_max": 21000,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Sunnyside",
+          "state": "Washington",
+          "state_code": "53",
+          "place_code": "68750",
+          "raw_name": "Sunnyside city",
+          "p2022": 16279,
+          "p2023": 16264,
+          "change": -15,
+          "source_csv_line": 76145
+        },
+        {
+          "name": "Warsaw",
+          "state": "Indiana",
+          "state_code": "18",
+          "place_code": "80306",
+          "raw_name": "Warsaw city",
+          "p2022": 16064,
+          "p2023": 16097,
+          "change": 33,
+          "source_csv_line": 15840
+        },
+        {
+          "name": "Franklin Park",
+          "state": "Pennsylvania",
+          "state_code": "42",
+          "place_code": "27552",
+          "raw_name": "Franklin Park borough",
+          "p2022": 15157,
+          "p2023": 15024,
+          "change": -133,
+          "source_csv_line": 61700
+        },
+        {
+          "name": "Manchester",
+          "state": "Missouri",
+          "state_code": "29",
+          "place_code": "45668",
+          "raw_name": "Manchester city",
+          "p2022": 18082,
+          "p2023": 18012,
+          "change": -70,
+          "source_csv_line": 39326
+        },
+        {
+          "name": "Chesterton",
+          "state": "Indiana",
+          "state_code": "18",
+          "place_code": "12412",
+          "raw_name": "Chesterton town",
+          "p2022": 14560,
+          "p2023": 14657,
+          "change": 97,
+          "source_csv_line": 15397
+        },
+        {
+          "name": "California",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "09780",
+          "raw_name": "California City city",
+          "p2022": 15180,
+          "p2023": 13802,
+          "change": -1378,
+          "source_csv_line": 2911
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-050_clear.png",
+        "close": "tasks/images/VTF-050_close.png",
+        "very_close": "tasks/images/VTF-050_very_close.png",
+        "extreme": "tasks/images/VTF-050_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-051",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "St. Joseph",
+      "expected_change": -307,
+      "answer_gap_people": 360,
+      "axis_max": 9700,
+      "group_size": 5,
+      "cities": [
+        {
+          "name": "Prairie Grove",
+          "state": "Arkansas",
+          "state_code": "05",
+          "place_code": "57170",
+          "raw_name": "Prairie Grove city",
+          "p2022": 7612,
+          "p2023": 8186,
+          "change": 574,
+          "source_csv_line": 2070
+        },
+        {
+          "name": "Dunn",
+          "state": "North Carolina",
+          "state_code": "37",
+          "place_code": "18320",
+          "raw_name": "Dunn city",
+          "p2022": 8528,
+          "p2023": 8581,
+          "change": 53,
+          "source_csv_line": 49705
+        },
+        {
+          "name": "St. Joseph",
+          "state": "Minnesota",
+          "state_code": "27",
+          "place_code": "57130",
+          "raw_name": "St. Joseph city",
+          "p2022": 7095,
+          "p2023": 6788,
+          "change": -307,
+          "source_csv_line": 33241
+        },
+        {
+          "name": "Newport",
+          "state": "Tennessee",
+          "state_code": "47",
+          "place_code": "53000",
+          "raw_name": "Newport city",
+          "p2022": 6899,
+          "p2023": 6973,
+          "change": 74,
+          "source_csv_line": 70394
+        },
+        {
+          "name": "Lake Dallas",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "40516",
+          "raw_name": "Lake Dallas city",
+          "p2022": 7838,
+          "p2023": 7917,
+          "change": 79,
+          "source_csv_line": 71685
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-051_clear.png",
+        "close": "tasks/images/VTF-051_close.png",
+        "very_close": "tasks/images/VTF-051_very_close.png",
+        "extreme": "tasks/images/VTF-051_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-052",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Midway",
+      "expected_change": -142,
+      "answer_gap_people": 126,
+      "axis_max": 7600,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Avon",
+          "state": "Colorado",
+          "state_code": "08",
+          "place_code": "04110",
+          "raw_name": "Avon town",
+          "p2022": 5913,
+          "p2023": 5954,
+          "change": 41,
+          "source_csv_line": 3943
+        },
+        {
+          "name": "Morehead",
+          "state": "Kentucky",
+          "state_code": "21",
+          "place_code": "53418",
+          "raw_name": "Morehead city",
+          "p2022": 6737,
+          "p2023": 6740,
+          "change": 3,
+          "source_csv_line": 25651
+        },
+        {
+          "name": "Milton",
+          "state": "Wisconsin",
+          "state_code": "55",
+          "place_code": "52200",
+          "raw_name": "Milton city",
+          "p2022": 5659,
+          "p2023": 5658,
+          "change": -1,
+          "source_csv_line": 77474
+        },
+        {
+          "name": "Fort Wright",
+          "state": "Kentucky",
+          "state_code": "21",
+          "place_code": "28612",
+          "raw_name": "Fort Wright city",
+          "p2022": 5818,
+          "p2023": 6061,
+          "change": 243,
+          "source_csv_line": 25525
+        },
+        {
+          "name": "Punxsutawney",
+          "state": "Pennsylvania",
+          "state_code": "42",
+          "place_code": "62920",
+          "raw_name": "Punxsutawney borough",
+          "p2022": 5629,
+          "p2023": 5613,
+          "change": -16,
+          "source_csv_line": 62101
+        },
+        {
+          "name": "Midway",
+          "state": "Utah",
+          "state_code": "49",
+          "place_code": "49820",
+          "raw_name": "Midway city",
+          "p2022": 6218,
+          "p2023": 6076,
+          "change": -142,
+          "source_csv_line": 74372
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-052_clear.png",
+        "close": "tasks/images/VTF-052_close.png",
+        "very_close": "tasks/images/VTF-052_very_close.png",
+        "extreme": "tasks/images/VTF-052_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-053",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Mount Pleasant",
+      "expected_change": -597,
+      "answer_gap_people": 484,
+      "axis_max": 11000,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Mount Pleasant",
+          "state": "Iowa",
+          "state_code": "19",
+          "place_code": "54705",
+          "raw_name": "Mount Pleasant city",
+          "p2022": 9178,
+          "p2023": 8581,
+          "change": -597,
+          "source_csv_line": 19691
+        },
+        {
+          "name": "Brownfield",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "10720",
+          "raw_name": "Brownfield city",
+          "p2022": 8587,
+          "p2023": 8652,
+          "change": 65,
+          "source_csv_line": 71233
+        },
+        {
+          "name": "Campbell",
+          "state": "Ohio",
+          "state_code": "39",
+          "place_code": "11066",
+          "raw_name": "Campbell city",
+          "p2022": 7761,
+          "p2023": 7745,
+          "change": -16,
+          "source_csv_line": 53965
+        },
+        {
+          "name": "Willis",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "79408",
+          "raw_name": "Willis city",
+          "p2022": 6957,
+          "p2023": 6964,
+          "change": 7,
+          "source_csv_line": 72289
+        },
+        {
+          "name": "Quakertown",
+          "state": "Pennsylvania",
+          "state_code": "42",
+          "place_code": "63048",
+          "raw_name": "Quakertown borough",
+          "p2022": 9276,
+          "p2023": 9247,
+          "change": -29,
+          "source_csv_line": 62102
+        },
+        {
+          "name": "Ecorse",
+          "state": "Michigan",
+          "state_code": "26",
+          "place_code": "24740",
+          "raw_name": "Ecorse city",
+          "p2022": 9054,
+          "p2023": 8941,
+          "change": -113,
+          "source_csv_line": 29002
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-053_clear.png",
+        "close": "tasks/images/VTF-053_close.png",
+        "very_close": "tasks/images/VTF-053_very_close.png",
+        "extreme": "tasks/images/VTF-053_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-054",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "McRae-Helena",
+      "expected_change": -1471,
+      "answer_gap_people": 1443,
+      "axis_max": 8100,
+      "group_size": 4,
+      "cities": [
+        {
+          "name": "Van Alstyne",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "74924",
+          "raw_name": "Van Alstyne city",
+          "p2022": 6137,
+          "p2023": 6782,
+          "change": 645,
+          "source_csv_line": 72235
+        },
+        {
+          "name": "Sayre",
+          "state": "Pennsylvania",
+          "state_code": "42",
+          "place_code": "68096",
+          "raw_name": "Sayre borough",
+          "p2022": 5428,
+          "p2023": 5400,
+          "change": -28,
+          "source_csv_line": 62153
+        },
+        {
+          "name": "Roosevelt",
+          "state": "Utah",
+          "state_code": "49",
+          "place_code": "64670",
+          "raw_name": "Roosevelt city",
+          "p2022": 7089,
+          "p2023": 7224,
+          "change": 135,
+          "source_csv_line": 74424
+        },
+        {
+          "name": "McRae-Helena",
+          "state": "Georgia",
+          "state_code": "13",
+          "place_code": "49100",
+          "raw_name": "McRae-Helena city",
+          "p2022": 6230,
+          "p2023": 4759,
+          "change": -1471,
+          "source_csv_line": 6302
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-054_clear.png",
+        "close": "tasks/images/VTF-054_close.png",
+        "very_close": "tasks/images/VTF-054_very_close.png",
+        "extreme": "tasks/images/VTF-054_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-055",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Moberly",
+      "expected_change": -482,
+      "answer_gap_people": 359,
+      "axis_max": 17000,
+      "group_size": 4,
+      "cities": [
+        {
+          "name": "Clarkston",
+          "state": "Georgia",
+          "state_code": "13",
+          "place_code": "16544",
+          "raw_name": "Clarkston city",
+          "p2022": 14519,
+          "p2023": 14396,
+          "change": -123,
+          "source_csv_line": 6104
+        },
+        {
+          "name": "Lyndhurst",
+          "state": "Ohio",
+          "state_code": "39",
+          "place_code": "45556",
+          "raw_name": "Lyndhurst city",
+          "p2022": 13718,
+          "p2023": 13641,
+          "change": -77,
+          "source_csv_line": 54285
+        },
+        {
+          "name": "Forest Hill",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "26544",
+          "raw_name": "Forest Hill city",
+          "p2022": 13901,
+          "p2023": 14157,
+          "change": 256,
+          "source_csv_line": 71466
+        },
+        {
+          "name": "Moberly",
+          "state": "Missouri",
+          "state_code": "29",
+          "place_code": "49034",
+          "raw_name": "Moberly city",
+          "p2022": 13778,
+          "p2023": 13296,
+          "change": -482,
+          "source_csv_line": 39366
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-055_clear.png",
+        "close": "tasks/images/VTF-055_close.png",
+        "very_close": "tasks/images/VTF-055_very_close.png",
+        "extreme": "tasks/images/VTF-055_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-056",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "McRae-Helena",
+      "expected_change": -1471,
+      "answer_gap_people": 1377,
+      "axis_max": 8100,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Crafton",
+          "state": "Pennsylvania",
+          "state_code": "42",
+          "place_code": "16848",
+          "raw_name": "Crafton borough",
+          "p2022": 5934,
+          "p2023": 5866,
+          "change": -68,
+          "source_csv_line": 61570
+        },
+        {
+          "name": "Treasure Island",
+          "state": "Florida",
+          "state_code": "12",
+          "place_code": "72325",
+          "raw_name": "Treasure Island city",
+          "p2022": 6555,
+          "p2023": 6522,
+          "change": -33,
+          "source_csv_line": 5417
+        },
+        {
+          "name": "Pelham Manor",
+          "state": "New York",
+          "state_code": "36",
+          "place_code": "57023",
+          "raw_name": "Pelham Manor village",
+          "p2022": 5594,
+          "p2023": 5542,
+          "change": -52,
+          "source_csv_line": 46585
+        },
+        {
+          "name": "Canton",
+          "state": "New York",
+          "state_code": "36",
+          "place_code": "12331",
+          "raw_name": "Canton village",
+          "p2022": 7158,
+          "p2023": 7064,
+          "change": -94,
+          "source_csv_line": 46252
+        },
+        {
+          "name": "McRae-Helena",
+          "state": "Georgia",
+          "state_code": "13",
+          "place_code": "49100",
+          "raw_name": "McRae-Helena city",
+          "p2022": 6230,
+          "p2023": 4759,
+          "change": -1471,
+          "source_csv_line": 6302
+        },
+        {
+          "name": "Waterford",
+          "state": "Wisconsin",
+          "state_code": "55",
+          "place_code": "83825",
+          "raw_name": "Waterford village",
+          "p2022": 5665,
+          "p2023": 5744,
+          "change": 79,
+          "source_csv_line": 77689
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-056_clear.png",
+        "close": "tasks/images/VTF-056_close.png",
+        "very_close": "tasks/images/VTF-056_very_close.png",
+        "extreme": "tasks/images/VTF-056_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-057",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Twentynine Palms",
+      "expected_change": -1161,
+      "answer_gap_people": 901,
+      "axis_max": 35000,
+      "group_size": 4,
+      "cities": [
+        {
+          "name": "Carteret",
+          "state": "New Jersey",
+          "state_code": "34",
+          "place_code": "10750",
+          "raw_name": "Carteret borough",
+          "p2022": 25105,
+          "p2023": 25281,
+          "change": 176,
+          "source_csv_line": 44363
+        },
+        {
+          "name": "Twentynine Palms",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "80994",
+          "raw_name": "Twentynine Palms city",
+          "p2022": 29895,
+          "p2023": 28734,
+          "change": -1161,
+          "source_csv_line": 3298
+        },
+        {
+          "name": "Plum",
+          "state": "Pennsylvania",
+          "state_code": "42",
+          "place_code": "61536",
+          "raw_name": "Plum borough",
+          "p2022": 26651,
+          "p2023": 26391,
+          "change": -260,
+          "source_csv_line": 62081
+        },
+        {
+          "name": "Athens",
+          "state": "Alabama",
+          "state_code": "01",
+          "place_code": "02956",
+          "raw_name": "Athens city",
+          "p2022": 28642,
+          "p2023": 30904,
+          "change": 2262,
+          "source_csv_line": 24
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-057_clear.png",
+        "close": "tasks/images/VTF-057_close.png",
+        "very_close": "tasks/images/VTF-057_very_close.png",
+        "extreme": "tasks/images/VTF-057_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-058",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Tallulah",
+      "expected_change": -157,
+      "answer_gap_people": 133,
+      "axis_max": 7000,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Peculiar",
+          "state": "Missouri",
+          "state_code": "29",
+          "place_code": "56756",
+          "raw_name": "Peculiar city",
+          "p2022": 5955,
+          "p2023": 6101,
+          "change": 146,
+          "source_csv_line": 39465
+        },
+        {
+          "name": "Tallulah",
+          "state": "Louisiana",
+          "state_code": "22",
+          "place_code": "74690",
+          "raw_name": "Tallulah city",
+          "p2022": 5942,
+          "p2023": 5785,
+          "change": -157,
+          "source_csv_line": 26849
+        },
+        {
+          "name": "Sharon Hill",
+          "state": "Pennsylvania",
+          "state_code": "42",
+          "place_code": "69752",
+          "raw_name": "Sharon Hill borough",
+          "p2022": 5959,
+          "p2023": 5958,
+          "change": -1,
+          "source_csv_line": 62174
+        },
+        {
+          "name": "Braidwood",
+          "state": "Illinois",
+          "state_code": "17",
+          "place_code": "07770",
+          "raw_name": "Braidwood city",
+          "p2022": 6159,
+          "p2023": 6173,
+          "change": 14,
+          "source_csv_line": 8077
+        },
+        {
+          "name": "Fruit Heights",
+          "state": "Utah",
+          "state_code": "49",
+          "place_code": "27490",
+          "raw_name": "Fruit Heights city",
+          "p2022": 5972,
+          "p2023": 5950,
+          "change": -22,
+          "source_csv_line": 74302
+        },
+        {
+          "name": "Albion",
+          "state": "New York",
+          "state_code": "36",
+          "place_code": "01033",
+          "raw_name": "Albion village",
+          "p2022": 5754,
+          "p2023": 5730,
+          "change": -24,
+          "source_csv_line": 46178
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-058_clear.png",
+        "close": "tasks/images/VTF-058_close.png",
+        "very_close": "tasks/images/VTF-058_very_close.png",
+        "extreme": "tasks/images/VTF-058_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-059",
+      "series_left": "2022",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Corcoran",
+      "expected_change": -837,
+      "answer_gap_people": 1206,
+      "axis_max": 27000,
+      "group_size": 4,
+      "cities": [
+        {
+          "name": "Ammon",
+          "state": "Idaho",
+          "state_code": "16",
+          "place_code": "01990",
+          "raw_name": "Ammon city",
+          "p2022": 19011,
+          "p2023": 19617,
+          "change": 606,
+          "source_csv_line": 7468
+        },
+        {
+          "name": "Cocoa",
+          "state": "Florida",
+          "state_code": "12",
+          "place_code": "13150",
+          "raw_name": "Cocoa city",
+          "p2022": 19561,
+          "p2023": 19930,
+          "change": 369,
+          "source_csv_line": 5107
+        },
+        {
+          "name": "Corcoran",
+          "state": "California",
+          "state_code": "06",
+          "place_code": "16224",
+          "raw_name": "Corcoran city",
+          "p2022": 22881,
+          "p2023": 22044,
+          "change": -837,
+          "source_csv_line": 2946
+        },
+        {
+          "name": "St. John",
+          "state": "Indiana",
+          "state_code": "18",
+          "place_code": "66852",
+          "raw_name": "St. John town",
+          "p2022": 22826,
+          "p2023": 23644,
+          "change": 818,
+          "source_csv_line": 15756
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-059_clear.png",
+        "close": "tasks/images/VTF-059_close.png",
+        "very_close": "tasks/images/VTF-059_very_close.png",
+        "extreme": "tasks/images/VTF-059_extreme.png"
+      },
+      "delta_e": {
+        "clear": 50.604,
+        "close": 11.872,
+        "very_close": 3.966,
+        "extreme": 2.147
+      },
+      "colours_2023": {
+        "clear": "#d95f02",
+        "close": "#53507d",
+        "very_close": "#384f87",
+        "extreme": "#2e4e89"
+      }
+    },
+    {
+      "case_id": "VTF-060",
+      "series_left": "2023",
+      "question": "Which city had the largest decline from 2022 to 2023?",
+      "expected_answer": "Cameron",
+      "expected_change": -1340,
+      "answer_gap_people": 1272,
+      "axis_max": 11000,
+      "group_size": 6,
+      "cities": [
+        {
+          "name": "Grants",
+          "state": "New Mexico",
+          "state_code": "35",
+          "place_code": "30490",
+          "raw_name": "Grants city",
+          "p2022": 9034,
+          "p2023": 8996,
+          "change": -38,
+          "source_csv_line": 45933
+        },
+        {
+          "name": "Brownfield",
+          "state": "Texas",
+          "state_code": "48",
+          "place_code": "10720",
+          "raw_name": "Brownfield city",
+          "p2022": 8587,
+          "p2023": 8652,
+          "change": 65,
+          "source_csv_line": 71233
+        },
+        {
+          "name": "Potsdam",
+          "state": "New York",
+          "state_code": "36",
+          "place_code": "59564",
+          "raw_name": "Potsdam village",
+          "p2022": 8461,
+          "p2023": 8436,
+          "change": -25,
+          "source_csv_line": 46610
+        },
+        {
+          "name": "Cameron",
+          "state": "Missouri",
+          "state_code": "29",
+          "place_code": "10828",
+          "raw_name": "Cameron city",
+          "p2022": 8664,
+          "p2023": 7324,
+          "change": -1340,
+          "source_csv_line": 38930
+        },
+        {
+          "name": "Blair",
+          "state": "Nebraska",
+          "state_code": "31",
+          "place_code": "05350",
+          "raw_name": "Blair city",
+          "p2022": 7964,
+          "p2023": 7967,
+          "change": 3,
+          "source_csv_line": 42008
+        },
+        {
+          "name": "Sauk",
+          "state": "Illinois",
+          "state_code": "17",
+          "place_code": "67769",
+          "raw_name": "Sauk Village village",
+          "p2022": 9559,
+          "p2023": 9491,
+          "change": -68,
+          "source_csv_line": 9000
+        }
+      ],
+      "images": {
+        "clear": "tasks/images/VTF-060_clear.png",
+        "close": "tasks/images/VTF-060_close.png",
+        "very_close": "tasks/images/VTF-060_very_close.png",
+        "extreme": "tasks/images/VTF-060_extreme.png"
       },
       "delta_e": {
         "clear": 50.604,

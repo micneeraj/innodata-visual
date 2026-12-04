@@ -285,17 +285,28 @@ class BreakdownTests(unittest.TestCase):
             self.assertEqual(rev, top, case["case_id"])
             self.assertNotEqual(rev, case["expected_answer"], case["case_id"])
 
-    def test_order_breakdown_reconciles_with_level_totals(self):
-        """Left-bar split adds back to each level's totals, and reversed matches never exceed wrong answers."""
+    def test_order_breakdown_reconciles_with_grades_csv(self):
+        """Left-bar split equals a fresh recount from grades.csv over complete cases; reversed matches never exceed wrong answers."""
         res = _load_results()
+        self.assertTrue(GRADES.exists(), "results/grades.csv missing")
+        grades = {}
+        with open(GRADES, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                grades[(row["case_id"], row["level"])] = row
+        m = _load_manifest()
+        complete = [c for c in m["cases_list"]
+                    if all(grades[(c["case_id"], l)]["status"] not in ("not_run", "api_error") for l in config.LEVELS)]
+        self.assertEqual(res["complete_cases"], len(complete))
         for lvl in config.LEVELS:
-            ls = res["level_summary"][lvl]
-            parts = res["order_breakdown"][lvl]
-            self.assertEqual(sum(parts[o]["scored"] for o in config.SERIES_ORDERS), ls["scored"], lvl)
-            self.assertEqual(sum(parts[o]["correct"] for o in config.SERIES_ORDERS), ls["correct"], lvl)
-            for o in config.SERIES_ORDERS:
-                self.assertLessEqual(parts[o]["wrong_matching_reversed"], parts[o]["wrong"], (lvl, o))
-                self.assertEqual(parts[o]["wrong"], parts[o]["scored"] - parts[o]["correct"], (lvl, o))
+            for order in config.SERIES_ORDERS:
+                rows = [grades[(c["case_id"], lvl)] for c in complete if c["series_left"] == order]
+                scored = [r for r in rows if r["scored"] == "True"]
+                correct = sum(1 for r in scored if r["correct"] == "True")
+                part = res["order_breakdown"][lvl][order]
+                self.assertEqual(part["scored"], len(scored), (lvl, order))
+                self.assertEqual(part["correct"], correct, (lvl, order))
+                self.assertLessEqual(part["wrong_matching_reversed"], part["wrong"], (lvl, order))
+                self.assertEqual(part["wrong"], part["scored"] - part["correct"], (lvl, order))
 
 
 class SmokeTest(unittest.TestCase):

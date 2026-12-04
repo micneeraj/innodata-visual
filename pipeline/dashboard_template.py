@@ -132,6 +132,7 @@ code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-ra
 
   <section class="card">
     <h2>Accuracy by series order</h2>
+    @@PARTIAL_BANNER@@
     <p class="sub">Left bar = which series sits on the left. "Wrong = years reversed" counts wrong answers that name the city with the largest increase, which is what the answer would be if the two years were swapped.</p>
     <div class="table-wrap">
       <table>

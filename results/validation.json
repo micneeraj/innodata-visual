@@ -1,6 +1,14 @@
 {
-  "summary": "16 of 16 automated checks passed; run 2026-12-04T19:01:40+00:00",
+  "summary": "18 of 18 automated checks passed; run 2026-12-04T19:29:14+00:00",
   "checks": [
+    [
+      "Left-bar split equals a fresh recount from grades.csv over complete cases; reversed matches never exceed wrong answers.",
+      true
+    ],
+    [
+      "The years-reversed answer is the city with the largest change; it differs from the expected answer.",
+      true
+    ],
     [
       "CIEDE2000 agrees with the published Sharma et al. (2005) test pair 1 (dE = 2.0425).",
       true
@@ -66,7 +74,7 @@
       true
     ]
   ],
-  "ran": 16,
+  "ran": 18,
   "failures": 0,
   "errors": 0
 }
