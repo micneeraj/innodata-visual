@@ -46,6 +46,6 @@ MAX_RETRIES = 2
 BACKOFF_SECONDS = (2, 4)
 RETRYABLE_HTTP = {429, 500, 502, 503, 504}
 REQUEST_TIMEOUT = 120
-CONCURRENCY = 6                # independent fresh requests in flight at once
+CONCURRENCY = 1                # independent fresh requests in flight at once
 ANSWER_PROMPT = ('{question}\nAnswer with JSON only, in the form '
                  '{{"city": "<city name exactly as written on the x-axis>"}}.')

@@ -156,11 +156,8 @@ def run_live(cases, responses_path):
 
 def run_tests():
     loader = unittest.TestLoader()
-    suite = loader.discover(str(ROOT / "tests"), pattern="test_*.py", top_level_dir=str(ROOT))
-    result = unittest.TestResult()
-    suite.run(result)
-    failed = {t.id() for t, _ in result.failures + result.errors}
-    checks, flat = [], []
+    suite = loader.discover(str(ROOT / "tests"), pattern="test_*.py", top_level_dir=str(ROOT / "tests"))
+    flat = []
 
     def walk(s):
         for t in s:
@@ -168,7 +165,11 @@ def run_tests():
                 walk(t)
             else:
                 flat.append(t)
-    walk(suite)
+    walk(suite)  # collect before running: unittest clears suite contents after a run
+    result = unittest.TestResult()
+    suite.run(result)
+    failed = {t.id() for t, _ in result.failures + result.errors}
+    checks = []
     for t in flat:
         name = t.shortDescription() or t.id().split(".")[-1]
         checks.append([name, t.id() not in failed])
