@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>s_reveal</title></head>
+<body>
+<template>
+<div id="s_reveal" data-composition-id="s_reveal" data-width="1920" data-height="1080" data-duration="21.0">
+<div class="inner"><div class="banner">Verified answer: <b>Florence</b></div><div class="pair3"><div class="cell"><div class="tag">2023 on left</div><img class="chart" src="assets/img/flo_orig.png"><img class="legend" src="assets/img/flo_orig_legend.png"><div class="chip wrong" id="chipL">2023 on the left: Millbrae, wrong three times.</div></div><div class="cell"><div class="tag">2022 on left</div><img class="chart" src="assets/img/flo_swap.png"><img class="legend" src="assets/img/flo_swap_legend.png"><div class="chip right" id="chipR">2022 on the left: Florence, right three times.</div></div></div><div class="replaytag">Replay of recorded Gemini responses</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s_reveal img",{"scale": 1.0},{...{"scale": 1.04},duration:21.0,ease:'none'},0);
+tl.fromTo("#s_reveal .inner",{"opacity": 0, "y": 14},{...{"opacity": 1, "y": 0},duration:0.5,ease:'power2.out'},0.0);
+tl.fromTo("#s_reveal .inner",{"opacity": 1},{...{"opacity": 0},duration:0.4,ease:'none'},20.6);
+tl.fromTo("#s_reveal #chipL",{"opacity": 0, "y": 20},{...{"opacity": 1, "y": 0},duration:0.6,ease:'power2.out'},3.0);
+tl.fromTo("#s_reveal #chipR",{"opacity": 0, "y": 20},{...{"opacity": 1, "y": 0},duration:0.6,ease:'power2.out'},10.0);
+window.__timelines["s_reveal"] = tl;
+</script>
+</template>
+</body></html>

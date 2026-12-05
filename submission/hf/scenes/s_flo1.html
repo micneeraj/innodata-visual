@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>s_flo1</title></head>
+<body>
+<template>
+<div id="s_flo1" data-composition-id="s_flo1" data-width="1920" data-height="1080" data-duration="21.2">
+<div class="inner"><div class="pair"><img class="half" src="assets/img/flo_orig.png"><img class="half" src="assets/img/flo_swap.png"></div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s_flo1 img",{"scale": 1.0},{...{"scale": 1.04},duration:21.2,ease:'none'},0);
+tl.fromTo("#s_flo1 .inner",{"opacity": 0, "y": 14},{...{"opacity": 1, "y": 0},duration:0.5,ease:'power2.out'},0.0);
+tl.fromTo("#s_flo1 .inner",{"opacity": 1},{...{"opacity": 0},duration:0.4,ease:'none'},20.8);
+window.__timelines["s_flo1"] = tl;
+</script>
+</template>
+</body></html>

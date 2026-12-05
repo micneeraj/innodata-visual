@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>s_end</title></head>
+<body>
+<template>
+<div id="s_end" data-composition-id="s_end" data-width="1920" data-height="1080" data-duration="6.0">
+<div class="inner endcard"><div class="title">Legend Blindness</div><div class="url">github.com/micneeraj/innodata-visual</div><div class="credit">Built by Neeraj Kumar</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s_end .endcard",{"rotateX": -60, "opacity": 0},{...{"rotateX": 0, "opacity": 1},duration:1.2,ease:'power3.out'},0.2);
+tl.fromTo("#s_end .inner",{"opacity": 0},{...{"opacity": 1},duration:0.5,ease:'none'},0.0);
+window.__timelines["s_end"] = tl;
+</script>
+</template>
+</body></html>

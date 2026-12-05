@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>s_3d</title></head>
+<body>
+<template>
+<div id="s_3d" data-composition-id="s_3d" data-width="1920" data-height="1080" data-duration="8.2">
+<div class="inner"><div class="split3d"><div class="panel3d" id="p_fixed"><h3>v1 pilot: fixed order</h3><div class="row3d"><span class="rid">VTF-001</span><span class="side r22">2022 left</span><span class="cols"><i></i><i></i><i></i><i></i></span></div><div class="row3d"><span class="rid">VTF-002</span><span class="side r22">2022 left</span><span class="cols"><i></i><i></i><i></i><i></i></span></div><div class="row3d"><span class="rid">VTF-003</span><span class="side r22">2022 left</span><span class="cols"><i></i><i></i><i></i><i></i></span></div><div class="row3d"><span class="rid">VTF-004</span><span class="side r22">2022 left</span><span class="cols"><i></i><i></i><i></i><i></i></span></div><div class="row3d"><span class="rid">VTF-005</span><span class="side r22">2022 left</span><span class="cols"><i></i><i></i><i></i><i></i></span></div><div class="row3d"><span class="rid">VTF-006</span><span class="side r22">2022 left</span><span class="cols"><i></i><i></i><i></i><i></i></span></div></div><div class="panel3d" id="p_rand"><h3>v2: randomised per case, held within the case</h3><div class="row3d"><span class="rid">VTF-001</span><span class="side r23">2023 left</span><span class="cols"><i></i><i></i><i></i><i></i></span></div><div class="row3d"><span class="rid">VTF-002</span><span class="side r22">2022 left</span><span class="cols"><i></i><i></i><i></i><i></i></span></div><div class="row3d"><span class="rid">VTF-003</span><span class="side r22">2022 left</span><span class="cols"><i></i><i></i><i></i><i></i></span></div><div class="row3d"><span class="rid">VTF-004</span><span class="side r22">2022 left</span><span class="cols"><i></i><i></i><i></i><i></i></span></div><div class="row3d"><span class="rid">VTF-005</span><span class="side r23">2023 left</span><span class="cols"><i></i><i></i><i></i><i></i></span></div><div class="row3d"><span class="rid">VTF-006</span><span class="side r22">2022 left</span><span class="cols"><i></i><i></i><i></i><i></i></span></div></div></div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s_3d .inner",{"opacity": 0, "y": 14},{...{"opacity": 1, "y": 0},duration:0.5,ease:'power2.out'},0.0);
+tl.fromTo("#s_3d .inner",{"opacity": 1},{...{"opacity": 0},duration:0.4,ease:'none'},7.8);
+tl.fromTo("#s_3d #p_fixed",{"rotateY": -35, "opacity": 0},{...{"rotateY": 0, "opacity": 1},duration:1.2,ease:'power2.out'},0.1);
+tl.fromTo("#s_3d #p_rand .row3d:nth-child(2)",{"backgroundColor": "rgba(0,0,0,0)"},{...{"backgroundColor": "rgba(255,159,90,0.22)"},duration:0.8,ease:'power2.out'},3.6);
+tl.fromTo("#s_3d #p_rand .row3d:nth-child(6)",{"backgroundColor": "rgba(0,0,0,0)"},{...{"backgroundColor": "rgba(255,159,90,0.22)"},duration:0.8,ease:'power2.out'},5.8);
+tl.fromTo("#s_3d #p_rand",{"scale": 1.0},{...{"scale": 1.03},duration:5.0,ease:'none'},2.8);
+tl.fromTo("#s_3d #p_rand",{"rotateY": 35, "opacity": 0},{...{"rotateY": 0, "opacity": 1},duration:1.2,ease:'power2.out'},0.7);
+tl.fromTo("#s_3d #p_rand .row3d:nth-child(2)",{"rotateX": -80, "opacity": 0},{...{"rotateX": 0, "opacity": 1},duration:0.6,ease:'power2.out'},1.3);
+tl.fromTo("#s_3d #p_rand .row3d:nth-child(3)",{"rotateX": -80, "opacity": 0},{...{"rotateX": 0, "opacity": 1},duration:0.6,ease:'power2.out'},1.55);
+tl.fromTo("#s_3d #p_rand .row3d:nth-child(4)",{"rotateX": -80, "opacity": 0},{...{"rotateX": 0, "opacity": 1},duration:0.6,ease:'power2.out'},1.8);
+tl.fromTo("#s_3d #p_rand .row3d:nth-child(5)",{"rotateX": -80, "opacity": 0},{...{"rotateX": 0, "opacity": 1},duration:0.6,ease:'power2.out'},2.05);
+tl.fromTo("#s_3d #p_rand .row3d:nth-child(6)",{"rotateX": -80, "opacity": 0},{...{"rotateX": 0, "opacity": 1},duration:0.6,ease:'power2.out'},2.3);
+tl.fromTo("#s_3d #p_rand .row3d:nth-child(7)",{"rotateX": -80, "opacity": 0},{...{"rotateX": 0, "opacity": 1},duration:0.6,ease:'power2.out'},2.55);
+window.__timelines["s_3d"] = tl;
+</script>
+</template>
+</body></html>

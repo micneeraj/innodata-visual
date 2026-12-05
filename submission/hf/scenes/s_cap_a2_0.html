@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>s_cap_a2_0</title></head>
+<body>
+<template>
+<div id="s_cap_a2_0" data-composition-id="s_cap_a2_0" data-width="1920" data-height="1080" data-duration="16.8">
+<div class="inner captext">We started with real Census population data. Our first test scored 100 percent. Then we spotted a flaw in our own experiment: 2022 was always on the left. Gemini could get the answer right without using the legend.</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s_cap_a2_0 .inner",{"opacity": 0, "y": 14},{...{"opacity": 1, "y": 0},duration:0.5,ease:'power2.out'},0.0);
+tl.fromTo("#s_cap_a2_0 .inner",{"opacity": 1},{...{"opacity": 0},duration:0.4,ease:'none'},16.4);
+window.__timelines["s_cap_a2_0"] = tl;
+</script>
+</template>
+</body></html>

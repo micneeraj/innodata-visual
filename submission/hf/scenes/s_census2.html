@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>s_census2</title></head>
+<body>
+<template>
+<div id="s_census2" data-composition-id="s_census2" data-width="1920" data-height="1080" data-duration="4.0">
+<div class="inner"><img class="fit" src="assets/img/census.png"></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s_census2 img",{"scale": 1.0},{...{"scale": 1.04},duration:4.0,ease:'none'},0);
+tl.fromTo("#s_census2 .inner",{"opacity": 0, "y": 14},{...{"opacity": 1, "y": 0},duration:0.5,ease:'power2.out'},0.0);
+tl.fromTo("#s_census2 .inner",{"opacity": 1},{...{"opacity": 0},duration:0.4,ease:'none'},3.6);
+window.__timelines["s_census2"] = tl;
+</script>
+</template>
+</body></html>

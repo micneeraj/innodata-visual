@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>s_card2</title></head>
+<body>
+<template>
+<div id="s_card2" data-composition-id="s_card2" data-width="1920" data-height="1080" data-duration="22.8">
+<div class="inner"><div class="card-over"><div class="kpis"><div class="kpi">10 verified cases, each variant run 3 times</div><div class="kpi">2022 left: <b>10/10</b> correct at clear, <b>10/10</b> at close</div><div class="kpi">2023 left: <b>3/10</b> at clear, <b>0/10</b> at close</div><div class="kpi">All 3 repeats agreed for every variant</div></div><div class="chip model">Model tested: Gemini 3.1 Flash-Lite</div></div><img class="crop c2a" src="assets/img/leftbar_chart.png"><img class="crop c2b" src="assets/img/leftbar_table.png"><div class="replaytag">Replay of recorded Gemini responses</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s_card2 img",{"scale": 1.0},{...{"scale": 1.04},duration:22.8,ease:'none'},0);
+tl.fromTo("#s_card2 .inner",{"opacity": 0, "y": 14},{...{"opacity": 1, "y": 0},duration:0.5,ease:'power2.out'},0.0);
+tl.fromTo("#s_card2 .inner",{"opacity": 1},{...{"opacity": 0},duration:0.4,ease:'none'},22.4);
+window.__timelines["s_card2"] = tl;
+</script>
+</template>
+</body></html>

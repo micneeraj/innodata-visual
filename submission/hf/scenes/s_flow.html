@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>s_flow</title></head>
+<body>
+<template>
+<div id="s_flow" data-composition-id="s_flow" data-width="1920" data-height="1080" data-duration="4.2">
+<div class="inner"><div class="flow3d"><div class="node3d" id="n0">Census data</div><div class="node3d" id="n1">Verified answer</div><div class="node3d" id="n2">Chart variants</div><div class="node3d" id="n3">Gemini responses</div><div class="node3d" id="n4">Scored report</div></div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s_flow .inner",{"opacity": 0, "y": 14},{...{"opacity": 1, "y": 0},duration:0.5,ease:'power2.out'},0.0);
+tl.fromTo("#s_flow .inner",{"opacity": 1},{...{"opacity": 0},duration:0.4,ease:'none'},3.8);
+tl.fromTo("#s_flow #n0",{"rotateY": -90, "opacity": 0},{...{"rotateY": 0, "opacity": 1},duration:0.6,ease:'power2.out'},0.2);
+tl.fromTo("#s_flow #n1",{"rotateY": -90, "opacity": 0},{...{"rotateY": 0, "opacity": 1},duration:0.6,ease:'power2.out'},0.8);
+tl.fromTo("#s_flow #n2",{"rotateY": -90, "opacity": 0},{...{"rotateY": 0, "opacity": 1},duration:0.6,ease:'power2.out'},1.4);
+tl.fromTo("#s_flow #n3",{"rotateY": -90, "opacity": 0},{...{"rotateY": 0, "opacity": 1},duration:0.6,ease:'power2.out'},2.0);
+tl.fromTo("#s_flow #n4",{"rotateY": -90, "opacity": 0},{...{"rotateY": 0, "opacity": 1},duration:0.6,ease:'power2.out'},2.6);
+window.__timelines["s_flow"] = tl;
+</script>
+</template>
+</body></html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>s_flo_end</title></head>
+<body>
+<template>
+<div id="s_flo_end" data-composition-id="s_flo_end" data-width="1920" data-height="1080" data-duration="8.0">
+<div class="inner"><div class="banner">Verified answer: <b>Florence</b></div><div class="pair pairlow"><img class="half" src="assets/img/flo_orig.png"><img class="half" src="assets/img/flo_swap.png"></div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s_flo_end img",{"scale": 1.0},{...{"scale": 1.04},duration:8.0,ease:'none'},0);
+tl.fromTo("#s_flo_end .inner",{"opacity": 0, "y": 14},{...{"opacity": 1, "y": 0},duration:0.5,ease:'power2.out'},0.0);
+tl.fromTo("#s_flo_end .inner",{"opacity": 1},{...{"opacity": 0},duration:0.4,ease:'none'},7.6);
+window.__timelines["s_flo_end"] = tl;
+</script>
+</template>
+</body></html>

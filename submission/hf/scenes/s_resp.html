@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>s_resp</title></head>
+<body>
+<template>
+<div id="s_resp" data-composition-id="s_resp" data-width="1920" data-height="1080" data-duration="3.2">
+<div class="inner"><div class="resp"><div class="lbl">Gemini answers for VTF-001 (replay)</div><div class="respline"><span>Clear</span><b>Bulverde</b></div><div class="respline"><span>Close</span><b>Bulverde</b></div><div class="respline"><span>Very close</span><b>Bulverde</b></div><div class="respline"><span>Extreme</span><b>Bulverde</b></div></div><div class="replaytag">Replay of recorded Gemini responses</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s_resp .inner",{"opacity": 0, "y": 14},{...{"opacity": 1, "y": 0},duration:0.5,ease:'power2.out'},0.0);
+tl.fromTo("#s_resp .inner",{"opacity": 1},{...{"opacity": 0},duration:0.4,ease:'none'},2.8);
+window.__timelines["s_resp"] = tl;
+</script>
+</template>
+</body></html>
