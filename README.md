@@ -177,3 +177,17 @@ archive/v1/                      first design, kept for comparison
 ```
 
 Built by Neeraj Kumar
+
+## Main-run headline numbers (explicit)
+
+Clear to close: accuracy 71.7% to 58.3% (−13.3 pp) on 60 paired cases (240 charts). 8 of 43 baseline-correct answers became incorrect (18.6%); 0 incorrect answers became correct; McNemar p = 0.0078. With close colours and 2023 on the left, 22 of 25 wrong answers matched the years-reversed result.
+
+## Recommendation
+
+When a chart's series differ only by colour, test the model with the series order swapped and the colours changed before trusting its answer.
+
+## Order-swap test (separate experiment)
+
+The same charts in both year orders, at Clear and Close colours only, three fresh requests per image, free tier, one request at a time. Run with `python run_swap_test.py`, or `python run_swap_test.py --replay` to summarise recorded answers without API calls. It has its own image folder (`tasks/swap_images/`), its own response cache (`results/swap_test/responses.jsonl`) and its own summary (`results/swap_test/summary.json`). The main 60-case results are unchanged.
+
+Status: partial. 66 of 120 requests are answered. The run stopped at the first quota error (request 67, VTF-008 swapped clear, run 2), with 54 requests remaining. The table in the dashboard shows only the answered runs.

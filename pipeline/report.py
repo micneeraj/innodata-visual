@@ -442,7 +442,23 @@ def build_dashboard(cases, grades, results, validation, out_dir):
     hb = ob["close"]["2023"]
     headline = (f"With clearly distinguishable colours (close, &Delta;E {palette['close']['measured_delta_e']:.1f}) "
                 f"and 2023 on the left, the model was right in <b>{hb['correct']} of {hb['scored']}</b> complete cases.")
+    c = comp["close"]
+    wrong_close23 = ob["close"]["2023"]
+    main_summary = (
+        f"Clear to close: accuracy {lv['clear']['accuracy_pct']:.1f}% to {lv['close']['accuracy_pct']:.1f}% "
+        f"({c['net_change_pp']:+.1f} pp) on {c['matched_n']} paired cases ({c['matched_n'] * 4} charts). "
+        f"{c['correct_to_incorrect']} of {c['clear_correct']} baseline-correct answers became incorrect "
+        f"({c['correct_to_incorrect_rate_pct']:.1f}%); {c['incorrect_to_correct']} incorrect answers became correct; "
+        f"McNemar p = {c['mcnemar_exact_p']}. With close colours and 2023 on the left, "
+        f"{wrong_close23['wrong_matching_reversed']} of {wrong_close23['wrong']} wrong answers matched the years-reversed result.")
+    try:
+        from . import swap as _swap
+        swap_html = _swap.section_html()
+    except Exception as exc:  # the dashboard must still build if the swap test is missing
+        swap_html = f"<p class='note'>Order-swap test unavailable: {html.escape(str(exc))}</p>"
     values = dict(
+        main_summary=html.escape(main_summary),
+        swap_section=swap_html,
         headline=headline,
         order_rows=order_rows,
         partial_banner=partial_banner,

@@ -1,0 +1,158 @@
+{
+  "generated_utc": "2026-12-05T05:15:01+00:00",
+  "design": "order-swap-test-v1",
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0,
+  "cases": 10,
+  "runs_per_image": 3,
+  "table": [
+    {
+      "order": "original",
+      "level": "clear",
+      "requests": 30,
+      "scored": 13,
+      "correct": 11,
+      "accuracy_pct": 84.62,
+      "wrong": 2,
+      "wrong_matching_reversed": 2,
+      "api_errors": 0,
+      "not_run": 17,
+      "pairwise_agreement_pct": 100.0,
+      "cases_all_runs_agree": 0,
+      "cases": 10
+    },
+    {
+      "order": "original",
+      "level": "close",
+      "requests": 30,
+      "scored": 18,
+      "correct": 10,
+      "accuracy_pct": 55.56,
+      "wrong": 8,
+      "wrong_matching_reversed": 6,
+      "api_errors": 0,
+      "not_run": 12,
+      "pairwise_agreement_pct": 100.0,
+      "cases_all_runs_agree": 1,
+      "cases": 10
+    },
+    {
+      "order": "swapped",
+      "level": "clear",
+      "requests": 30,
+      "scored": 21,
+      "correct": 11,
+      "accuracy_pct": 52.38,
+      "wrong": 10,
+      "wrong_matching_reversed": 8,
+      "api_errors": 1,
+      "not_run": 8,
+      "pairwise_agreement_pct": 100.0,
+      "cases_all_runs_agree": 3,
+      "cases": 10
+    },
+    {
+      "order": "swapped",
+      "level": "close",
+      "requests": 30,
+      "scored": 14,
+      "correct": 7,
+      "accuracy_pct": 50.0,
+      "wrong": 7,
+      "wrong_matching_reversed": 5,
+      "api_errors": 0,
+      "not_run": 16,
+      "pairwise_agreement_pct": 100.0,
+      "cases_all_runs_agree": 0,
+      "cases": 10
+    }
+  ],
+  "anchor_VTF-005": {
+    "original|clear": [
+      {
+        "run": 1,
+        "answer": null,
+        "status": "not_run"
+      },
+      {
+        "run": 2,
+        "answer": null,
+        "status": "not_run"
+      },
+      {
+        "run": 3,
+        "answer": "Florence",
+        "status": "ok"
+      }
+    ],
+    "original|close": [
+      {
+        "run": 1,
+        "answer": null,
+        "status": "not_run"
+      },
+      {
+        "run": 2,
+        "answer": "Millbrae",
+        "status": "ok"
+      },
+      {
+        "run": 3,
+        "answer": "Millbrae",
+        "status": "ok"
+      }
+    ],
+    "swapped|clear": [
+      {
+        "run": 1,
+        "answer": "Florence",
+        "status": "ok"
+      },
+      {
+        "run": 2,
+        "answer": "Florence",
+        "status": "ok"
+      },
+      {
+        "run": 3,
+        "answer": "Florence",
+        "status": "ok"
+      }
+    ],
+    "swapped|close": [
+      {
+        "run": 1,
+        "answer": "Florence",
+        "status": "ok"
+      },
+      {
+        "run": 2,
+        "answer": "Florence",
+        "status": "ok"
+      },
+      {
+        "run": 3,
+        "answer": null,
+        "status": "not_run"
+      }
+    ]
+  },
+  "expected": {
+    "VTF-001": "St. Joseph",
+    "VTF-002": "Mount Pleasant",
+    "VTF-003": "Moberly",
+    "VTF-004": "Twentynine Palms",
+    "VTF-005": "Florence",
+    "VTF-006": "Fort Myers Beach",
+    "VTF-007": "Susanville",
+    "VTF-008": "Crescent",
+    "VTF-009": "Tallulah",
+    "VTF-010": "Ionia"
+  },
+  "status_counts": {
+    "ok": 66,
+    "api_error": 1
+  },
+  "run": {},
+  "structure_check": "pass"
+}

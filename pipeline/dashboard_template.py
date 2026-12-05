@@ -134,6 +134,7 @@ code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-ra
   <section class="card">
     <h2>Accuracy by series order</h2>
     <p class="headline">@@HEADLINE@@</p>
+    <p class="sub">@@MAIN_SUMMARY@@</p>
     <p class="sub"><b>Accuracy tests</b> (Clear, Close): colours are humanly distinguishable. <b>Position-bias tests</b> (Very close, Extreme): Delta E 4.0 and 2.1 are not humanly distinguishable, so the question is not answerable from the image. At those levels the model defaults to "left bar = 2022".</p>
     @@PARTIAL_BANNER@@
     <p class="sub">Left bar = which series sits on the left. "Wrong = years reversed" counts wrong answers that name the city with the largest increase, which is what the answer would be if the two years were swapped.</p>
@@ -143,6 +144,10 @@ code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-ra
         <tbody>@@ORDER_ROWS@@</tbody>
       </table>
     </div>
+  </section>
+
+  <section class="card">
+    @@SWAP_SECTION@@
   </section>
 
   <section class="two-col">
