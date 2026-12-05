@@ -212,58 +212,118 @@ def write_summary(summary):
     (SWAP_DIR / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
 
+def load_summary(summary_path=None):
+    path = summary_path or (SWAP_DIR / "summary.json")
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def _img_uri(path):
+    import base64
+    return "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode()
+
+
+def _answers_html(runs):
+    import html as h
+    return "".join(
+        f"<li><span class='run'>Run {x['run']}</span> <b>{h.escape(str(x['answer'] or x['status']))}</b></li>"
+        for x in runs)
+
+
+def florence_hero_html(s, anchor="VTF-005"):
+    """Hero block: the same chart in both year orders at close colours, with the verified answer and all 3 runs."""
+    import html as h
+    expected = h.escape(s["expected"][anchor])
+    sides = []
+    for order, title, left in (("original", "Original order", "2023 on the left"),
+                               ("swapped", "Swapped order", "2022 on the left")):
+        img = config.TASK_DIR / "swap_images" / f"{anchor}_{order}_close.png"
+        runs = s["anchor_VTF-005"][f"{order}|close"]
+        sides.append(
+            f"<figure class='anchor-card'><figcaption class='anchor-head'><span>{title}</span>"
+            f"<em>{left} &middot; close colours</em></figcaption>"
+            f"<img src='{_img_uri(img)}' alt='{anchor} {title}, close colours'>"
+            f"<div class='anchor-answers'><div class='lbl'>Model answers, 3 runs</div>"
+            f"<ul class='runs'>{_answers_html(runs)}</ul></div></figure>")
+    return (
+        "<div class='anchor'>"
+        f"<div class='anchor-meta'><span class='lbl'>Anchor case {anchor} &middot; Florence</span>"
+        f"<span class='verified'>Verified answer: <b>{expected}</b></span></div>"
+        f"<div class='anchor-grid'>{''.join(sides)}</div></div>")
+
+
+def key_findings_items(results, s):
+    """Key-findings strip. Every figure comes from results.json and the swap summary."""
+    lv = results["level_summary"]
+    comp = results["comparisons"]["close"]
+    cases = results["cases_total"]
+    items = [
+        (f"{cases} paired cases / {cases * 4} charts", "Main run, all answered"),
+        (f"{lv['clear']['accuracy_pct']:.1f}% to {lv['close']['accuracy_pct']:.1f}%",
+         "Clear to close accuracy"),
+        (f"{comp['correct_to_incorrect']} of {comp['clear_correct']} flipped",
+         f"Baseline-correct answers that became incorrect, McNemar p = {comp['mcnemar_exact_p']}"),
+    ]
+    if s:
+        by = {(r["left"], r["level"]): r for r in s["by_left"]}
+        a = by[("2022", "clear")]["correct"] + by[("2022", "close")]["correct"]
+        n = by[("2022", "clear")]["scored"] + by[("2022", "close")]["scored"]
+        c = by[("2023", "close")]
+        agree = all(r["pairwise_agreement_pct"] == 100.0 for r in s["table"] if r["pairwise_agreement_pct"] is not None)
+        items += [
+            (f"{a}/{n}", "Swap test, 2022 on the left (clear and close)"),
+            (f"{c['correct']}/{c['scored']}", "Swap test, 2023 on the left at close colours"),
+            ("Agree 100%" if agree else "Agree varies", "Run-to-run agreement, every swap cell"),
+        ]
+    return "".join(f"<div class='finding'><div class='fv'>{h_(v)}</div><div class='fk'>{h_(k)}</div></div>"
+                   for v, k in items)
+
+
+def h_(text):
+    import html as h
+    return h.escape(str(text))
+
+
 def section_html(summary_path=None):
     """HTML for the dashboard's order-swap section. Empty note if the test has not been summarised yet."""
-    import base64
-    import html as h
-    path = summary_path or (SWAP_DIR / "summary.json")
-    if not path.exists():
+    s = load_summary(summary_path)
+    if s is None:
         return "<p class='note'>Order-swap test not run yet.</p>"
-    s = json.loads(path.read_text(encoding="utf-8"))
+
     def pct(v):
         return "n/a" if v is None else f"{v:.1f}%"
 
     rows = "".join(
-        f"<tr><td>{'Original order' if r['order'] == 'original' else 'Swapped order'}</td>"
-        f"<td>{'Clear' if r['level'] == 'clear' else 'Close'}</td><td>{r['requests']}</td>"
-        f"<td>{r['correct']} / {r['scored']}</td><td>{pct(r['accuracy_pct'])}</td>"
+        f"<tr><td>{'Original' if r['order'] == 'original' else 'Swapped'}</td>"
+        f"<td>{'Clear' if r['level'] == 'clear' else 'Close'}</td><td>{r['scored']}</td>"
+        f"<td>{r['correct']}</td><td>{pct(r['accuracy_pct'])}</td>"
         f"<td>{r['wrong']}</td><td>{r['wrong_matching_reversed']}</td>"
-        f"<td>{pct(r['pairwise_agreement_pct'])}</td>"
-        f"<td>{r['cases_all_runs_agree']} / {r['cases']}</td></tr>"
+        f"<td>{pct(r['pairwise_agreement_pct'])}</td></tr>"
         for r in s["table"])
     left_rows = "".join(
         f"<tr><td>{r['left']}-left</td><td>{'Clear' if r['level'] == 'clear' else 'Close'}</td>"
-        f"<td>{r['correct']} / {r['scored']}</td><td>{pct(r['accuracy_pct'])}</td>"
+        f"<td>{r['scored']}</td><td>{r['correct']}</td><td>{pct(r['accuracy_pct'])}</td>"
         f"<td>{r['wrong']}</td><td>{r['wrong_matching_reversed']}</td></tr>"
         for r in s.get("by_left", []))
-    expected = s["expected"]
-    anchor = "VTF-005"
-    cards = []
-    for order, label in (("original", "Original order"), ("swapped", "Swapped order")):
-        for level, lname in (("clear", "Clear"), ("close", "Close")):
-            img = config.ROOT / "tasks" / "swap_images" / f"{anchor}_{order}_{level}.png"
-            b64 = base64.b64encode(img.read_bytes()).decode()
-            runs = s["anchor_VTF-005"][f"{order}|{level}"]
-            run_list = "".join(f"<li>run {x['run']}: <b>{h.escape(str(x['answer'] or x['status']))}</b></li>" for x in runs)
-            cards.append(
-                f"<figure class='hero-card'><div class='hero-tag'>{label} &middot; {lname}</div>"
-                f"<img src='data:image/png;base64,{b64}' alt='{anchor} {label} {lname}'>"
-                f"<figcaption><div><span class='lbl'>Verified answer</span>{h.escape(expected[anchor])}</div>"
-                f"<div><span class='lbl'>Model answers</span><ul class='plain'>{run_list}</ul></div></figcaption></figure>")
+    done = s["status_counts"].get("ok", 0)
+    total = s["run"].get("total", done) if s.get("run") else done
+    status = (f"{done} of {total} requests answered" if done == total
+              else f"{done} of {total} requests answered (partial)")
     return (
-        "<h2>Order-swap test</h2>"
-        f"<p class='sub'>The same charts in both year orders, at Clear and Close colours, three fresh requests each "
-        f"(model {h.escape(s['model'])}, temperature {s['temperature']}). Structure check: {h.escape(str(s['structure_check']))}.</p>"
-        f"<div class='table-wrap'><table><thead><tr><th>Order</th><th>Colour</th><th>Requests</th><th>Correct</th>"
-        f"<th>Accuracy</th><th>Wrong</th><th>Wrong = years reversed</th><th>Run-to-run agreement</th><th>Cases where all 3 runs agree</th>"
-        f"</tr></thead><tbody>{rows}</tbody></table></div>"
-        f"<h3>By year on the left bar</h3>"
-        f"<div class='table-wrap'><table><thead><tr><th>Left bar</th><th>Colour</th><th>Correct</th>"
-        f"<th>Accuracy</th><th>Wrong</th><th>Wrong = years reversed</th></tr></thead><tbody>{left_rows}</tbody></table></div>"
-        f"<p class='sub'>Anchor case {anchor} (Florence). Its original order is 2023 on the left.</p>"
-        f"<div class='hero-cards'>{''.join(cards)}</div>")
-
-
+        "<div class='section-head'><h2>Order-swap test</h2>"
+        f"<p class='sub'>The same ten pilot charts in both year orders, at Clear and Close colours, three fresh "
+        f"requests per image. {h_(status)}. Model {h_(s['model'])}, temperature {s['temperature']}. "
+        f"Structure check: {h_(s['structure_check'])}.</p></div>"
+        "<div class='swap-grid'>"
+        "<div><h3>Accuracy by year on the left bar</h3><div class='chart-box'><canvas id='swapChart' aria-label='Swap test accuracy by left-bar year'></canvas></div></div>"
+        "<div><h3>Original vs swapped order</h3><div class='table-wrap'><table><thead><tr><th>Order</th><th>Colour</th>"
+        "<th>Scored</th><th>Correct</th><th>Accuracy</th><th>Wrong</th><th>Wrong = years reversed</th><th>Run agreement</th>"
+        f"</tr></thead><tbody>{rows}</tbody></table></div></div></div>"
+        "<h3>By year on the left bar</h3>"
+        "<div class='table-wrap'><table><thead><tr><th>Left bar</th><th>Colour</th><th>Scored</th><th>Correct</th>"
+        "<th>Accuracy</th><th>Wrong</th><th>Wrong = years reversed</th></tr></thead>"
+        f"<tbody>{left_rows}</tbody></table></div>"
+        "<h3>Anchor case VTF-005 (Florence), all runs</h3>"
+        f"{florence_hero_html(s)}")
 
 def left_summary(manifest, responses):
     """Accuracy grouped by which year is on the left bar, at each colour level (answered runs only)."""

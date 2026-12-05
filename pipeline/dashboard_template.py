@@ -10,72 +10,105 @@ DASHBOARD_TEMPLATE = r"""<!doctype html>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 :root{
-  --bg:#f4f5f9; --panel:#ffffff; --ink:#151b2b; --muted:#5d6678; --line:#e3e7ef;
-  --brand:#1f4e8c; --brand-2:#d95f02; --ok:#1f7a4d; --ok-bg:#e4f5ec; --bad:#a3322a; --bad-bg:#fbe7e5;
-  --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+  --bg:#f5f6fa; --panel:#ffffff; --panel-2:#fbfbfd; --ink:#121826; --muted:#5b6578; --line:#e4e8f0;
+  --brand:#16397a; --brand-2:#c85a14; --accent:#2a6fd1; --ok:#17683f; --ok-bg:#e3f4eb; --bad:#9e2f27; --bad-bg:#fbe8e6;
+  --hero-a:#0d2456; --hero-b:#1c4a93; --hero-c:#2f6fc0;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 30px rgba(16,24,40,.07);
+  --radius:20px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0e1322; --panel:#161d30; --ink:#e9edf6; --muted:#9aa4b8; --line:#26304a;
-    --brand:#7fb0ff; --brand-2:#ff9a4d; --ok:#5fd39a; --ok-bg:#15332a; --bad:#ff8a80; --bad-bg:#3a1d1d;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+    --bg:#0a0f1d; --panel:#131b2e; --panel-2:#17213a; --ink:#e8edf7; --muted:#97a3b8; --line:#243050;
+    --brand:#9dbfff; --brand-2:#ff9f5a; --accent:#6aa4ff; --ok:#6fe0a6; --ok-bg:#133227; --bad:#ff9189; --bad-bg:#3a1d1d;
+    --hero-a:#060b18; --hero-b:#0f2350; --hero-c:#1d4390;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 36px rgba(0,0,0,.4);
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0e1322; --panel:#161d30; --ink:#e9edf6; --muted:#9aa4b8; --line:#26304a;
-  --brand:#7fb0ff; --brand-2:#ff9a4d; --ok:#5fd39a; --ok-bg:#15332a; --bad:#ff8a80; --bad-bg:#3a1d1d;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+  --bg:#0a0f1d; --panel:#131b2e; --panel-2:#17213a; --ink:#e8edf7; --muted:#97a3b8; --line:#243050;
+  --brand:#9dbfff; --brand-2:#ff9f5a; --accent:#6aa4ff; --ok:#6fe0a6; --ok-bg:#133227; --bad:#ff9189; --bad-bg:#3a1d1d;
+  --hero-a:#060b18; --hero-b:#0f2350; --hero-c:#1d4390;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 36px rgba(0,0,0,.4);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-header.hero-top{background:linear-gradient(135deg,#14306a 0%,#1f4e8c 55%,#2d6cb5 100%);color:#fff;padding:52px 0 96px}
-header.hero-top .eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px;opacity:.8;margin:0 0 14px}
-header.hero-top h1{font-size:clamp(26px,4.2vw,42px);line-height:1.15;margin:0 0 14px;font-weight:700;max-width:820px}
-header.hero-top p.lead{margin:0;max-width:760px;opacity:.9;font-size:16px}
-.strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.strip span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-size:13px}
-main{margin-top:-64px;position:relative;padding-bottom:40px}
-section{margin-bottom:28px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:24px}
-.card h2{margin:0 0 4px;font-size:19px}
-.card .sub{color:var(--muted);margin:0 0 18px;font-size:14px}
-.grid-hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:22px;align-items:start}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{letter-spacing:-.01em}
+/* hero */
+header.hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(120,170,255,.35),transparent 60%),linear-gradient(135deg,var(--hero-a) 0%,var(--hero-b) 55%,var(--hero-c) 100%);color:#fff;padding:56px 0 150px;position:relative;overflow:hidden}
+header.hero .eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:11.5px;opacity:.75;margin:0 0 16px;font-weight:600}
+header.hero h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:0 0 16px;font-weight:750;max-width:860px}
+header.hero p.lead{margin:0;max-width:780px;opacity:.88;font-size:16px}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.strip span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:5px 12px;border-radius:999px;font-size:12.5px;backdrop-filter:blur(4px)}
+main.wrap{margin-top:-108px;position:relative;padding-bottom:24px}
+section{margin-bottom:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+.card h2,.section-head h2{margin:0 0 4px;font-size:21px;font-weight:700}
+.card .sub,.section-head .sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+h3{font-size:14px;margin:22px 0 10px;color:var(--brand);text-transform:uppercase;letter-spacing:.08em}
+/* key findings strip */
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:26px}
+.finding{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;box-shadow:var(--shadow);position:relative}
+.finding:before{content:"";position:absolute;left:16px;top:0;width:32px;height:3px;border-radius:0 0 3px 3px;background:var(--brand-2)}
+.fv{font-size:21px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--brand);line-height:1.2}
+.fk{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+/* florence anchor hero */
+.anchor{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.anchor-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px}
+.verified{font-size:14px}
+.verified b{color:var(--ok)}
+.anchor-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.anchor-card{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.anchor-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line);font-weight:650;font-size:14px}
+.anchor-head em{font-style:normal;color:var(--muted);font-weight:500;font-size:12.5px}
+.anchor-card img{width:100%;display:block;background:#fff}
+.anchor-answers{padding:12px 14px 14px}
+.runs{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.runs li{display:flex;gap:10px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.run{font-size:12px;color:var(--muted);min-width:52px}
+/* general */
+.grid-hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
 .hero-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.hero-card{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.hero-tag{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-weight:600;font-size:13px;border-bottom:1px solid var(--line)}
+.hero-card{margin:0;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.hero-tag{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-weight:650;font-size:13px;border-bottom:1px solid var(--line)}
 .hero-tag span{color:var(--brand-2);font-variant-numeric:tabular-nums}
 .hero-card img{width:100%;display:block;background:#fff}
 .hero-card figcaption{padding:12px;font-size:13px;display:grid;gap:6px}
-.lbl{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;justify-self:start}
-.headline{font-size:17px;font-weight:600;margin:0 0 12px;padding:12px 14px;border-left:4px solid var(--brand-2);background:var(--bg);border-radius:10px}
+.lbl{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:650;justify-self:start}
 .badge.ok{background:var(--ok-bg);color:var(--ok)} .badge.bad{background:var(--bad-bg);color:var(--bad)}
+.headline{font-size:17.5px;font-weight:650;margin:0 0 12px;padding:14px 16px;border-left:4px solid var(--brand-2);background:var(--panel-2);border-radius:12px}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
-.kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
-.kpi .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--brand)}
-.kpi .k{font-size:12px;color:var(--muted);margin-top:2px}
+.kpi{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:13px}
+.kpi .v{font-size:23px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--brand)}
+.kpi .k{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:9px 8px;border-top:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
-th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;border-top:none}
+th,td{padding:10px 9px;border-top:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+th{font-weight:650;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;border-top:none}
+tbody tr:hover td{background:var(--panel-2)}
 .table-wrap{overflow-x:auto}
-.charts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .chart-box{position:relative;height:300px}
+.swap-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:start}
 ol.steps,ul.plain{padding-left:20px;margin:0} ol.steps li,ul.plain li{margin:0 0 10px}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .note{font-size:13px;color:var(--muted);margin-top:12px}
-footer{color:var(--muted);text-align:center;padding:24px 0 40px;font-size:13px}
-code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:13px}
-@media (max-width:900px){
-  .grid-hero,.charts,.two-col{grid-template-columns:1fr}
-  .hero-cards{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.section-head{margin-bottom:6px}
+footer{color:var(--muted);text-align:center;padding:30px 0 44px;font-size:13px;letter-spacing:.02em}
+code{background:var(--panel-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:12.5px}
+a{color:var(--accent)}
+@media (max-width:960px){
+  .grid-hero,.charts,.two-col,.swap-grid{grid-template-columns:1fr}
+  .anchor-grid{grid-template-columns:1fr}
+  main.wrap{margin-top:-96px}
 }
-@media (max-width:420px){ .wrap{padding:0 12px} .kpis{grid-template-columns:1fr} }
+@media (max-width:520px){ .wrap{padding:0 14px} .kpis{grid-template-columns:1fr} .card{padding:20px} header.hero{padding-bottom:140px} }
 </style>
 </head>
 <body>
-<header class="hero-top">
+<header class="hero">
   <div class="wrap">
     <p class="eyebrow">Innodata AI Hackathon 2026 &middot; Visual Task Factory</p>
     <h1>Does a smaller colour gap make a vision model misread a chart?</h1>
@@ -90,6 +123,16 @@ code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-ra
 </header>
 
 <main class="wrap">
+  <section class="findings" aria-label="Key findings">@@KEY_FINDINGS@@</section>
+
+  <section class="card">
+    <div class="section-head">
+      <h2>The same chart, both year orders</h2>
+      <p class="sub">Anchor case VTF-005 at close colours. Only which year sits on the left bar differs. The verified answer comes from the Census numbers.</p>
+    </div>
+    @@FLORENCE@@
+  </section>
+
   <section class="card">
     <div class="grid-hero">
       <div>
@@ -123,7 +166,7 @@ code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-ra
         <tbody>@@PAIR_ROWS@@</tbody>
       </table>
     </div>
-    <div class="charts" style="margin-top:22px">
+    <div class="charts" style="margin-top:24px">
       <div class="chart-box"><canvas id="accChart" aria-label="Accuracy by colour level"></canvas></div>
       <div class="chart-box"><canvas id="transChart" aria-label="Transition counts"></canvas></div>
     </div>
@@ -179,14 +222,14 @@ code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-ra
 <script>
 const DATA = @@CHART_DATA@@;
 const css = getComputedStyle(document.documentElement);
-const ink = css.getPropertyValue('--ink').trim() || '#151b2b';
-const grid = 'rgba(128,134,150,0.18)';
+const ink = css.getPropertyValue('--ink').trim() || '#121826';
+const grid = 'rgba(128,134,150,0.16)';
 Chart.defaults.color = ink;
 Chart.defaults.font.family = '"Segoe UI", system-ui, sans-serif';
 new Chart(document.getElementById('accChart'), {
   type: 'bar',
   data: { labels: DATA.levels, datasets: [{ label: 'Accuracy (%)', data: DATA.acc,
-    backgroundColor: ['#1f4e8c', '#7a6aa8', '#d95f02', '#2a9d8f'], borderRadius: 8 }] },
+    backgroundColor: ['#16397a', '#6b5ba6', '#c85a14', '#2a9d8f'], borderRadius: 10 }] },
   options: { responsive: true, maintainAspectRatio: false,
     plugins: { legend: { display: false }, title: { display: true, text: 'Accuracy by colour level', align: 'start' } },
     scales: { y: { beginAtZero: true, max: 100, grid: { color: grid } }, x: { grid: { display: false } } } }
@@ -194,12 +237,22 @@ new Chart(document.getElementById('accChart'), {
 new Chart(document.getElementById('transChart'), {
   type: 'bar',
   data: { labels: DATA.pairs, datasets: [
-    { label: 'Correct to incorrect', data: DATA.c2i.slice(1), backgroundColor: '#a3322a', borderRadius: 6 },
-    { label: 'Incorrect to correct', data: DATA.i2c.slice(1), backgroundColor: '#1f7a4d', borderRadius: 6 } ] },
+    { label: 'Correct to incorrect', data: DATA.c2i.slice(1), backgroundColor: '#9e2f27', borderRadius: 8 },
+    { label: 'Incorrect to correct', data: DATA.i2c.slice(1), backgroundColor: '#17683f', borderRadius: 8 } ] },
   options: { responsive: true, maintainAspectRatio: false,
     plugins: { title: { display: true, text: 'Transitions on matched cases', align: 'start' } },
     scales: { y: { beginAtZero: true, grid: { color: grid } }, x: { grid: { display: false } } } }
 });
+if (DATA.swap && DATA.swap.labels.length && document.getElementById('swapChart')) {
+  new Chart(document.getElementById('swapChart'), {
+    type: 'bar',
+    data: { labels: DATA.swap.labels, datasets: [{ label: 'Accuracy (%)', data: DATA.swap.acc,
+      backgroundColor: ['#16397a', '#2a6fd1', '#c85a14', '#9e2f27'], borderRadius: 10 }] },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, title: { display: true, text: 'Accuracy by year on the left bar (answered runs)', align: 'start' } },
+      scales: { y: { beginAtZero: true, max: 100, grid: { color: grid } }, x: { grid: { display: false } } } }
+  });
+}
 </script>
 </body>
 </html>

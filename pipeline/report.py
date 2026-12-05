@@ -318,7 +318,8 @@ def write_review_sheet(cases, grades, palette, pilot_ids, csv_path, html_path):
             f'<section class="case"><header><h2>{esc(row["case_id"])}</h2>'
             f'<span class="pill">{"pilot" if row["pilot"] == "yes" else "scaled"}</span>'
             f'<span class="pill">left bar = {esc(row["series_left_bar"])}</span>'
-            f'<span class="pill pending">manual check: pending</span></header>'
+            f'<span class="pill{" verified" if row["manual_check"] == "verified" else " pending"}">'
+            f'manual check: {esc(row["manual_check"])}</span></header>'
             f'<p class="q">{esc(row["question"])}</p>'
             f'<p><b>Expected (from source values):</b> {esc(row["expected_answer"])}</p>'
             f'<p class="small"><b>2022:</b> {esc(row["cities_2022"])}<br><b>2023:</b> {esc(row["cities_2023"])}</p>'
@@ -328,23 +329,39 @@ def write_review_sheet(cases, grades, palette, pilot_ids, csv_path, html_path):
             f'<tr><th>Grade</th>{grade_cells}</tr></table></section>')
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Review sheet</title>
+<title>Review sheet | Visual Task Factory</title>
 <style>
-body{{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;padding:24px;background:#f5f6f8;color:#1d2330}}
-h1{{margin:0 0 4px}} .lead{{color:#5b6475;margin:0 0 20px}}
-.case{{background:#fff;border-radius:14px;padding:20px;margin:0 0 18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}}
-.case header{{display:flex;gap:10px;align-items:center;flex-wrap:wrap}} .case h2{{margin:0;font-size:20px}}
-.pill{{font-size:12px;background:#e8eefc;color:#1f4e8c;padding:3px 10px;border-radius:99px}}
-.pill.pending{{background:#fff4e0;color:#8a5a00}}
-.q{{font-weight:600}} .small{{font-size:13px;color:#4a5263}}
-.imgs{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}}
-.imgs img{{width:100%;border-radius:8px;border:1px solid #e2e5eb}} figcaption{{font-size:13px;color:#5b6475;text-align:center}}
-table{{border-collapse:collapse;width:100%;font-size:14px}} th,td{{border-top:1px solid #e6e9ef;padding:8px;text-align:left}}
+:root{{--bg:#f5f6fa;--panel:#fff;--ink:#121826;--muted:#5b6578;--line:#e4e8f0;--brand:#16397a;--ok:#17683f;--ok-bg:#e3f4eb;--warn:#8a5a00;--warn-bg:#fff3dc}}
+@media (prefers-color-scheme: dark){{:root:not([data-theme="light"]){{--bg:#0a0f1d;--panel:#131b2e;--ink:#e8edf7;--muted:#97a3b8;--line:#243050;--brand:#9dbfff;--ok:#6fe0a6;--ok-bg:#133227;--warn:#ffc978;--warn-bg:#3a2e14}}}}
+*{{box-sizing:border-box}}
+body{{font-family:"Segoe UI Variable","Segoe UI",system-ui,Arial,sans-serif;margin:0;padding:0;background:var(--bg);color:var(--ink);line-height:1.55}}
+.top{{background:linear-gradient(135deg,#0d2456,#1c4a93);color:#fff;padding:36px 0 56px}}
+.wrap{{max-width:1100px;margin:0 auto;padding:0 20px}}
+.top .eyebrow{{letter-spacing:.14em;text-transform:uppercase;font-size:11.5px;opacity:.75;margin:0 0 10px;font-weight:600}}
+.top h1{{margin:0 0 8px;font-size:32px;letter-spacing:-.01em}} .top .lead{{margin:0;opacity:.88;max-width:760px}}
+main{{margin-top:-30px;padding-bottom:40px}}
+.case{{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin:0 0 18px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.06)}}
+.case header{{display:flex;gap:8px;align-items:center;flex-wrap:wrap}} .case h2{{margin:0 8px 0 0;font-size:20px}}
+.pill{{font-size:12px;background:#e8eefc;color:var(--brand);padding:3px 11px;border-radius:999px;font-weight:600}}
+.pill.pending{{background:var(--warn-bg);color:var(--warn)}}
+.pill.verified{{background:var(--ok-bg);color:var(--ok)}}
+.q{{font-weight:650;margin:14px 0 6px}} .small{{font-size:13px;color:var(--muted)}}
+.imgs{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}}
+.imgs figure{{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}}
+.imgs img{{width:100%;display:block;background:#fff}} figcaption{{font-size:12.5px;color:var(--muted);text-align:center;padding:8px}}
+table{{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}} th,td{{border-top:1px solid var(--line);padding:9px 8px;text-align:left;font-variant-numeric:tabular-nums}}
+tr:first-child th{{border-top:none;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}}
+.table-wrap{{overflow-x:auto}}
 </style></head><body>
-<h1>Manual review sheet</h1>
-<p class="lead">Source values, expected answers, all colour versions, raw model answers and grader decisions. Verify by hand; every manual check is pending.</p>
+<header class="top"><div class="wrap">
+<p class="eyebrow">Visual Task Factory &middot; Manual review</p>
+<h1>Review sheet</h1>
+<p class="lead">Source values, expected answers, all colour versions, raw model answers and grader decisions. Each case shows its current manual check mark.</p>
+</div></header>
+<main class="wrap">
 {''.join(body)}
-<footer class="small">Built by Neeraj Kumar</footer>
+</main>
+<footer class="small wrap" style="text-align:center;padding:20px 0 40px">Built by Neeraj Kumar</footer>
 </body></html>"""
     html_path.write_text(page, encoding="utf-8")
 
@@ -423,7 +440,15 @@ def build_dashboard(cases, grades, results, validation, out_dir):
     check_rows = "".join(
         f"<li><span class='badge {'ok' if ok else 'bad'}'>{'PASS' if ok else 'FAIL'}</span> {html.escape(name)}</li>"
         for name, ok in checks.get("checks", []))
+    from . import swap as _swap
+    sw = _swap.load_summary()
+    swap_chart = {"labels": [], "acc": []}
+    if sw:
+        for r in sw["by_left"]:
+            swap_chart["labels"].append(f"{r['left']} left, {'clear' if r['level'] == 'clear' else 'close'}")
+            swap_chart["acc"].append(r["accuracy_pct"] or 0)
     chart_data = json.dumps({
+        "swap": swap_chart,
         "levels": [config.LEVEL_LABEL[l] for l in config.LEVELS],
         "acc": [lv[l]["accuracy_pct"] or 0 for l in config.LEVELS],
         "c2i": [None] + [comp[v]["correct_to_incorrect"] for v, _ in COMPARISONS],
@@ -452,13 +477,14 @@ def build_dashboard(cases, grades, results, validation, out_dir):
         f"McNemar p = {c['mcnemar_exact_p']}. With close colours and 2023 on the left, "
         f"{wrong_close23['wrong_matching_reversed']} of {wrong_close23['wrong']} wrong answers matched the years-reversed result.")
     try:
-        from . import swap as _swap
         swap_html = _swap.section_html()
     except Exception as exc:  # the dashboard must still build if the swap test is missing
         swap_html = f"<p class='note'>Order-swap test unavailable: {html.escape(str(exc))}</p>"
     values = dict(
         main_summary=html.escape(main_summary),
         swap_section=swap_html,
+        florence=_swap.florence_hero_html(sw) if sw else "",
+        key_findings=_swap.key_findings_items(results, sw),
         headline=headline,
         order_rows=order_rows,
         partial_banner=partial_banner,
