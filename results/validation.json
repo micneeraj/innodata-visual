@@ -1,5 +1,5 @@
 {
-  "summary": "18 of 18 automated checks passed; run 2026-12-05T05:14:52+00:00",
+  "summary": "20 of 20 automated checks passed; run 2026-12-05T05:34:07+00:00",
   "checks": [
     [
       "Left-bar split equals a fresh recount from grades.csv over complete cases; reversed matches never exceed wrong answers.",
@@ -72,9 +72,17 @@
     [
       "`run_pipeline.py --replay --no-tests` completes and rewrites the outputs from recorded responses.",
       true
+    ],
+    [
+      "For each order and colour level, scored + api_error + not_run equals the planned 30 requests.",
+      true
+    ],
+    [
+      "Original and swapped images of each pilot case differ only at bar pixels, at both colour levels.",
+      true
     ]
   ],
-  "ran": 18,
+  "ran": 20,
   "failures": 0,
   "errors": 0
 }

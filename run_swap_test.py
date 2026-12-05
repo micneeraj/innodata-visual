@@ -34,6 +34,7 @@ def main(argv=None):
     summary = swap.summarise(manifest, responses)
     summary["run"] = run_info
     summary["structure_check"] = "pass" if not failures else failures
+    summary["by_left"] = swap.left_summary(manifest, responses)
     swap.write_summary(summary)
     print("summary written:", config.RESULTS_DIR / "swap_test" / "summary.json", flush=True)
     return 0

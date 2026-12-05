@@ -231,6 +231,11 @@ def section_html(summary_path=None):
         f"<td>{pct(r['pairwise_agreement_pct'])}</td>"
         f"<td>{r['cases_all_runs_agree']} / {r['cases']}</td></tr>"
         for r in s["table"])
+    left_rows = "".join(
+        f"<tr><td>{r['left']}-left</td><td>{'Clear' if r['level'] == 'clear' else 'Close'}</td>"
+        f"<td>{r['correct']} / {r['scored']}</td><td>{pct(r['accuracy_pct'])}</td>"
+        f"<td>{r['wrong']}</td><td>{r['wrong_matching_reversed']}</td></tr>"
+        for r in s.get("by_left", []))
     expected = s["expected"]
     anchor = "VTF-005"
     cards = []
@@ -252,5 +257,34 @@ def section_html(summary_path=None):
         f"<div class='table-wrap'><table><thead><tr><th>Order</th><th>Colour</th><th>Requests</th><th>Correct</th>"
         f"<th>Accuracy</th><th>Wrong</th><th>Wrong = years reversed</th><th>Run-to-run agreement</th><th>Cases where all 3 runs agree</th>"
         f"</tr></thead><tbody>{rows}</tbody></table></div>"
+        f"<h3>By year on the left bar</h3>"
+        f"<div class='table-wrap'><table><thead><tr><th>Left bar</th><th>Colour</th><th>Correct</th>"
+        f"<th>Accuracy</th><th>Wrong</th><th>Wrong = years reversed</th></tr></thead><tbody>{left_rows}</tbody></table></div>"
         f"<p class='sub'>Anchor case {anchor} (Florence). Its original order is 2023 on the left.</p>"
         f"<div class='hero-cards'>{''.join(cards)}</div>")
+
+
+
+def left_summary(manifest, responses):
+    """Accuracy grouped by which year is on the left bar, at each colour level (answered runs only)."""
+    ph = swap_prompt_hash()
+    cases = {c["case_id"]: c for c in manifest["cases_list"][:SWAP_CASES]}
+    cells = {}
+    for rec in responses.values():
+        if rec.get("prompt_hash") != ph or rec.get("status") != "ok":
+            continue
+        case = cases[rec["case_id"]]
+        ans = vision.normalise_name(rec.get("answer") or "")
+        ok = ans == vision.normalise_name(case["expected_answer"])
+        rev = ans == vision.normalise_name(report.reversed_answer(case))
+        cells.setdefault((rec["series_left"], rec["level"]), []).append((ok, rev))
+    out = []
+    for left in ("2022", "2023"):
+        for level in SWAP_LEVELS:
+            res = cells.get((left, level), [])
+            correct = sum(1 for ok, _ in res if ok)
+            out.append({"left": left, "level": level, "scored": len(res), "correct": correct,
+                        "accuracy_pct": round(100 * correct / len(res), 2) if res else None,
+                        "wrong": len(res) - correct,
+                        "wrong_matching_reversed": sum(1 for ok, rev in res if not ok and rev)})
+    return out
