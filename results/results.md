@@ -8,7 +8,7 @@ Cases: 60  |  Model: `gemini-3.1-flash-lite`  |  Temperature: 0
 
 | Level | Delta E (CIEDE2000) | Scored | Correct | Accuracy |
 |---|---|---|---|---|
-| Clear | 0 (baseline) | 60 | 43 | 71.7% |
+| Clear | 50.60 (baseline) | 60 | 43 | 71.7% |
 | Close | 11.87 | 60 | 35 | 58.3% |
 | Very close | 3.97 | 60 | 35 | 58.3% |
 | Extreme | 2.15 | 60 | 35 | 58.3% |

@@ -229,7 +229,7 @@ def write_results_md(results, path):
               "|---|---|---|---|---|"]
     for lvl in config.LEVELS:
         s = results["level_summary"][lvl]
-        de = "0 (baseline)" if lvl == "clear" else f"{results['palette'][lvl]['measured_delta_e']:.2f}"
+        de = f"{results['palette'][lvl]['measured_delta_e']:.2f}" + (" (baseline)" if lvl == "clear" else "")
         acc = f"{s['accuracy_pct']:.1f}%" if s["accuracy_pct"] is not None else "n/a"
         lines.append(f"| {config.LEVEL_LABEL[lvl]} | {de} | {s['scored']} | {s['correct']} | {acc} |")
     lines += ["", "## Paired comparisons (same matched cases)", "",
@@ -370,7 +370,8 @@ def build_dashboard(cases, grades, results, validation, out_dir):
         for lvl in config.LEVELS:
             g = grades[(hero["case_id"], lvl)]
             img = config.IMAGE_DIR / f"{hero['case_id']}_{lvl}.png"
-            de = "baseline" if lvl == "clear" else f"&Delta;E {results['palette'][lvl]['measured_delta_e']:.1f}"
+            de = (f"&Delta;E {results['palette'][lvl]['measured_delta_e']:.1f}"
+                  + (" (baseline)" if lvl == "clear" else ""))
             badge = ("ok", "Correct") if g["correct"] else ("bad", "Incorrect" if g["scored"] else "Unscored")
             cards.append(
                 f'<figure class="hero-card"><div class="hero-tag">{config.LEVEL_LABEL[lvl]} <span>{de}</span></div>'
@@ -393,9 +394,8 @@ def build_dashboard(cases, grades, results, validation, out_dir):
         return "n/a" if v is None else f"{v:+.1f} pp"
 
     def de_cell(level):
-        if level == "clear":
-            return "&mdash;"
-        return f"{palette[level]['measured_delta_e']:.2f}"
+        suffix = " (baseline)" if level == "clear" else ""
+        return f"{palette[level]['measured_delta_e']:.2f}{suffix}"
 
     agg_rows = "".join(
         f"<tr><td>{config.LEVEL_LABEL[l]}</td><td>{de_cell(l)}</td>"
