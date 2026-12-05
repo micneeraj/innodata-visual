@@ -254,7 +254,7 @@ Verified from a fresh clone of the public repository, with no key set in the con
 
 ## Submission files
 
-- `submission/Legend_Blindness_Demo.mp4`: 2:33 walkthrough, fully automated (edge-tts narration, Playwright recording of the real dashboard and scene pages, ffmpeg mixing). Built by `submission/build_video.py`.
+- Demo video (v3, 2:43): https://youtu.be/vDTUlTPeT3I, built by `submission/build_v3_captures.py` and the HyperFrames composition in `submission/hf`.
 - `submission/Legend_Blindness_Deck.pdf`: 10-slide solution deck. Built by `submission/build_deck.py`, with every number read from the results files.
 - `submission/build/mutation_results.json`: raw mutation results.
 - `Dockerfile`, `requirements.txt`, `.dockerignore`: reproduction environment.
