@@ -215,7 +215,7 @@ slides.append(f"""<section class="slide dark">
     <tr><td style="color:#ffd08a;border-top:1px solid #3a5a8a">Sample outputs</td><td style="border-top:1px solid #3a5a8a">results/, tasks/ (240 charts, 40 swap images, recorded answers)</td></tr>
     <tr><td style="color:#ffd08a;border-top:1px solid #3a5a8a">Validation evidence</td><td style="border-top:1px solid #3a5a8a">{n_checks} checks and tests, mutation table, Docker clean-checkout run</td></tr>
     <tr><td style="color:#ffd08a;border-top:1px solid #3a5a8a">Technical explanation</td><td style="border-top:1px solid #3a5a8a">README.md</td></tr>
-    <tr><td style="color:#ffd08a;border-top:1px solid #3a5a8a">Walkthrough demo</td><td style="border-top:1px solid #3a5a8a">submission/Legend_Blindness_Demo.mp4 (2:33)</td></tr>
+    <tr><td style="color:#ffd08a;border-top:1px solid #3a5a8a">Walkthrough demo</td><td style="border-top:1px solid #3a5a8a">https://youtu.be/vDTUlTPeT3I (2:43)</td></tr>
   </table>
   {footer(10)}
 </section>""")
