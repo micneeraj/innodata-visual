@@ -19,6 +19,14 @@ Cases: 60  |  Model: `gemini-3.1-flash-lite`  |  Temperature: 0
 | Very close vs Clear | 60 | 71.67% | 58.33% | -13.33 | 8 | 0 | 18.6% | 0.0078 |
 | Extreme vs Clear | 60 | 71.67% | 58.33% | -13.33 | 8 | 0 | 18.6% | 0.0078 |
 
+## Reading the tests
+
+- **Accuracy tests (Clear, Close):** colours are humanly distinguishable (Close Delta E 11.9).
+- **Position-bias tests (Very close, Extreme):** Delta E 4.0 and 2.1 are not humanly distinguishable, so the question is not answerable from the image. The model defaults to 'left bar = 2022'.
+
+**Headline:** with clearly distinguishable colours (close, Delta E 11.9) and 2023 on the left, the model was right in 0 of 25 complete cases.
+
+
 ## By series order (left bar)
 
 

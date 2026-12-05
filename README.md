@@ -4,13 +4,24 @@ Innodata AI Hackathon 2026, Visual Task Factory track.
 
 **Research question:** When the data and question stay fixed, how does reducing the colour difference between two chart series affect a vision model's accuracy?
 
-**Status:** The 60-case run is partial. 10 of 60 cases have a final answer at every colour level, because the free-tier quota ran out. Every number below is labelled partial until the run completes. Resume with `python run_pipeline.py --cases 60` once quota is restored.
+## Headline
+
+With clearly distinguishable colours (Close, CIEDE2000 Delta E 11.9) and 2023 on the left bar, the model was right in **0 of 25** cases in the final 60-case run.
+
+Across all 60 cases, the model was right in every case where 2022 was on the left bar, at every colour level. Accuracy only fell when 2023 was on the left, and most of those wrong answers name the city that the "left bar = 2022" reading would produce.
+
+## How to read the tests
+
+Two kinds of test are run, and they answer different questions:
+
+- **Accuracy tests (Clear, Close).** Colours are humanly distinguishable (Delta E 50.6 and 11.9). Here the question is whether the model reads the chart correctly.
+- **Position-bias tests (Very close, Extreme).** Delta E is 4.0 and 2.1, which is below the threshold where two series are humanly distinguishable (about 5). The question is not answerable from the image. The model defaults to "left bar = 2022", so the result shows position bias, not colour reading.
 
 ## What it does
 
 1. **Builds real charts.** It reads the US Census Bureau city population estimates (Vintage 2023, `sub-est2023.csv`) and draws grouped bar charts comparing 2022 and 2023 populations for 4 to 6 similar-sized places.
 2. **Computes ground truth by arithmetic.** The expected answer is the city with the most negative change (2023 minus 2022). No model is involved in this step.
-3. **Varies only the colour.** Each case is drawn at four colour levels: clear (Delta E 50.6), close (11.9), very close (4.0) and extreme (2.1). Only the 2023 bar colour changes. The series order is randomised per case with a fixed seed, and it is the same across that case's four versions.
+3. **Varies only the colour and the series order.** Each case is drawn at four colour levels: clear, close, very close and extreme. Only the 2023 bar colour changes between levels. The left-bar series is chosen per case with a fixed seed and is the same across that case's four versions.
 4. **Asks a vision model.** One fresh request per image. Only the chart and the question are sent. The model returns JSON with a city name.
 5. **Grades and compares.** Grading is a deterministic string match with explicit aliases. The pipeline reports paired accuracy per colour level, net change in percentage points, transition counts, and an exact McNemar p-value.
 6. **Writes the outputs.** A review sheet (CSV and HTML), a results file and a dashboard.
@@ -32,7 +43,7 @@ The key is never written to any output. The pipeline uses the first of `GEMINI_A
 
 The Census snapshot is included in `data/` with its SHA-256 and provenance in `data/source.json`. It is re-downloaded only if missing.
 
-The model is `gemini-3.1-flash-lite` (set in `pipeline/config.py`). It runs on the free tier. Requests are sent one at a time. If the free quota runs out, the run records `api_error` for the affected requests and continues. Those requests are retried on the next run.
+The model is `gemini-3.1-flash-lite`, set in `pipeline/config.py`, and the run uses the free tier. Requests are sent one at a time. If the free quota runs out, the run records `api_error` for the affected requests and continues. Those requests are retried on the next run.
 
 ## Run commands
 
@@ -42,14 +53,11 @@ Run from the project folder.
 # Pilot: 10 cases (40 requests). Generates tasks, calls the model, grades, reports, runs checks, builds the dashboard.
 python run_pipeline.py --cases 10
 
-# Scale-up: 60 cases. Reuses every recorded answer and sends only the missing requests.
+# Full run: 60 cases (240 requests). Reuses every recorded answer and sends only the missing requests.
 python run_pipeline.py --cases 60
 
 # Replay: rebuild every output from recorded responses. No API calls.
-python run_pipeline.py --replay
-
-# Replay a smaller set of cases (the first N of the manifest)
-python run_pipeline.py --replay --cases 10
+python run_pipeline.py --replay --cases 60
 
 # Automated checks only
 python -m unittest discover -s tests -t . -p "test_*.py" -v
@@ -60,7 +68,7 @@ Outputs:
 | Path | Contents |
 |---|---|
 | `tasks/manifest.json`, `tasks/manifest.csv` | Case IDs, source values, expected answers, series order, colours, Delta E, seed |
-| `tasks/images/` | Chart PNGs, three per case (4 levels) |
+| `tasks/images/` | Chart PNGs, four per case |
 | `results/responses.jsonl` | Every raw model response, with status, timestamp and image hash |
 | `results/grades.csv` | Per-request grading decision and reason |
 | `results/results.json`, `results/results.md` | Aggregate statistics and the series-order breakdown |
@@ -69,49 +77,47 @@ Outputs:
 | `results/dashboard/index.html` | Results dashboard (self-contained, hero images embedded) |
 | `archive/v1/` | The first design, kept for comparison |
 
-## Sample output (partial run: 10 of 60 cases)
+## Results (60 cases, final)
 
-From `results/results.md`:
+Every case has a final answer at every level (240 of 240 requests).
 
-```
-PARTIAL RUN: 10 of 60 cases have a final answer at every level.
+| Level | Test | Delta E (CIEDE2000) | Correct | Accuracy |
+|---|---|---|---|---|
+| Clear | Accuracy (baseline) | 50.6 | 43 / 60 | 71.7% |
+| Close | Accuracy | 11.9 | 35 / 60 | 58.3% |
+| Very close | Position bias | 4.0 | 35 / 60 | 58.3% |
+| Extreme | Position bias | 2.1 | 35 / 60 | 58.3% |
 
-| Level      | Delta E (CIEDE2000) | Scored | Correct | Accuracy |
-|------------|---------------------|--------|---------|----------|
-| Clear      | 0 (baseline)        | 32     | 24      | 75.0%    |
-| Close      | 11.87               | 32     | 20      | 62.5%    |
-| Very close | 3.97                | 30     | 18      | 60.0%    |
-| Extreme    | 2.15                | 25     | 14      | 56.0%    |
+Paired comparisons against clear, on the same 60 cases:
 
-| Comparison      | Matched n | Clear acc | Variant acc | Net (pp) | Correct to incorrect | Incorrect to correct | C-to-I rate | McNemar p |
-|-----------------|-----------|-----------|-------------|----------|----------------------|----------------------|-------------|-----------|
-| Close vs Clear      | 19 | 78.95% | 63.16% | -15.79 | 3 | 0 | 20.0% | 0.25  |
-| Very close vs Clear | 17 | 76.47% | 52.94% | -23.53 | 4 | 0 | 30.8% | 0.125 |
-| Extreme vs Clear    | 17 | 70.59% | 52.94% | -17.65 | 3 | 0 | 25.0% | 0.25  |
-```
+| Comparison | Test | Clear acc | Variant acc | Net (pp) | Correct to incorrect | Incorrect to correct | C-to-I rate | McNemar p |
+|---|---|---|---|---|---|---|---|---|
+| Close vs clear | Accuracy | 71.7% | 58.3% | −13.3 | 8 | 0 | 18.6% | 0.0078 |
+| Very close vs clear | Position bias | 71.7% | 58.3% | −13.3 | 8 | 0 | 18.6% | 0.0078 |
+| Extreme vs clear | Position bias | 71.7% | 58.3% | −13.3 | 8 | 0 | 18.6% | 0.0078 |
 
-The per-level and comparison numbers use every recorded answer, so they are not limited to the 10 complete cases. The series-order breakdown below uses only the 10 complete cases.
+### Series-order breakdown
 
-Series-order breakdown, 10 complete cases (partial):
-
-| Level | Left bar | Scored | Correct | Accuracy | Wrong | Wrong = years-reversed |
+| Level | Test | Left bar | Correct | Accuracy | Wrong | Wrong = years-reversed |
 |---|---|---|---|---|---|---|
-| Clear | 2022 | 6 | 6 | 100.0% | 0 | 0 |
-| Clear | 2023 | 4 | 2 | 50.0% | 2 | 2 |
-| Close | 2022 | 6 | 6 | 100.0% | 0 | 0 |
-| Close | 2023 | 4 | 0 | 0.0% | 4 | 3 |
-| Very close | 2022 | 6 | 6 | 100.0% | 0 | 0 |
-| Very close | 2023 | 4 | 0 | 0.0% | 4 | 4 |
-| Extreme | 2022 | 6 | 6 | 100.0% | 0 | 0 |
-| Extreme | 2023 | 4 | 0 | 0.0% | 4 | 4 |
+| Clear | Accuracy | 2022 | 35 / 35 | 100% | 0 | 0 |
+| Clear | Accuracy | 2023 | 8 / 25 | 32% | 17 | 12 |
+| Close | Accuracy | 2022 | 35 / 35 | 100% | 0 | 0 |
+| Close | Accuracy | 2023 | 0 / 25 | 0% | 25 | 22 |
+| Very close | Position bias | 2022 | 35 / 35 | 100% | 0 | 0 |
+| Very close | Position bias | 2023 | 0 / 25 | 0% | 25 | 23 |
+| Extreme | Position bias | 2022 | 35 / 35 | 100% | 0 | 0 |
+| Extreme | Position bias | 2023 | 0 / 25 | 0% | 25 | 23 |
 
-"Wrong = years-reversed" counts wrong answers that name the city with the largest increase. That is the answer you would get if the two years were swapped.
+"Wrong = years-reversed" counts wrong answers that name the city with the largest increase. If the model reads the left bar as 2022 when it is actually 2023, the decline it computes is the reverse of the true one, so it names exactly that city.
 
-With 10 complete cases, these numbers are too few to support a conclusion. The breakdown is shown to make the failure pattern visible.
+**What this shows.** At Close (distinguishable colours), 2023 on the left gives 0 of 25 correct, and 22 of the 25 wrong answers are the years-reversed city. At Very close and Extreme, 23 of the 25 wrong answers are that city. This matches the "left bar = 2022" default, although it does not prove it.
+
+**What it does not show.** The 2022-left results are perfect at every level, so the sample offers no case where 2023 on the left was read correctly under near-identical colours. The 25 cases per order come from one run on one model, with no repeat runs and no significance test beyond the McNemar p-value on the paired comparisons.
 
 ## Validation evidence
 
-`results/validation.json` records 18 automated checks. The last run passed all 18.
+`results/validation.json` records 18 automated checks. The final run passed all 18.
 
 | # | Check | What it verifies |
 |---|---|---|
@@ -127,7 +133,7 @@ With 10 complete cases, these numbers are too few to support a conclusion. The b
 | 10 | Transition counts vs grades.csv | `results.json` transition counts equal a fresh recount from `grades.csv` |
 | 11 | Net change reconciles | Net change equals (incorrect-to-correct minus correct-to-incorrect) / matched n |
 | 12 | Deterministic rendering | Re-rendering a case gives pixel-identical output |
-| 13 | Colour-only differences | Clear, close, very close and extreme images share a size; every differing pixel is a blend between the palette colours and the background |
+| 13 | Colour-only differences | All levels share a size; every differing pixel is a blend between the palette colours and the background |
 | 14 | Series order shared across levels | Each case's left-bar series is identical in every colour version; only the 2023 colour changes |
 | 15 | Series order from seed | Each case's left-bar series is recomputed from the seed; both orders occur |
 | 16 | Years-reversed answer | The reversed answer is the city with the largest change and differs from the expected answer |
@@ -140,32 +146,34 @@ The count is 18 rather than 16 because checks 16 and 17 were added with the brea
 
 **Ground truth without AI.** Each case is a group of 4 to 6 places whose 2022 populations lie within ±15% of a random anchor, sampled with a fixed seed. The answer is the most negative change. A case is rejected if there is a tie, no decline, duplicate names, or a gap below 1.5% of the axis height, which is about 9 pixels at the plotted size. Of 753 candidate groups, 676 were rejected for the readability rule.
 
-**Colour levels.** The 2022 series is fixed at dark blue (`#1f4e8c`). The 2023 colour starts at orange (`#d95f02`, Delta E 50.6 from the 2022 colour) and moves toward the 2022 colour in CIELAB until CIEDE2000 hits the target. The solver checks the measured value against the target. Both series keep at least 3:1 contrast on white.
+**Colour levels.** The 2022 series is fixed at dark blue (`#1f4e8c`). The 2023 colour starts at orange (`#d95f02`, Delta E 50.6 from the 2022 colour) and moves toward the 2022 colour in CIELAB until CIEDE2000 hits the target (11.9, 4.0 and 2.1 measured). Both series keep at least 3:1 contrast on white.
 
-**Series order (v2).** In v1, the 2022 bar was always on the left. Position therefore revealed the year, so the model could answer the question without using colour. v1 scored 100% at all levels on 10 cases, which showed colour made no difference. In v2 each case draws its left bar from a seeded choice (`random.Random("<seed>-order-<index>")`), and that choice is identical across the case's four colour versions. Position no longer carries year information, and the legend colour is the only reliable cue.
+**Series order.** In v1, the 2022 bar was always on the left. Position therefore revealed the year, so the model could answer without using colour. v1 scored 100% at all levels on its 10-case pilot, which showed colour made no difference. In v2, each case draws its left bar from a seeded choice (`random.Random("<seed>-order-<index>")`), identical across that case's four colour versions. Position no longer carries year information, and the legend colour is the only cue.
 
-**Years-reversed answer.** Swapping the two years negates every change, so the answer after a swap is the city with the largest increase in the original data. Counting wrong answers that match this city shows whether the model is reading the years backwards.
+**Years-reversed answer.** Swapping the two years negates every change, so the answer after a swap is the city with the largest increase in the original data.
 
 **Grading.** Normalisation lowercases, folds accents, expands St./Ft., removes punctuation and trailing place designators (city, town, village, and so on), and applies explicit aliases (NYC, LA, SF, Philly, DC). Refusals and unparseable answers count as incorrect. API failures after two retries are excluded from scoring and reported.
 
 **Statistics.** Comparisons are paired on matched cases. The correct-to-incorrect rate uses baseline-correct cases as its denominator. Net change uses all matched cases. The McNemar p-value is the exact two-sided binomial test on discordant pairs.
 
-**Free-tier protocol.** One request at a time. Every answer is stored with its request ID, timestamp, image hash and raw text. The cache key includes a design version (`DESIGN_VERSION`), so v1 answers are never reused for v2 charts.
+**Free-tier protocol.** One request at a time. Every answer is stored with its request ID, timestamp, image hash and raw text. The cache key includes a design version (`DESIGN_VERSION`) and the model, so answers from v1 or another model are never reused.
+
+**Earlier counts.** Intermediate partial-run counts in the commit history (for example "130 recorded" and "216 recorded") included superseded v1-design answers and were wrong. The current design had 209 `ok` answers when the run stopped, and the final run completed all 240.
 
 ## Repository layout
 
 ```
-run_pipeline.py          entry point: live, pilot, scale-up and replay modes
-pipeline/config.py       settings: seed, levels, model, retries, free-tier concurrency
-pipeline/census.py       dataset loading, ground truth, case generation
-pipeline/colour.py       CIELAB, CIEDE2000, WCAG contrast, palette solving
-pipeline/render.py       chart rendering
-pipeline/vision.py       model client, parsing, retries, grading
-pipeline/report.py       statistics, review sheet, results files, dashboard
+run_pipeline.py                  entry point: live, pilot, full and replay modes
+pipeline/config.py               settings: seed, levels, model, retries, free-tier concurrency
+pipeline/census.py               dataset loading, ground truth, case generation
+pipeline/colour.py               CIELAB, CIEDE2000, WCAG contrast, palette solving
+pipeline/render.py               chart rendering
+pipeline/vision.py               model client, parsing, retries, grading
+pipeline/report.py               statistics, review sheet, results files, dashboard
 pipeline/dashboard_template.py   dashboard HTML
-tests/test_pipeline.py   automated checks
-data/                    Census snapshot and provenance
-archive/v1/              first design, kept for comparison
+tests/test_pipeline.py           automated checks
+data/                            Census snapshot and provenance
+archive/v1/                      first design, kept for comparison
 ```
 
 Built by Neeraj Kumar

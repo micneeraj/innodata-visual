@@ -135,6 +135,13 @@ def order_breakdown(cases, grades):
     return out
 
 
+def headline_sentence(results):
+    """Clearly distinguishable colours (close) with 2023 on the left."""
+    b = results["order_breakdown"]["close"]["2023"]
+    return (f"with clearly distinguishable colours (close, Delta E {results['palette']['close']['measured_delta_e']:.1f}) "
+            f"and 2023 on the left, the model was right in {b['correct']} of {b['scored']} complete cases.")
+
+
 def level_summary(cases, grades):
     out = {}
     for level in config.LEVELS:
@@ -216,6 +223,11 @@ def write_results_md(results, path):
                      f"{rate} | {c['mcnemar_exact_p']} |")
     partial_note = (f" PARTIAL RUN: breakdown uses {results['complete_cases']} of {results['cases_total']} "
                     "cases with a final answer at every level.") if results["run_is_partial"] else ""
+    lines += ["", "## Reading the tests", "",
+              "- **Accuracy tests (Clear, Close):** colours are humanly distinguishable (Close Delta E 11.9).",
+              "- **Position-bias tests (Very close, Extreme):** Delta E 4.0 and 2.1 are not humanly distinguishable, so the "
+              "question is not answerable from the image. The model defaults to 'left bar = 2022'.", "",
+              f"**Headline:** {headline_sentence(results)}", ""]
     lines += ["", "## By series order (left bar)" + (" (partial)" if results["run_is_partial"] else ""), "", partial_note.strip(), "",
               "| Level | Left bar | Scored | Correct | Accuracy | Wrong | Wrong = years-reversed answer |",
               "|---|---|---|---|---|---|---|"]
@@ -395,12 +407,17 @@ def build_dashboard(cases, grades, results, validation, out_dir):
     ob = results["order_breakdown"]
     partial_banner = (f'<p class="note"><b>PARTIAL RUN:</b> this breakdown uses {results["complete_cases"]} of '
                       f'{results["cases_total"]} cases with a final answer at every level.</p>') if results["run_is_partial"] else ""
+    test_kind = {"clear": "Accuracy", "close": "Accuracy", "very_close": "Position bias", "extreme": "Position bias"}
     order_rows = "".join(
-        f"<tr><td>{config.LEVEL_LABEL[l]}</td><td>{order}</td><td>{ob[l][order]['scored']}</td>"
+        f"<tr><td>{config.LEVEL_LABEL[l]}</td><td>{test_kind[l]}</td><td>{order}</td><td>{ob[l][order]['scored']}</td>"
         f"<td>{ob[l][order]['correct']}</td><td>{stat(ob[l][order]['accuracy_pct'], '%')}</td>"
         f"<td>{ob[l][order]['wrong']}</td><td>{ob[l][order]['wrong_matching_reversed']}</td></tr>"
         for l in config.LEVELS for order in config.SERIES_ORDERS)
+    hb = ob["close"]["2023"]
+    headline = (f"With clearly distinguishable colours (close, &Delta;E {palette['close']['measured_delta_e']:.1f}) "
+                f"and 2023 on the left, the model was right in <b>{hb['correct']} of {hb['scored']}</b> complete cases.")
     values = dict(
+        headline=headline,
         order_rows=order_rows,
         partial_banner=partial_banner,
         hero_id=html.escape(hero_id),

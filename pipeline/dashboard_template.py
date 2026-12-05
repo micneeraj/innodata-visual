@@ -50,6 +50,7 @@ section{margin-bottom:28px}
 .hero-card figcaption{padding:12px;font-size:13px;display:grid;gap:6px}
 .lbl{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;justify-self:start}
+.headline{font-size:17px;font-weight:600;margin:0 0 12px;padding:12px 14px;border-left:4px solid var(--brand-2);background:var(--bg);border-radius:10px}
 .badge.ok{background:var(--ok-bg);color:var(--ok)} .badge.bad{background:var(--bad-bg);color:var(--bad)}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
 .kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
@@ -132,11 +133,13 @@ code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-ra
 
   <section class="card">
     <h2>Accuracy by series order</h2>
+    <p class="headline">@@HEADLINE@@</p>
+    <p class="sub"><b>Accuracy tests</b> (Clear, Close): colours are humanly distinguishable. <b>Position-bias tests</b> (Very close, Extreme): Delta E 4.0 and 2.1 are not humanly distinguishable, so the question is not answerable from the image. At those levels the model defaults to "left bar = 2022".</p>
     @@PARTIAL_BANNER@@
     <p class="sub">Left bar = which series sits on the left. "Wrong = years reversed" counts wrong answers that name the city with the largest increase, which is what the answer would be if the two years were swapped.</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Level</th><th>Left bar</th><th>Scored</th><th>Correct</th><th>Accuracy</th><th>Wrong</th><th>Wrong = years reversed</th></tr></thead>
+        <thead><tr><th>Level</th><th>Test</th><th>Left bar</th><th>Scored</th><th>Correct</th><th>Accuracy</th><th>Wrong</th><th>Wrong = years reversed</th></tr></thead>
         <tbody>@@ORDER_ROWS@@</tbody>
       </table>
     </div>
