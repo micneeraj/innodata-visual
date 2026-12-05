@@ -1,0 +1,6 @@
+Running automated checks ...
+18 of 18 automated checks passed; run 2026-12-05T04:31:24+00:00
+Done.
+Close vs Clear: n=44 clear=72.73% variant=61.36% net=-11.36pp c2i=5 i2c=0
+Very close vs Clear: n=45 clear=68.89% variant=55.56% net=-13.33pp c2i=6 i2c=0
+Extreme vs Clear: n=46 clear=73.91% variant=60.87% net=-13.04pp c2i=6 i2c=0

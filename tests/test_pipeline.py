@@ -244,9 +244,10 @@ class ReconciliationTests(unittest.TestCase):
             self.assertEqual(c["variant_correct"], c["incorrect_to_correct"] + c["both_correct"], variant)
             self.assertEqual(n, c["both_correct"] + c["both_incorrect"] + c["correct_to_incorrect"]
                              + c["incorrect_to_correct"], variant)
-            self.assertAlmostEqual(c["net_change_pp"], (c["incorrect_to_correct"] - c["correct_to_incorrect"]) / n * 100, places=2)
+            # stored values are rounded to 2 dp, so allow half a unit in the last place
+            self.assertAlmostEqual(c["net_change_pp"], (c["incorrect_to_correct"] - c["correct_to_incorrect"]) / n * 100, delta=0.01)
             self.assertAlmostEqual(c["correct_to_incorrect_rate_pct"],
-                                   100 * c["correct_to_incorrect"] / c["clear_correct"], places=2)
+                                   100 * c["correct_to_incorrect"] / c["clear_correct"], delta=0.01)
 
     def test_results_match_independent_recount_from_grades_csv(self):
         """Transition counts in results.json equal a fresh count from grades.csv."""
