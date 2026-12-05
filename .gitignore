@@ -1,3 +1,5 @@
 .env
 __pycache__/
 .venv/
+submission/build/*
+!submission/build/mutation_results.json

@@ -121,30 +121,33 @@ Paired comparisons against clear, on the same 60 cases:
 
 ## Validation evidence
 
-`results/validation.json` records 18 automated checks. The final run passed all 18.
+`results/validation.json` records 23 automated checks, which are the 23 unit tests in `tests/`. The final run passed 23 of 23. Each check is run by `run_pipeline.py` on the recorded data, so the table below is generated from that file.
 
-| # | Check | What it verifies |
+| # | Result | Check |
 |---|---|---|
-| 1 | CIEDE2000 matches the published reference pair | Colour-difference maths matches Sharma et al. (2005), dE = 2.0425 |
-| 2 | Palette levels hit targets and stay legible | Close, very close and extreme reach target Delta E; both series at least 3:1 contrast on white; levels step down |
-| 3 | Census fields present and loader runs | The snapshot opens and contains every field the pipeline uses |
-| 4 | Ground truth follows source values | Values match the Census file; answer is the unique most-negative change; every gap is above the readability threshold |
-| 5 | Groups distinct, names unique per case | No repeated city groups; no duplicate display names within a case |
-| 6 | Retry behaviour | HTTP 503 retried twice with backoff (2 s, 4 s), then recorded as `api_error` |
-| 7 | Alias normalisation | "New York city", "NYC", "St. Louis" and "Saint Louis" grade as the intended places |
-| 8 | Grade outcomes | Correct, wrong, refusal and unparseable are scored; API failures are excluded |
-| 9 | Response parsing | Safety blocks are refusals; empty, truncated or non-JSON text is unparseable |
-| 10 | Transition counts vs grades.csv | `results.json` transition counts equal a fresh recount from `grades.csv` |
-| 11 | Net change reconciles | Net change equals (incorrect-to-correct minus correct-to-incorrect) / matched n |
-| 12 | Deterministic rendering | Re-rendering a case gives pixel-identical output |
-| 13 | Colour-only differences | All levels share a size; every differing pixel is a blend between the palette colours and the background |
-| 14 | Series order shared across levels | Each case's left-bar series is identical in every colour version; only the 2023 colour changes |
-| 15 | Series order from seed | Each case's left-bar series is recomputed from the seed; both orders occur |
-| 16 | Years-reversed answer | The reversed answer is the city with the largest change and differs from the expected answer |
-| 17 | Breakdown reconciles with grades.csv | The series-order breakdown equals a recount over complete cases; reversed matches never exceed wrong answers |
-| 18 | Replay smoke test | `run_pipeline.py --replay --no-tests` completes and rewrites the outputs |
-
-The count is 18 rather than 16 because checks 16 and 17 were added with the breakdown.
+| 1 | PASS | Left-bar split equals a fresh recount from grades.csv over complete cases; reversed matches never exceed wrong answers. |
+| 2 | PASS | The years-reversed answer is the city with the largest change; it differs from the expected answer. |
+| 3 | PASS | CIEDE2000 agrees with the published Sharma et al. (2005) test pair 1 (dE = 2.0425). |
+| 4 | PASS | Close and very-close palettes reach their target dE; both series keep 3:1 contrast on white. |
+| 5 | PASS | For every case: values match the Census file, the answer is the most negative change, it is unique, |
+| 6 | PASS | The Census snapshot opens and contains every field the pipeline uses. |
+| 7 | PASS | Regenerate cases from the Census file with the generator itself; the expected answer must be the |
+| 8 | PASS | Each case is a different group of cities, and display names are unique inside each case. |
+| 9 | PASS | Transient HTTP errors are retried twice with backoff, then recorded as api_error. |
+| 10 | PASS | 'New York city', 'NYC', 'St. Louis' and 'Saint Louis' are graded as the same place. |
+| 11 | PASS | Correct, wrong, refusal and unparseable are scored; API failures are excluded. |
+| 12 | PASS | Safety blocks are refusals; empty, truncated or non-JSON text is unparseable; valid JSON is ok. |
+| 13 | PASS | Run report.comparison on the recorded grades; every variant must reconcile. |
+| 14 | PASS | Transition counts in results.json equal a fresh count from grades.csv. |
+| 15 | PASS | Net change equals (incorrect-to-correct minus correct-to-incorrect) / matched n, and the |
+| 16 | PASS | Re-render clear and close from the case data with the current renderer. The set of non-background |
+| 17 | PASS | Re-rendering a case gives pixel-identical output. |
+| 18 | PASS | Clear, close and very-close images have identical size, and every differing pixel sits on a blend between |
+| 19 | PASS | Every colour version of a case shares one left-bar series; only the 2023 colour differs. |
+| 20 | PASS | Each case's left-bar series is recomputed from the seed and both orders occur. |
+| 21 | PASS | `run_pipeline.py --replay --no-tests` completes and rewrites the outputs from recorded responses. |
+| 22 | PASS | For each order and colour level, scored + api_error + not_run equals the planned 30 requests. |
+| 23 | PASS | Original and swapped images of each pilot case differ only at bar pixels, at both colour levels. |
 
 ## Technical design
 
@@ -195,3 +198,61 @@ When a chart's series differ only by colour, test the model with the series orde
 The same charts in both year orders, at Clear and Close colours only, three fresh requests per image, free tier, one request at a time. Run with `python run_swap_test.py`, or `python run_swap_test.py --replay` to summarise recorded answers without API calls. It has its own image folder (`tasks/swap_images/`), its own response cache (`results/swap_test/responses.jsonl`) and its own summary (`results/swap_test/summary.json`). The main 60-case results are unchanged.
 
 Status: complete. All 120 requests are recorded (120 ok, no errors). Each image was run 3 times. Florence anchor (VTF-005, verified answer: Florence): original order at clear gives Florence three times; original order at close gives Millbrae three times; swapped order gives Florence three times at both colours.
+
+## Technical explanation: model, variation, assumptions
+
+**Track.** Track 2, Visual Problem & Model Evaluation. The Track 1 Harbor validation matrix (nop and oracle runs) does not apply to this track.
+
+**Model choice.** `gemini-3.1-flash-lite` on the free tier, called through the REST `generateContent` endpoint with no SDK. Temperature 0, JSON output with a response schema, 256 output tokens. The model ID is recorded with every answer, and answers from other settings are never mixed in.
+
+**Variation strategy.** Three axes, each with its own purpose:
+1. Colour level per case: clear (ΔE 50.6), close (11.9), very close (4.0), extreme (2.1). Only the 2023 colour changes.
+2. Left-bar year per case: chosen by a fixed seed and identical across that case's colour levels, so position does not reveal the year.
+3. Order-swap test: the same chart in both year orders at two colour levels, three fresh runs each. This is kept separate from the main benchmark.
+
+**Assumptions.** The model sees the image and the question only. Ground truth is correct only if the Census values and the arithmetic are correct, and the validation checks confirm both against the source file. Results describe this model, this prompt and this free-tier configuration. They do not generalise to other models without re-running. Colour differences are measured in CIEDE2000, which is a perceptual approximation, not a guarantee of human discriminability; the very close and extreme levels are treated as position-bias tests for that reason.
+
+**Reused components.** US Census Bureau `sub-est2023.csv` (source data, not modified); matplotlib (rendering); Pillow and numpy (pixel checks); Chart.js 4.4.1 (dashboard charts); Playwright with Chrome (dashboard screenshot, video recording, deck PDF); edge-tts (narration); ffmpeg (video mixing); Python `unittest` (tests); Docker (replay reproduction). The CIEDE2000 implementation is our own, verified against the published Sharma et al. (2005) test pair, which gives 2.0425.
+
+**Failure cases and manual fixes.** These are part of the record, not hidden:
+- First pilot gave 100% at every colour level. Position revealed the year. Fixed by the seeded left-bar year (design v2) and the extreme level. The v1 pilot is archived in `archive/v1/`.
+- `gemini-2.5-flash` returned HTTP 404 (no longer available to new users). The model was switched, and the 404 records are kept in `results/failed_attempts_gemini-2.5-flash_404.jsonl`.
+- A thinking setting caused HTTP 400 on flash-lite. Removed.
+- Free-tier quota (HTTP 429) stopped runs several times. Each run stopped at the first 429, reported the remaining requests, and resumed from the cache.
+- The years-reversed rule was corrected to the largest increase, not the largest absolute change, and its test was added.
+- Manual review marks were being reset on every rebuild. Fixed: rebuilds keep existing marks, and the 10 pilot cases are verified by hand.
+- Summary counts mixed v1 and v2 answers in early notes. Those counts were wrong and are corrected in "Earlier counts" above.
+
+## Mutation testing
+
+Each rule was broken on purpose, one at a time, and a named test was checked to fail. After each break the file was restored byte-for-byte, and the full suite was run again. Script: `submission/mutation_test.py`. Raw results: `submission/build/mutation_results.json`.
+
+| Rule broken | Test that caught it | Restored result |
+|---|---|---|
+| Grader: exact normalised match replaced by substring match | `GradingTests.test_grade_outcomes` | File identical; suite passes |
+| Ground truth: expected answer is the largest decline, not the smallest | `DatasetAndCaseTests.test_generated_cases_pick_most_negative_change` | File identical; suite passes |
+| Years-reversed answer: largest decline instead of largest increase | `BreakdownTests.test_reversed_answer_is_largest_change` | File identical; suite passes |
+| Colour-only check: bar width changes with colour | `RenderInvarianceTests.test_fresh_render_changes_only_colour` (and `test_rendering_is_deterministic`) | File identical; suite passes |
+| Transition reconciliation: correct-to-incorrect and incorrect-to-correct swapped | `ReconciliationTests.test_comparison_code_reconciles_for_recorded_grades` | File identical; suite passes |
+
+Five of five rules are caught. Three of the tests were strengthened during this exercise, because the first versions read stored outputs and so could not see changes to the code that produces them: the grader now rejects answers that only contain the expected name, the ground truth is recomputed by the generator, and the renderer is re-run from case data. One harness problem was found and fixed as well: a restore within the same second as a mutation could leave a stale bytecode cache, so the harness now disables bytecode writing and clears caches after each restore.
+
+## Run with Docker
+
+The image reproduces the results from the recorded answers in replay mode. It needs no Gemini key and reads none: `.env` is excluded from the build.
+
+```bash
+docker build -t legend-blindness .
+docker run --name lb legend-blindness          # replays the main run and the order-swap test, then runs the checks
+docker cp lb:/app/results ./results_from_docker
+docker rm lb
+```
+
+Verified from a fresh clone of the public repository, with no key set in the container environment, exit code 0. Comparison with the committed results: all JSON outputs match apart from timestamps; the Markdown and review sheet match after line endings are normalised (the Windows checkout uses CRLF, the Linux container LF); the dashboard matches after masking timestamps and the PNG encoding of the embedded swap images. The 40 swap-test images are pixel-identical to the committed ones; only the PNG encoding bytes differ, because the Linux build of matplotlib writes different PNG bytes.
+
+## Submission files
+
+- `submission/Legend_Blindness_Demo.mp4`: 2:33 walkthrough, fully automated (edge-tts narration, Playwright recording of the real dashboard and scene pages, ffmpeg mixing). Built by `submission/build_video.py`.
+- `submission/Legend_Blindness_Deck.pdf`: 10-slide solution deck. Built by `submission/build_deck.py`, with every number read from the results files.
+- `submission/build/mutation_results.json`: raw mutation results.
+- `Dockerfile`, `requirements.txt`, `.dockerignore`: reproduction environment.

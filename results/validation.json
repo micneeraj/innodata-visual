@@ -1,5 +1,5 @@
 {
-  "summary": "20 of 20 automated checks passed; run 2026-12-05T06:26:38+00:00",
+  "summary": "23 of 23 automated checks passed; run 2026-12-05T07:58:13+00:00",
   "checks": [
     [
       "Left-bar split equals a fresh recount from grades.csv over complete cases; reversed matches never exceed wrong answers.",
@@ -26,6 +26,10 @@
       true
     ],
     [
+      "Regenerate cases from the Census file with the generator itself; the expected answer must be the",
+      true
+    ],
+    [
       "Each case is a different group of cities, and display names are unique inside each case.",
       true
     ],
@@ -46,11 +50,19 @@
       true
     ],
     [
+      "Run report.comparison on the recorded grades; every variant must reconcile.",
+      true
+    ],
+    [
       "Transition counts in results.json equal a fresh count from grades.csv.",
       true
     ],
     [
       "Net change equals (incorrect-to-correct minus correct-to-incorrect) / matched n, and the",
+      true
+    ],
+    [
+      "Re-render clear and close from the case data with the current renderer. The set of non-background",
       true
     ],
     [
@@ -82,7 +94,7 @@
       true
     ]
   ],
-  "ran": 20,
+  "ran": 23,
   "failures": 0,
   "errors": 0
 }

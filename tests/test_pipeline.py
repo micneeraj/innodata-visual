@@ -91,6 +91,7 @@ class GradingTests(unittest.TestCase):
         """Correct, wrong, refusal and unparseable are scored; API failures are excluded."""
         self.assertEqual(vision.grade("Moberly", "ok", "moberly city")["correct"], True)
         self.assertEqual(vision.grade("Moberly", "ok", "Palmetto")["correct"], False)
+        self.assertEqual(vision.grade("Moberly", "ok", "Moberly or Palmetto")["correct"], False)
         r = vision.grade("Moberly", "refusal", None)
         self.assertTrue(r["scored"]); self.assertFalse(r["correct"])
         u = vision.grade("Moberly", "unparseable", None)
@@ -139,6 +140,17 @@ class DatasetAndCaseTests(unittest.TestCase):
         rows, stats, _ = census.load_places(config.CENSUS_CSV)
         self.assertGreater(len(rows), 1000)
         self.assertGreater(stats["rows_read"], 80000)
+
+    def test_generated_cases_pick_most_negative_change(self):
+        """Regenerate cases from the Census file with the generator itself; the expected answer must be the
+        city with the most negative change (2023 minus 2022)."""
+        rows, _, _ = census.load_places(config.CENSUS_CSV)
+        cases, _, _ = census.generate_cases(rows, 10)
+        self.assertEqual(len(cases), 10)
+        for case in cases:
+            changes = [c["change"] for c in case["cities"]]
+            winner = case["cities"][changes.index(min(changes))]["name"]
+            self.assertEqual(case["expected_answer"], winner, case["case_id"])
 
     def test_cases_follow_source_values_and_ground_truth_rules(self):
         """For every case: values match the Census file, the answer is the most negative change, it is unique,
@@ -220,6 +232,27 @@ class RenderInvarianceTests(unittest.TestCase):
                 # the 2022 series itself must be unchanged
                 self.assertEqual(case.get("colours_2023", {}).get(level), pal[level]["2023"])
 
+    def test_fresh_render_changes_only_colour(self):
+        """Re-render clear and close from the case data with the current renderer. The set of non-background
+        pixels (bars, labels, axis, legend) must be identical; only their colour may change."""
+        import tempfile
+        m = _load_manifest()
+        bg = np.array(_rgb(config.BACKGROUND), dtype=float)
+        with tempfile.TemporaryDirectory() as tmp:
+            for case in m["cases_list"][:3]:
+                imgs = {}
+                for level in ("clear", "close"):
+                    out = Path(tmp) / f"{case['case_id']}_{level}.png"
+                    render.render_case(case, m["palette"][level]["2023"], out)
+                    imgs[level] = np.asarray(Image.open(out).convert("RGB"), dtype=float)
+                a, b = imgs["clear"], imgs["close"]
+                self.assertEqual(a.shape, b.shape, case["case_id"])
+                mask_a = np.linalg.norm(a - bg, axis=2) > 30
+                mask_b = np.linalg.norm(b - bg, axis=2) > 30
+                self.assertTrue(np.array_equal(mask_a, mask_b),
+                                f"{case['case_id']}: non-background geometry moved with colour")
+                self.assertTrue(np.any(a != b), f"{case['case_id']}: colour did not change")
+
     def test_rendering_is_deterministic(self):
         """Re-rendering a case gives pixel-identical output."""
         m = _load_manifest()
@@ -233,6 +266,15 @@ class RenderInvarianceTests(unittest.TestCase):
 
 
 class ReconciliationTests(unittest.TestCase):
+    def test_comparison_code_reconciles_for_recorded_grades(self):
+        """Run report.comparison on the recorded grades; every variant must reconcile."""
+        m = _load_manifest()
+        responses = report.latest_responses(config.RESULTS_DIR / "responses.jsonl")
+        grades = report.grade_all(m["cases_list"], responses)
+        for variant, _ in report.COMPARISONS:
+            c = report.comparison(m["cases_list"], grades, variant)
+            self.assertTrue(c["reconciles"], variant)
+
     def test_transition_counts_reconcile_with_net_change(self):
         """Net change equals (incorrect-to-correct minus correct-to-incorrect) / matched n, and the
         correct-to-incorrect rate uses baseline-correct cases as its denominator."""

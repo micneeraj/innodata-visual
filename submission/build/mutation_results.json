@@ -1,0 +1,63 @@
+[
+  {
+    "rule": "Grader: exact normalised match",
+    "file": "pipeline/vision.py",
+    "test_run": "tests.test_pipeline.GradingTests",
+    "caught": true,
+    "failing_tests": [
+      "test_grade_outcomes"
+    ],
+    "summary": "FAILED (failures=1)",
+    "restored_byte_identical": true
+  },
+  {
+    "rule": "Ground truth: expected answer is the largest decline",
+    "file": "pipeline/census.py",
+    "test_run": "tests.test_pipeline.DatasetAndCaseTests",
+    "caught": true,
+    "failing_tests": [
+      "test_generated_cases_pick_most_negative_change"
+    ],
+    "summary": "FAILED (failures=1)",
+    "restored_byte_identical": true
+  },
+  {
+    "rule": "Years-reversed answer: largest increase, not decline",
+    "file": "pipeline/report.py",
+    "test_run": "tests.test_pipeline.BreakdownTests.test_reversed_answer_is_largest_change",
+    "caught": true,
+    "failing_tests": [
+      "test_reversed_answer_is_largest_change"
+    ],
+    "summary": "FAILED (failures=1)",
+    "restored_byte_identical": true
+  },
+  {
+    "rule": "Colour-only check: colour change may also move bars",
+    "file": "pipeline/render.py",
+    "test_run": "tests.test_pipeline.RenderInvarianceTests",
+    "caught": true,
+    "failing_tests": [
+      "test_fresh_render_changes_only_colour",
+      "test_rendering_is_deterministic"
+    ],
+    "summary": "FAILED (failures=2)",
+    "restored_byte_identical": true
+  },
+  {
+    "rule": "Transition reconciliation: counts must match net change",
+    "file": "pipeline/report.py",
+    "test_run": "tests.test_pipeline.ReconciliationTests",
+    "caught": true,
+    "failing_tests": [
+      "test_comparison_code_reconciles_for_recorded_grades"
+    ],
+    "summary": "FAILED (failures=1)",
+    "restored_byte_identical": true
+  },
+  {
+    "restored_suite": "tests",
+    "passed": true,
+    "summary": "OK"
+  }
+]
