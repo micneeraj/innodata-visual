@@ -190,4 +190,4 @@ When a chart's series differ only by colour, test the model with the series orde
 
 The same charts in both year orders, at Clear and Close colours only, three fresh requests per image, free tier, one request at a time. Run with `python run_swap_test.py`, or `python run_swap_test.py --replay` to summarise recorded answers without API calls. It has its own image folder (`tasks/swap_images/`), its own response cache (`results/swap_test/responses.jsonl`) and its own summary (`results/swap_test/summary.json`). The main 60-case results are unchanged.
 
-Status: partial. 66 of 120 requests are answered. The run stopped at the first quota error (request 67, VTF-008 swapped clear, run 2), with 54 requests remaining. The table in the dashboard shows only the answered runs.
+Status: partial. 106 of 120 requests are answered (one more HTTP 429 at request 23 of the last batch, with 14 requests remaining). The tables below use answered runs only and will change when the last 14 run. All 12 Florence anchor answers (4 versions x 3 runs) are recorded.

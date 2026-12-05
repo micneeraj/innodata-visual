@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-05T05:33:10+00:00",
+  "generated_utc": "2026-12-05T05:46:37+00:00",
   "design": "order-swap-test-v1",
   "model": "gemini-3.1-flash-lite",
   "temperature": 0,
@@ -10,41 +10,11 @@
       "order": "original",
       "level": "clear",
       "requests": 30,
-      "scored": 18,
-      "correct": 16,
-      "accuracy_pct": 88.89,
-      "wrong": 2,
-      "wrong_matching_reversed": 2,
-      "api_errors": 1,
-      "not_run": 11,
-      "pairwise_agreement_pct": 100.0,
-      "cases_all_runs_agree": 2,
-      "cases": 10
-    },
-    {
-      "order": "original",
-      "level": "close",
-      "requests": 30,
-      "scored": 24,
-      "correct": 15,
-      "accuracy_pct": 62.5,
-      "wrong": 9,
-      "wrong_matching_reversed": 7,
-      "api_errors": 0,
-      "not_run": 6,
-      "pairwise_agreement_pct": 100.0,
-      "cases_all_runs_agree": 4,
-      "cases": 10
-    },
-    {
-      "order": "swapped",
-      "level": "clear",
-      "requests": 30,
       "scored": 25,
-      "correct": 13,
-      "accuracy_pct": 52.0,
-      "wrong": 12,
-      "wrong_matching_reversed": 10,
+      "correct": 20,
+      "accuracy_pct": 80.0,
+      "wrong": 5,
+      "wrong_matching_reversed": 5,
       "api_errors": 0,
       "not_run": 5,
       "pairwise_agreement_pct": 100.0,
@@ -52,18 +22,48 @@
       "cases": 10
     },
     {
+      "order": "original",
+      "level": "close",
+      "requests": 30,
+      "scored": 30,
+      "correct": 18,
+      "accuracy_pct": 60.0,
+      "wrong": 12,
+      "wrong_matching_reversed": 9,
+      "api_errors": 0,
+      "not_run": 0,
+      "pairwise_agreement_pct": 100.0,
+      "cases_all_runs_agree": 10,
+      "cases": 10
+    },
+    {
+      "order": "swapped",
+      "level": "clear",
+      "requests": 30,
+      "scored": 28,
+      "correct": 14,
+      "accuracy_pct": 50.0,
+      "wrong": 14,
+      "wrong_matching_reversed": 11,
+      "api_errors": 0,
+      "not_run": 2,
+      "pairwise_agreement_pct": 100.0,
+      "cases_all_runs_agree": 8,
+      "cases": 10
+    },
+    {
       "order": "swapped",
       "level": "close",
       "requests": 30,
-      "scored": 17,
-      "correct": 7,
-      "accuracy_pct": 41.18,
-      "wrong": 10,
-      "wrong_matching_reversed": 6,
-      "api_errors": 0,
-      "not_run": 13,
+      "scored": 23,
+      "correct": 10,
+      "accuracy_pct": 43.48,
+      "wrong": 13,
+      "wrong_matching_reversed": 9,
+      "api_errors": 1,
+      "not_run": 6,
       "pairwise_agreement_pct": 100.0,
-      "cases_all_runs_agree": 1,
+      "cases_all_runs_agree": 4,
       "cases": 10
     }
   ],
@@ -71,8 +71,8 @@
     "original|clear": [
       {
         "run": 1,
-        "answer": null,
-        "status": "not_run"
+        "answer": "Florence",
+        "status": "ok"
       },
       {
         "run": 2,
@@ -88,8 +88,8 @@
     "original|close": [
       {
         "run": 1,
-        "answer": null,
-        "status": "not_run"
+        "answer": "Millbrae",
+        "status": "ok"
       },
       {
         "run": 2,
@@ -132,8 +132,8 @@
       },
       {
         "run": 3,
-        "answer": null,
-        "status": "not_run"
+        "answer": "Florence",
+        "status": "ok"
       }
     ]
   },
@@ -150,7 +150,7 @@
     "VTF-010": "Ionia"
   },
   "status_counts": {
-    "ok": 84,
+    "ok": 106,
     "api_error": 1
   },
   "run": {},
@@ -159,8 +159,8 @@
     {
       "left": "2022",
       "level": "clear",
-      "scored": 22,
-      "correct": 22,
+      "scored": 25,
+      "correct": 25,
       "accuracy_pct": 100.0,
       "wrong": 0,
       "wrong_matching_reversed": 0
@@ -168,8 +168,8 @@
     {
       "left": "2022",
       "level": "close",
-      "scored": 22,
-      "correct": 22,
+      "scored": 28,
+      "correct": 28,
       "accuracy_pct": 100.0,
       "wrong": 0,
       "wrong_matching_reversed": 0
@@ -177,20 +177,20 @@
     {
       "left": "2023",
       "level": "clear",
-      "scored": 21,
-      "correct": 7,
-      "accuracy_pct": 33.33,
-      "wrong": 14,
-      "wrong_matching_reversed": 12
+      "scored": 28,
+      "correct": 9,
+      "accuracy_pct": 32.14,
+      "wrong": 19,
+      "wrong_matching_reversed": 16
     },
     {
       "left": "2023",
       "level": "close",
-      "scored": 19,
+      "scored": 25,
       "correct": 0,
       "accuracy_pct": 0.0,
-      "wrong": 19,
-      "wrong_matching_reversed": 13
+      "wrong": 25,
+      "wrong_matching_reversed": 18
     }
   ]
 }
