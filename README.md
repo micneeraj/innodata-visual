@@ -2,6 +2,8 @@
 
 A Visual Task Factory that shows vision AI reads bar position, not the legend.
 
+**Demo video:** https://youtu.be/vDTUlTPeT3I
+
 ## Colour gap and chart reading
 
 Innodata AI Hackathon 2026, Visual Task Factory track.
