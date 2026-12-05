@@ -41,8 +41,8 @@ VTF-010,extreme,2023,ok,Castle Pines,Ionia,True,False,wrong_answer,Castle Pines,
 VTF-010,very_close,2023,ok,Castle Pines,Ionia,True,False,wrong_answer,Castle Pines,True,STOP,1,200,"{""city"": ""Castle Pines""}"
 VTF-011,clear,2023,ok,Collegeville,Fort Myers Beach,True,False,wrong_answer,Collegeville,True,STOP,1,200,"{""city"": ""Collegeville""}"
 VTF-011,close,2023,ok,Collegeville,Fort Myers Beach,True,False,wrong_answer,Collegeville,True,STOP,1,200,"{""city"": ""Collegeville""}"
-VTF-011,extreme,2023,not_run,,Fort Myers Beach,False,,not_run,Collegeville,False,,0,,
-VTF-011,very_close,2023,not_run,,Fort Myers Beach,False,,not_run,Collegeville,False,,0,,
+VTF-011,extreme,2023,ok,Collegeville,Fort Myers Beach,True,False,wrong_answer,Collegeville,True,STOP,1,200,"{""city"": ""Collegeville""}"
+VTF-011,very_close,2023,ok,Collegeville,Fort Myers Beach,True,False,wrong_answer,Collegeville,True,STOP,1,200,"{""city"": ""Collegeville""}"
 VTF-012,clear,2023,ok,Tarpon Springs,Corcoran,True,False,wrong_answer,Fairhope,False,STOP,1,200,"{""city"": ""Tarpon Springs""}"
 VTF-012,close,2023,ok,Fairhope,Corcoran,True,False,wrong_answer,Fairhope,True,STOP,1,200,"{""city"": ""Fairhope""}"
 VTF-012,extreme,2023,ok,Fairhope,Corcoran,True,False,wrong_answer,Fairhope,True,STOP,1,200,"{""city"": ""Fairhope""}"
@@ -54,12 +54,12 @@ VTF-013,very_close,2022,ok,Twentynine Palms,Twentynine Palms,True,True,match,Syr
 VTF-014,clear,2022,ok,Calipatria,Calipatria,True,True,match,Strasburg,False,STOP,2,200,"{""city"": ""Calipatria""}"
 VTF-014,close,2022,ok,Calipatria,Calipatria,True,True,match,Strasburg,False,STOP,1,200,"{""city"": ""Calipatria""}"
 VTF-014,extreme,2022,ok,Calipatria,Calipatria,True,True,match,Strasburg,False,STOP,1,200,"{""city"": ""Calipatria""}"
-VTF-014,very_close,2022,not_run,,Calipatria,False,,not_run,Strasburg,False,,0,,
+VTF-014,very_close,2022,ok,Calipatria,Calipatria,True,True,match,Strasburg,False,STOP,1,200,"{""city"": ""Calipatria""}"
 VTF-015,clear,2023,ok,Leawood,Twentynine Palms,True,False,wrong_answer,Midlothian,False,STOP,1,200,"{""city"": ""Leawood""}"
-VTF-015,close,2023,not_run,,Twentynine Palms,False,,not_run,Midlothian,False,,0,,
+VTF-015,close,2023,ok,Midlothian,Twentynine Palms,True,False,wrong_answer,Midlothian,True,STOP,1,200,"{""city"": ""Midlothian""}"
 VTF-015,extreme,2023,ok,Midlothian,Twentynine Palms,True,False,wrong_answer,Midlothian,True,STOP,1,200,"{""city"": ""Midlothian""}"
 VTF-015,very_close,2023,ok,Midlothian,Twentynine Palms,True,False,wrong_answer,Midlothian,True,STOP,1,200,"{""city"": ""Midlothian""}"
-VTF-016,clear,2022,not_run,,Bee Cave,False,,not_run,Burlington,False,,0,,
+VTF-016,clear,2022,ok,Bee Cave,Bee Cave,True,True,match,Burlington,False,STOP,1,200,"{""city"": ""Bee Cave""}"
 VTF-016,close,2022,ok,Bee Cave,Bee Cave,True,True,match,Burlington,False,STOP,1,200,"{""city"": ""Bee Cave""}"
 VTF-016,extreme,2022,ok,Bee Cave,Bee Cave,True,True,match,Burlington,False,STOP,2,200,"{""city"": ""Bee Cave""}"
 VTF-016,very_close,2022,ok,Bee Cave,Bee Cave,True,True,match,Burlington,False,STOP,1,200,"{""city"": ""Bee Cave""}"
@@ -73,14 +73,14 @@ VTF-018,extreme,2022,ok,Corcoran,Corcoran,True,True,match,Fate,False,STOP,1,200,
 VTF-018,very_close,2022,ok,Corcoran,Corcoran,True,True,match,Fate,False,STOP,1,200,"{""city"": ""Corcoran""}"
 VTF-019,clear,2022,ok,Wetumpka,Wetumpka,True,True,match,Lyman,False,STOP,1,200,"{""city"": ""Wetumpka""}"
 VTF-019,close,2022,ok,Wetumpka,Wetumpka,True,True,match,Lyman,False,STOP,1,200,"{""city"": ""Wetumpka""}"
-VTF-019,extreme,2022,not_run,,Wetumpka,False,,not_run,Lyman,False,,0,,
+VTF-019,extreme,2022,ok,Wetumpka,Wetumpka,True,True,match,Lyman,False,STOP,1,200,"{""city"": ""Wetumpka""}"
 VTF-019,very_close,2022,ok,Wetumpka,Wetumpka,True,True,match,Lyman,False,STOP,1,200,"{""city"": ""Wetumpka""}"
-VTF-020,clear,2022,not_run,,McRae-Helena,False,,not_run,Carver,False,,0,,
+VTF-020,clear,2022,ok,McRae-Helena,McRae-Helena,True,True,match,Carver,False,STOP,1,200,"{""city"": ""McRae-Helena""}"
 VTF-020,close,2022,ok,McRae-Helena,McRae-Helena,True,True,match,Carver,False,STOP,1,200,"{""city"": ""McRae-Helena""}"
 VTF-020,extreme,2022,ok,McRae-Helena,McRae-Helena,True,True,match,Carver,False,STOP,1,200,"{""city"": ""McRae-Helena""}"
 VTF-020,very_close,2022,ok,McRae-Helena,McRae-Helena,True,True,match,Carver,False,STOP,1,200,"{""city"": ""McRae-Helena""}"
 VTF-021,clear,2022,ok,McRae-Helena,McRae-Helena,True,True,match,Brighton,False,STOP,1,200,"{""city"": ""McRae-Helena""}"
-VTF-021,close,2022,not_run,,McRae-Helena,False,,not_run,Brighton,False,,0,,
+VTF-021,close,2022,ok,McRae-Helena,McRae-Helena,True,True,match,Brighton,False,STOP,1,200,"{""city"": ""McRae-Helena""}"
 VTF-021,extreme,2022,ok,McRae-Helena,McRae-Helena,True,True,match,Brighton,False,STOP,1,200,"{""city"": ""McRae-Helena""}"
 VTF-021,very_close,2022,ok,McRae-Helena,McRae-Helena,True,True,match,Brighton,False,STOP,1,200,"{""city"": ""McRae-Helena""}"
 VTF-022,clear,2023,ok,Dickson,California,True,False,wrong_answer,Dickson,True,STOP,1,200,"{""city"": ""Dickson""}"
@@ -100,21 +100,21 @@ VTF-025,close,2023,ok,Newberry,Bee Cave,True,False,wrong_answer,Newberry,True,ST
 VTF-025,extreme,2023,ok,Newberry,Bee Cave,True,False,wrong_answer,Newberry,True,STOP,1,200,"{""city"": ""Newberry""}"
 VTF-025,very_close,2023,ok,Newberry,Bee Cave,True,False,wrong_answer,Newberry,True,STOP,1,200,"{""city"": ""Newberry""}"
 VTF-026,clear,2023,ok,Coldwater,Ionia,True,False,wrong_answer,Coldwater,True,STOP,2,200,"{""city"": ""Coldwater""}"
-VTF-026,close,2023,not_run,,Ionia,False,,not_run,Coldwater,False,,0,,
+VTF-026,close,2023,ok,Coldwater,Ionia,True,False,wrong_answer,Coldwater,True,STOP,1,200,"{""city"": ""Coldwater""}"
 VTF-026,extreme,2023,ok,Coldwater,Ionia,True,False,wrong_answer,Coldwater,True,STOP,1,200,"{""city"": ""Coldwater""}"
 VTF-026,very_close,2023,ok,Coldwater,Ionia,True,False,wrong_answer,Coldwater,True,STOP,1,200,"{""city"": ""Coldwater""}"
 VTF-027,clear,2023,ok,Florence,Florence,True,True,match,Woodstock,False,STOP,1,200,"{""city"": ""Florence""}"
 VTF-027,close,2023,ok,Summit,Florence,True,False,wrong_answer,Woodstock,False,STOP,1,200,"{""city"": ""Summit""}"
 VTF-027,extreme,2023,ok,Summit,Florence,True,False,wrong_answer,Woodstock,False,STOP,1,200,"{""city"": ""Summit""}"
 VTF-027,very_close,2023,ok,Summit,Florence,True,False,wrong_answer,Woodstock,False,STOP,1,200,"{""city"": ""Summit""}"
-VTF-028,clear,2022,not_run,,Susanville,False,,not_run,Covington,False,,0,,
+VTF-028,clear,2022,ok,Susanville,Susanville,True,True,match,Covington,False,STOP,1,200,"{""city"": ""Susanville""}"
 VTF-028,close,2022,ok,Susanville,Susanville,True,True,match,Covington,False,STOP,1,200,"{""city"": ""Susanville""}"
 VTF-028,extreme,2022,ok,Susanville,Susanville,True,True,match,Covington,False,STOP,1,200,"{""city"": ""Susanville""}"
 VTF-028,very_close,2022,ok,Susanville,Susanville,True,True,match,Covington,False,STOP,1,200,"{""city"": ""Susanville""}"
 VTF-029,clear,2022,ok,Wynne,Wynne,True,True,match,Mills River,False,STOP,1,200,"{""city"": ""Wynne""}"
-VTF-029,close,2022,not_run,,Wynne,False,,not_run,Mills River,False,,0,,
+VTF-029,close,2022,ok,Wynne,Wynne,True,True,match,Mills River,False,STOP,1,200,"{""city"": ""Wynne""}"
 VTF-029,extreme,2022,ok,Wynne,Wynne,True,True,match,Mills River,False,STOP,1,200,"{""city"": ""Wynne""}"
-VTF-029,very_close,2022,not_run,,Wynne,False,,not_run,Mills River,False,,0,,
+VTF-029,very_close,2022,ok,Wynne,Wynne,True,True,match,Mills River,False,STOP,1,200,"{""city"": ""Wynne""}"
 VTF-030,clear,2022,ok,Susanville,Susanville,True,True,match,Smithfield,False,STOP,1,200,"{""city"": ""Susanville""}"
 VTF-030,close,2022,ok,Susanville,Susanville,True,True,match,Smithfield,False,STOP,1,200,"{""city"": ""Susanville""}"
 VTF-030,extreme,2022,ok,Susanville,Susanville,True,True,match,Smithfield,False,STOP,1,200,"{""city"": ""Susanville""}"
@@ -135,42 +135,42 @@ VTF-034,clear,2022,ok,California,California,True,True,match,Lilburn,False,STOP,1
 VTF-034,close,2022,ok,California,California,True,True,match,Lilburn,False,STOP,1,200,"{""city"": ""California""}"
 VTF-034,extreme,2022,ok,California,California,True,True,match,Lilburn,False,STOP,1,200,"{""city"": ""California""}"
 VTF-034,very_close,2022,ok,California,California,True,True,match,Lilburn,False,STOP,1,200,"{""city"": ""California""}"
-VTF-035,clear,2023,not_run,,Twentynine Palms,False,,not_run,Fulshear,False,,0,,
+VTF-035,clear,2023,ok,Twentynine Palms,Twentynine Palms,True,True,match,Fulshear,False,STOP,1,200,"{""city"": ""Twentynine Palms""}"
 VTF-035,close,2023,ok,Fulshear,Twentynine Palms,True,False,wrong_answer,Fulshear,True,STOP,1,200,"{""city"": ""Fulshear""}"
 VTF-035,extreme,2023,ok,Fulshear,Twentynine Palms,True,False,wrong_answer,Fulshear,True,STOP,1,200,"{""city"": ""Fulshear""}"
 VTF-035,very_close,2023,ok,Fulshear,Twentynine Palms,True,False,wrong_answer,Fulshear,True,STOP,1,200,"{""city"": ""Fulshear""}"
 VTF-036,clear,2023,ok,Marble Falls,Calipatria,True,False,wrong_answer,Marble Falls,True,STOP,1,200,"{""city"": ""Marble Falls""}"
-VTF-036,close,2023,not_run,,Calipatria,False,,not_run,Marble Falls,False,,0,,
+VTF-036,close,2023,ok,Marble Falls,Calipatria,True,False,wrong_answer,Marble Falls,True,STOP,1,200,"{""city"": ""Marble Falls""}"
 VTF-036,extreme,2023,ok,Marble Falls,Calipatria,True,False,wrong_answer,Marble Falls,True,STOP,1,200,"{""city"": ""Marble Falls""}"
 VTF-036,very_close,2023,ok,Marble Falls,Calipatria,True,False,wrong_answer,Marble Falls,True,STOP,1,200,"{""city"": ""Marble Falls""}"
-VTF-037,clear,2023,api_error,,Albion,False,,api_error,Pitman,False,,3,429,
+VTF-037,clear,2023,ok,Albion,Albion,True,True,match,Pitman,False,STOP,1,200,"{""city"": ""Albion""}"
 VTF-037,close,2023,ok,Pitman,Albion,True,False,wrong_answer,Pitman,True,STOP,1,200,"{""city"": ""Pitman""}"
 VTF-037,extreme,2023,ok,Pitman,Albion,True,False,wrong_answer,Pitman,True,STOP,1,200,"{""city"": ""Pitman""}"
 VTF-037,very_close,2023,ok,Pitman,Albion,True,False,wrong_answer,Pitman,True,STOP,1,200,"{""city"": ""Pitman""}"
 VTF-038,clear,2023,ok,Franklin,Mount Pleasant,True,False,wrong_answer,Franklin,True,STOP,1,200,"{""city"": ""Franklin""}"
 VTF-038,close,2023,ok,Franklin,Mount Pleasant,True,False,wrong_answer,Franklin,True,STOP,1,200,"{""city"": ""Franklin""}"
-VTF-038,extreme,2023,not_run,,Mount Pleasant,False,,not_run,Franklin,False,,0,,
+VTF-038,extreme,2023,ok,Franklin,Mount Pleasant,True,False,wrong_answer,Franklin,True,STOP,1,200,"{""city"": ""Franklin""}"
 VTF-038,very_close,2023,ok,Franklin,Mount Pleasant,True,False,wrong_answer,Franklin,True,STOP,1,200,"{""city"": ""Franklin""}"
 VTF-039,clear,2023,ok,Newnan,Sierra Vista,True,False,wrong_answer,Cookeville,False,STOP,1,200,"{""city"": ""Newnan""}"
 VTF-039,close,2023,ok,Hickory,Sierra Vista,True,False,wrong_answer,Cookeville,False,STOP,1,200,"{""city"": ""Hickory""}"
-VTF-039,extreme,2023,not_run,,Sierra Vista,False,,not_run,Cookeville,False,,0,,
+VTF-039,extreme,2023,ok,Hickory,Sierra Vista,True,False,wrong_answer,Cookeville,False,STOP,1,200,"{""city"": ""Hickory""}"
 VTF-039,very_close,2023,ok,Hickory,Sierra Vista,True,False,wrong_answer,Cookeville,False,STOP,1,200,"{""city"": ""Hickory""}"
 VTF-040,clear,2022,ok,Ionia,Ionia,True,True,match,Brunswick,False,STOP,1,200,"{""city"": ""Ionia""}"
-VTF-040,close,2022,not_run,,Ionia,False,,not_run,Brunswick,False,,0,,
+VTF-040,close,2022,ok,Ionia,Ionia,True,True,match,Brunswick,False,STOP,1,200,"{""city"": ""Ionia""}"
 VTF-040,extreme,2022,ok,Ionia,Ionia,True,True,match,Brunswick,False,STOP,1,200,"{""city"": ""Ionia""}"
 VTF-040,very_close,2022,ok,Ionia,Ionia,True,True,match,Brunswick,False,STOP,1,200,"{""city"": ""Ionia""}"
 VTF-041,clear,2022,ok,Ionia,Ionia,True,True,match,Smithfield,False,STOP,1,200,"{""city"": ""Ionia""}"
 VTF-041,close,2022,ok,Ionia,Ionia,True,True,match,Smithfield,False,STOP,1,200,"{""city"": ""Ionia""}"
 VTF-041,extreme,2022,ok,Ionia,Ionia,True,True,match,Smithfield,False,STOP,1,200,"{""city"": ""Ionia""}"
-VTF-041,very_close,2022,not_run,,Ionia,False,,not_run,Smithfield,False,,0,,
+VTF-041,very_close,2022,ok,Ionia,Ionia,True,True,match,Smithfield,False,STOP,1,200,"{""city"": ""Ionia""}"
 VTF-042,clear,2023,ok,Cameron,McRae-Helena,True,False,wrong_answer,Cameron,True,STOP,1,200,"{""city"": ""Cameron""}"
 VTF-042,close,2023,ok,Cameron,McRae-Helena,True,False,wrong_answer,Cameron,True,STOP,1,200,"{""city"": ""Cameron""}"
 VTF-042,extreme,2023,ok,Cameron,McRae-Helena,True,False,wrong_answer,Cameron,True,STOP,1,200,"{""city"": ""Cameron""}"
 VTF-042,very_close,2023,ok,Cameron,McRae-Helena,True,False,wrong_answer,Cameron,True,STOP,1,200,"{""city"": ""Cameron""}"
-VTF-043,clear,2023,not_run,,Albion,False,,not_run,Farmington,False,,0,,
+VTF-043,clear,2023,ok,Farmington,Albion,True,False,wrong_answer,Farmington,True,STOP,1,200,"{""city"": ""Farmington""}"
 VTF-043,close,2023,ok,Farmington,Albion,True,False,wrong_answer,Farmington,True,STOP,1,200,"{""city"": ""Farmington""}"
 VTF-043,extreme,2023,ok,Farmington,Albion,True,False,wrong_answer,Farmington,True,STOP,2,200,"{""city"": ""Farmington""}"
-VTF-043,very_close,2023,not_run,,Albion,False,,not_run,Farmington,False,,0,,
+VTF-043,very_close,2023,ok,Farmington,Albion,True,False,wrong_answer,Farmington,True,STOP,1,200,"{""city"": ""Farmington""}"
 VTF-044,clear,2023,ok,Susanville,Susanville,True,True,match,St. Augustine,False,STOP,1,200,"{""city"": ""Susanville""}"
 VTF-044,close,2023,ok,St. Augustine,Susanville,True,False,wrong_answer,St. Augustine,True,STOP,1,200,"{""city"": ""St. Augustine""}"
 VTF-044,extreme,2023,ok,St. Augustine,Susanville,True,False,wrong_answer,St. Augustine,True,STOP,1,200,"{""city"": ""St. Augustine""}"
@@ -181,7 +181,7 @@ VTF-045,extreme,2023,ok,Liberty Hill,Cameron,True,False,wrong_answer,Liberty Hil
 VTF-045,very_close,2023,ok,Liberty Hill,Cameron,True,False,wrong_answer,Liberty Hill,True,STOP,1,200,"{""city"": ""Liberty Hill""}"
 VTF-046,clear,2022,ok,Tehachapi,Tehachapi,True,True,match,Fernandina Beach,False,STOP,1,200,"{""city"": ""Tehachapi""}"
 VTF-046,close,2022,ok,Tehachapi,Tehachapi,True,True,match,Fernandina Beach,False,STOP,1,200,"{""city"": ""Tehachapi""}"
-VTF-046,extreme,2022,not_run,,Tehachapi,False,,not_run,Fernandina Beach,False,,0,,
+VTF-046,extreme,2022,ok,Tehachapi,Tehachapi,True,True,match,Fernandina Beach,False,STOP,1,200,"{""city"": ""Tehachapi""}"
 VTF-046,very_close,2022,ok,Tehachapi,Tehachapi,True,True,match,Fernandina Beach,False,STOP,1,200,"{""city"": ""Tehachapi""}"
 VTF-047,clear,2023,ok,Cornelia,Tallulah,True,False,wrong_answer,Cornelia,True,STOP,1,200,"{""city"": ""Cornelia""}"
 VTF-047,close,2023,ok,Cornelia,Tallulah,True,False,wrong_answer,Cornelia,True,STOP,2,200,"{""city"": ""Cornelia""}"
@@ -189,7 +189,7 @@ VTF-047,extreme,2023,ok,Cornelia,Tallulah,True,False,wrong_answer,Cornelia,True,
 VTF-047,very_close,2023,ok,Cornelia,Tallulah,True,False,wrong_answer,Cornelia,True,STOP,1,200,"{""city"": ""Cornelia""}"
 VTF-048,clear,2023,ok,Dunn,St. Joseph,True,False,wrong_answer,Georgetown,False,STOP,1,200,"{""city"": ""Dunn""}"
 VTF-048,close,2023,ok,Georgetown,St. Joseph,True,False,wrong_answer,Georgetown,True,STOP,1,200,"{""city"": ""Georgetown""}"
-VTF-048,extreme,2023,not_run,,St. Joseph,False,,not_run,Georgetown,False,,0,,
+VTF-048,extreme,2023,ok,Georgetown,St. Joseph,True,False,wrong_answer,Georgetown,True,STOP,1,200,"{""city"": ""Georgetown""}"
 VTF-048,very_close,2023,ok,Georgetown,St. Joseph,True,False,wrong_answer,Georgetown,True,STOP,1,200,"{""city"": ""Georgetown""}"
 VTF-049,clear,2022,ok,Tehachapi,Tehachapi,True,True,match,Tremonton,False,STOP,1,200,"{""city"": ""Tehachapi""}"
 VTF-049,close,2022,ok,Tehachapi,Tehachapi,True,True,match,Tremonton,False,STOP,1,200,"{""city"": ""Tehachapi""}"
@@ -203,14 +203,14 @@ VTF-051,clear,2022,ok,St. Joseph,St. Joseph,True,True,match,Prairie Grove,False,
 VTF-051,close,2022,ok,St. Joseph,St. Joseph,True,True,match,Prairie Grove,False,STOP,1,200,"{""city"": ""St. Joseph""}"
 VTF-051,extreme,2022,ok,St. Joseph,St. Joseph,True,True,match,Prairie Grove,False,STOP,1,200,"{""city"": ""St. Joseph""}"
 VTF-051,very_close,2022,ok,St. Joseph,St. Joseph,True,True,match,Prairie Grove,False,STOP,2,200,"{""city"": ""St. Joseph""}"
-VTF-052,clear,2022,not_run,,Midway,False,,not_run,Fort Wright,False,,0,,
+VTF-052,clear,2022,ok,Midway,Midway,True,True,match,Fort Wright,False,STOP,1,200,"{""city"": ""Midway""}"
 VTF-052,close,2022,ok,Midway,Midway,True,True,match,Fort Wright,False,STOP,1,200,"{""city"": ""Midway""}"
 VTF-052,extreme,2022,ok,Midway,Midway,True,True,match,Fort Wright,False,STOP,1,200,"{""city"": ""Midway""}"
 VTF-052,very_close,2022,ok,Midway,Midway,True,True,match,Fort Wright,False,STOP,1,200,"{""city"": ""Midway""}"
 VTF-053,clear,2022,ok,Mount Pleasant,Mount Pleasant,True,True,match,Brownfield,False,STOP,1,200,"{""city"": ""Mount Pleasant""}"
 VTF-053,close,2022,ok,Mount Pleasant,Mount Pleasant,True,True,match,Brownfield,False,STOP,1,200,"{""city"": ""Mount Pleasant""}"
 VTF-053,extreme,2022,ok,Mount Pleasant,Mount Pleasant,True,True,match,Brownfield,False,STOP,1,200,"{""city"": ""Mount Pleasant""}"
-VTF-053,very_close,2022,not_run,,Mount Pleasant,False,,not_run,Brownfield,False,,0,,
+VTF-053,very_close,2022,ok,Mount Pleasant,Mount Pleasant,True,True,match,Brownfield,False,STOP,1,200,"{""city"": ""Mount Pleasant""}"
 VTF-054,clear,2022,ok,McRae-Helena,McRae-Helena,True,True,match,Van Alstyne,False,STOP,1,200,"{""city"": ""McRae-Helena""}"
 VTF-054,close,2022,ok,McRae-Helena,McRae-Helena,True,True,match,Van Alstyne,False,STOP,1,200,"{""city"": ""McRae-Helena""}"
 VTF-054,extreme,2022,ok,McRae-Helena,McRae-Helena,True,True,match,Van Alstyne,False,STOP,1,200,"{""city"": ""McRae-Helena""}"
@@ -220,9 +220,9 @@ VTF-055,close,2022,ok,Moberly,Moberly,True,True,match,Forest Hill,False,STOP,1,2
 VTF-055,extreme,2022,ok,Moberly,Moberly,True,True,match,Forest Hill,False,STOP,1,200,"{""city"": ""Moberly""}"
 VTF-055,very_close,2022,ok,Moberly,Moberly,True,True,match,Forest Hill,False,STOP,1,200,"{""city"": ""Moberly""}"
 VTF-056,clear,2023,ok,Waterford,McRae-Helena,True,False,wrong_answer,Waterford,True,STOP,1,200,"{""city"": ""Waterford""}"
-VTF-056,close,2023,not_run,,McRae-Helena,False,,not_run,Waterford,False,,0,,
+VTF-056,close,2023,ok,Waterford,McRae-Helena,True,False,wrong_answer,Waterford,True,STOP,1,200,"{""city"": ""Waterford""}"
 VTF-056,extreme,2023,ok,Waterford,McRae-Helena,True,False,wrong_answer,Waterford,True,STOP,1,200,"{""city"": ""Waterford""}"
-VTF-056,very_close,2023,not_run,,McRae-Helena,False,,not_run,Waterford,False,,0,,
+VTF-056,very_close,2023,ok,Waterford,McRae-Helena,True,False,wrong_answer,Waterford,True,STOP,1,200,"{""city"": ""Waterford""}"
 VTF-057,clear,2022,ok,Twentynine Palms,Twentynine Palms,True,True,match,Athens,False,STOP,1,200,"{""city"": ""Twentynine Palms""}"
 VTF-057,close,2022,ok,Twentynine Palms,Twentynine Palms,True,True,match,Athens,False,STOP,1,200,"{""city"": ""Twentynine Palms""}"
 VTF-057,extreme,2022,ok,Twentynine Palms,Twentynine Palms,True,True,match,Athens,False,STOP,1,200,"{""city"": ""Twentynine Palms""}"
@@ -230,12 +230,12 @@ VTF-057,very_close,2022,ok,Twentynine Palms,Twentynine Palms,True,True,match,Ath
 VTF-058,clear,2022,ok,Tallulah,Tallulah,True,True,match,Peculiar,False,STOP,1,200,"{""city"": ""Tallulah""}"
 VTF-058,close,2022,ok,Tallulah,Tallulah,True,True,match,Peculiar,False,STOP,1,200,"{""city"": ""Tallulah""}"
 VTF-058,extreme,2022,ok,Tallulah,Tallulah,True,True,match,Peculiar,False,STOP,1,200,"{""city"": ""Tallulah""}"
-VTF-058,very_close,2022,not_run,,Tallulah,False,,not_run,Peculiar,False,,0,,
-VTF-059,clear,2022,not_run,,Corcoran,False,,not_run,St. John,False,,0,,
+VTF-058,very_close,2022,ok,Tallulah,Tallulah,True,True,match,Peculiar,False,STOP,1,200,"{""city"": ""Tallulah""}"
+VTF-059,clear,2022,ok,Corcoran,Corcoran,True,True,match,St. John,False,STOP,1,200,"{""city"": ""Corcoran""}"
 VTF-059,close,2022,ok,Corcoran,Corcoran,True,True,match,St. John,False,STOP,1,200,"{""city"": ""Corcoran""}"
 VTF-059,extreme,2022,ok,Corcoran,Corcoran,True,True,match,St. John,False,STOP,1,200,"{""city"": ""Corcoran""}"
-VTF-059,very_close,2022,not_run,,Corcoran,False,,not_run,St. John,False,,0,,
+VTF-059,very_close,2022,ok,Corcoran,Corcoran,True,True,match,St. John,False,STOP,1,200,"{""city"": ""Corcoran""}"
 VTF-060,clear,2023,ok,Cameron,Cameron,True,True,match,Brownfield,False,STOP,1,200,"{""city"": ""Cameron""}"
-VTF-060,close,2023,not_run,,Cameron,False,,not_run,Brownfield,False,,0,,
+VTF-060,close,2023,ok,Brownfield,Cameron,True,False,wrong_answer,Brownfield,True,STOP,1,200,"{""city"": ""Brownfield""}"
 VTF-060,extreme,2023,ok,Brownfield,Cameron,True,False,wrong_answer,Brownfield,True,STOP,1,200,"{""city"": ""Brownfield""}"
 VTF-060,very_close,2023,ok,Brownfield,Cameron,True,False,wrong_answer,Brownfield,True,STOP,1,200,"{""city"": ""Brownfield""}"

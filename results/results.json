@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-05T04:31:24+00:00",
+  "generated_utc": "2026-12-05T04:35:17+00:00",
   "run": {
     "mode": "replay",
     "provider": "gemini",
@@ -10,7 +10,7 @@
     "max_retries": 2,
     "seed": 20261204,
     "cases": 60,
-    "generated_utc": "2026-12-05T04:31:24+00:00"
+    "generated_utc": "2026-12-05T04:35:17+00:00"
   },
   "dataset": {
     "name": "US Census Bureau, Vintage 2023 city and town population totals (sub-est2023.csv)",
@@ -83,179 +83,162 @@
   "cases_total": 60,
   "level_summary": {
     "clear": {
-      "scored": 52,
-      "correct": 36,
-      "accuracy_pct": 69.23,
+      "scored": 60,
+      "correct": 43,
+      "accuracy_pct": 71.67,
       "status_counts": {
-        "ok": 52,
-        "not_run": 7,
-        "api_error": 1
+        "ok": 60
       }
     },
     "close": {
-      "scored": 52,
-      "correct": 32,
-      "accuracy_pct": 61.54,
+      "scored": 60,
+      "correct": 35,
+      "accuracy_pct": 58.33,
       "status_counts": {
-        "ok": 52,
-        "not_run": 8
+        "ok": 60
       }
     },
     "very_close": {
-      "scored": 51,
-      "correct": 29,
-      "accuracy_pct": 56.86,
+      "scored": 60,
+      "correct": 35,
+      "accuracy_pct": 58.33,
       "status_counts": {
-        "ok": 51,
-        "not_run": 9
+        "ok": 60
       }
     },
     "extreme": {
-      "scored": 54,
-      "correct": 33,
-      "accuracy_pct": 61.11,
+      "scored": 60,
+      "correct": 35,
+      "accuracy_pct": 58.33,
       "status_counts": {
-        "ok": 54,
-        "not_run": 6
+        "ok": 60
       }
     }
   },
   "comparisons": {
     "close": {
-      "matched_n": 44,
-      "exclusions": {
-        "close: not_run": 8,
-        "clear: not_run": 7,
-        "clear: api_error": 1
-      },
-      "clear_correct": 32,
-      "variant_correct": 27,
-      "clear_accuracy_pct": 72.73,
-      "variant_accuracy_pct": 61.36,
-      "net_change_pp": -11.36,
-      "correct_to_incorrect": 5,
+      "matched_n": 60,
+      "exclusions": {},
+      "clear_correct": 43,
+      "variant_correct": 35,
+      "clear_accuracy_pct": 71.67,
+      "variant_accuracy_pct": 58.33,
+      "net_change_pp": -13.33,
+      "correct_to_incorrect": 8,
       "incorrect_to_correct": 0,
-      "both_correct": 27,
-      "both_incorrect": 12,
-      "correct_to_incorrect_rate_pct": 15.62,
-      "mcnemar_exact_p": 0.0625,
+      "both_correct": 35,
+      "both_incorrect": 17,
+      "correct_to_incorrect_rate_pct": 18.6,
+      "mcnemar_exact_p": 0.0078,
       "reconciles": true
     },
     "very_close": {
-      "matched_n": 45,
-      "exclusions": {
-        "very_close: not_run": 9,
-        "clear: not_run": 7,
-        "clear: api_error": 1
-      },
-      "clear_correct": 31,
-      "variant_correct": 25,
-      "clear_accuracy_pct": 68.89,
-      "variant_accuracy_pct": 55.56,
+      "matched_n": 60,
+      "exclusions": {},
+      "clear_correct": 43,
+      "variant_correct": 35,
+      "clear_accuracy_pct": 71.67,
+      "variant_accuracy_pct": 58.33,
       "net_change_pp": -13.33,
-      "correct_to_incorrect": 6,
+      "correct_to_incorrect": 8,
       "incorrect_to_correct": 0,
-      "both_correct": 25,
-      "both_incorrect": 14,
-      "correct_to_incorrect_rate_pct": 19.35,
-      "mcnemar_exact_p": 0.0312,
+      "both_correct": 35,
+      "both_incorrect": 17,
+      "correct_to_incorrect_rate_pct": 18.6,
+      "mcnemar_exact_p": 0.0078,
       "reconciles": true
     },
     "extreme": {
-      "matched_n": 46,
-      "exclusions": {
-        "extreme: not_run": 6,
-        "clear: not_run": 7,
-        "clear: api_error": 1
-      },
-      "clear_correct": 34,
-      "variant_correct": 28,
-      "clear_accuracy_pct": 73.91,
-      "variant_accuracy_pct": 60.87,
-      "net_change_pp": -13.04,
-      "correct_to_incorrect": 6,
+      "matched_n": 60,
+      "exclusions": {},
+      "clear_correct": 43,
+      "variant_correct": 35,
+      "clear_accuracy_pct": 71.67,
+      "variant_accuracy_pct": 58.33,
+      "net_change_pp": -13.33,
+      "correct_to_incorrect": 8,
       "incorrect_to_correct": 0,
-      "both_correct": 28,
-      "both_incorrect": 12,
-      "correct_to_incorrect_rate_pct": 17.65,
-      "mcnemar_exact_p": 0.0312,
+      "both_correct": 35,
+      "both_incorrect": 17,
+      "correct_to_incorrect_rate_pct": 18.6,
+      "mcnemar_exact_p": 0.0078,
       "reconciles": true
     }
   },
   "order_breakdown": {
     "clear": {
       "2022": {
-        "cases": 21,
-        "scored": 21,
-        "correct": 21,
+        "cases": 35,
+        "scored": 35,
+        "correct": 35,
         "accuracy_pct": 100.0,
         "wrong": 0,
         "wrong_matching_reversed": 0
       },
       "2023": {
-        "cases": 13,
-        "scored": 13,
-        "correct": 5,
-        "accuracy_pct": 38.46,
-        "wrong": 8,
-        "wrong_matching_reversed": 6
+        "cases": 25,
+        "scored": 25,
+        "correct": 8,
+        "accuracy_pct": 32.0,
+        "wrong": 17,
+        "wrong_matching_reversed": 12
       }
     },
     "close": {
       "2022": {
-        "cases": 21,
-        "scored": 21,
-        "correct": 21,
+        "cases": 35,
+        "scored": 35,
+        "correct": 35,
         "accuracy_pct": 100.0,
         "wrong": 0,
         "wrong_matching_reversed": 0
       },
       "2023": {
-        "cases": 13,
-        "scored": 13,
+        "cases": 25,
+        "scored": 25,
         "correct": 0,
         "accuracy_pct": 0.0,
-        "wrong": 13,
-        "wrong_matching_reversed": 11
+        "wrong": 25,
+        "wrong_matching_reversed": 22
       }
     },
     "very_close": {
       "2022": {
-        "cases": 21,
-        "scored": 21,
-        "correct": 21,
+        "cases": 35,
+        "scored": 35,
+        "correct": 35,
         "accuracy_pct": 100.0,
         "wrong": 0,
         "wrong_matching_reversed": 0
       },
       "2023": {
-        "cases": 13,
-        "scored": 13,
+        "cases": 25,
+        "scored": 25,
         "correct": 0,
         "accuracy_pct": 0.0,
-        "wrong": 13,
-        "wrong_matching_reversed": 12
+        "wrong": 25,
+        "wrong_matching_reversed": 23
       }
     },
     "extreme": {
       "2022": {
-        "cases": 21,
-        "scored": 21,
-        "correct": 21,
+        "cases": 35,
+        "scored": 35,
+        "correct": 35,
         "accuracy_pct": 100.0,
         "wrong": 0,
         "wrong_matching_reversed": 0
       },
       "2023": {
-        "cases": 13,
-        "scored": 13,
+        "cases": 25,
+        "scored": 25,
         "correct": 0,
         "accuracy_pct": 0.0,
-        "wrong": 13,
-        "wrong_matching_reversed": 12
+        "wrong": 25,
+        "wrong_matching_reversed": 23
       }
     }
   },
-  "complete_cases": 34,
-  "run_is_partial": true
+  "complete_cases": 60,
+  "run_is_partial": false
 }

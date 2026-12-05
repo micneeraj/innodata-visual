@@ -1,0 +1,40 @@
+Rendering 240 chart images ...
+Generated 60 cases from 2691 candidate groups. Exclusions: {'answer_change_below_resolution': 2370, 'no_decline_in_group': 170, 'answer_gap_below_resolution': 29, 'tie_in_changes': 58, 'duplicate_display_name': 4}
+Key from GEMINI_API_KEY (environment). Requests to send: 31 (recorded: 209)
+[1/31] VTF-035 clear      -> ok          'Twentynine Palms'
+[2/31] VTF-041 very_close -> ok          'Ionia'
+[3/31] VTF-021 close      -> ok          'McRae-Helena'
+[4/31] VTF-026 close      -> ok          'Coldwater'
+[5/31] VTF-036 close      -> ok          'Marble Falls'
+[6/31] VTF-016 clear      -> ok          'Bee Cave'
+[7/31] VTF-048 extreme    -> ok          'Georgetown'
+[8/31] VTF-059 very_close -> ok          'Corcoran'
+[9/31] VTF-043 clear      -> ok          'Farmington'
+[10/31] VTF-056 very_close -> ok          'Waterford'
+[11/31] VTF-037 clear      -> ok          'Albion'
+[12/31] VTF-028 clear      -> ok          'Susanville'
+[13/31] VTF-011 extreme    -> ok          'Collegeville'
+[14/31] VTF-046 extreme    -> ok          'Tehachapi'
+[15/31] VTF-043 very_close -> ok          'Farmington'
+[16/31] VTF-059 clear      -> ok          'Corcoran'
+[17/31] VTF-029 close      -> ok          'Wynne'
+[18/31] VTF-060 close      -> ok          'Brownfield'
+[19/31] VTF-058 very_close -> ok          'Tallulah'
+[20/31] VTF-056 close      -> ok          'Waterford'
+[21/31] VTF-040 close      -> ok          'Ionia'
+[22/31] VTF-039 extreme    -> ok          'Hickory'
+[23/31] VTF-015 close      -> ok          'Midlothian'
+[24/31] VTF-019 extreme    -> ok          'Wetumpka'
+[25/31] VTF-053 very_close -> ok          'Mount Pleasant'
+[26/31] VTF-020 clear      -> ok          'McRae-Helena'
+[27/31] VTF-014 very_close -> ok          'Calipatria'
+[28/31] VTF-029 very_close -> ok          'Wynne'
+[29/31] VTF-011 very_close -> ok          'Collegeville'
+[30/31] VTF-038 extreme    -> ok          'Franklin'
+[31/31] VTF-052 clear      -> ok          'Midway'
+Running automated checks ...
+18 of 18 automated checks passed; run 2026-12-05T04:35:17+00:00
+Done.
+Close vs Clear: n=60 clear=71.67% variant=58.33% net=-13.33pp c2i=8 i2c=0
+Very close vs Clear: n=60 clear=71.67% variant=58.33% net=-13.33pp c2i=8 i2c=0
+Extreme vs Clear: n=60 clear=71.67% variant=58.33% net=-13.33pp c2i=8 i2c=0
