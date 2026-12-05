@@ -109,6 +109,24 @@ def comparison(cases, grades, variant):
     }
 
 
+VERIFIED_VALUES = {"verified", "pass", "yes"}
+
+
+def read_manual_marks(path):
+    """Existing manual_check and manual_notes per case, so a rebuild never resets human verification."""
+    if not path.exists():
+        return {}
+    with open(path, newline="", encoding="utf-8") as f:
+        return {r["case_id"]: (r.get("manual_check", "pending") or "pending", r.get("manual_notes", ""))
+                for r in csv.DictReader(f)}
+
+
+def manual_verification(cases, pilot_ids, marks):
+    pilot = [c["case_id"] for c in cases if c["case_id"] in pilot_ids]
+    verified = sum(1 for cid in pilot if marks.get(cid, ("pending", ""))[0].strip().lower() in VERIFIED_VALUES)
+    return {"pilot_cases": len(pilot), "verified": verified, "pending": len(pilot) - verified}
+
+
 def reversed_answer(case):
     """Answer if the two years were swapped. Swapping 2022 and 2023 negates every change, so the largest
     decline after the swap is the city with the most positive original change (2023 minus 2022). If no
@@ -175,7 +193,10 @@ def build_results(cases, grades, palette, dataset, run_info):
     levels = level_summary(cases, grades)
     for c in comps.values():
         assert c["reconciles"], "transition counts do not reconcile with net change"
+    marks = read_manual_marks(config.RESULTS_DIR / "review_sheet.csv")
+    pilot_ids = {c["case_id"] for c in cases[:config.PILOT_CASES]}
     return {
+        "manual_verification": manual_verification(cases, pilot_ids, marks),
         "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "run": run_info,
         "dataset": dataset,
@@ -195,7 +216,10 @@ def write_results(results, path):
 
 
 def write_results_md(results, path):
-    lines = ["# Results", ""]
+    mv = results["manual_verification"]
+    lines = ["# Results", "",
+             f"**Manual verification (pilot):** {mv['verified']} of {mv['pilot_cases']} cases verified; "
+             f"{mv['pending']} pending.", ""]
     if results["run_is_partial"]:
         lines += [f"**PARTIAL RUN:** {results['complete_cases']} of {results['cases_total']} cases have a final "
                   "answer at every level. All figures below cover only the answers recorded so far.", ""]
@@ -253,18 +277,20 @@ def write_review_sheet(cases, grades, palette, pilot_ids, csv_path, html_path):
             + [f"{l}_{f}" for l in levels for f in ("raw_answer", "status", "grade")]
             + ["manual_check", "manual_notes"])
     rel = lambda level, cid: f"../tasks/images/{cid}_{level}.png"  # noqa: E731
+    marks = read_manual_marks(csv_path)
     grade_txt = lambda r: ("correct" if r["correct"] else "incorrect") if r["scored"] else f"unscored ({r['reason']})"  # noqa: E731
     rows = []
     for case in cases:
         cid = case["case_id"]
         g = {lvl: grades[(cid, lvl)] for lvl in levels}
+        mark, notes = marks.get(cid, ("pending", ""))
         row = {
             "case_id": cid, "pilot": "yes" if cid in pilot_ids else "no",
             "question": case["question"], "expected_answer": case["expected_answer"],
             "series_left_bar": case["series_left"],
             "cities_2022": "; ".join(f"{c['name']}={c['p2022']}" for c in case["cities"]),
             "cities_2023": "; ".join(f"{c['name']}={c['p2023']}" for c in case["cities"]),
-            "manual_check": "pending", "manual_notes": "",
+            "manual_check": mark, "manual_notes": notes,
         }
         for lvl in levels:
             row[f"{lvl}_image"] = rel(lvl, cid)
@@ -439,7 +465,9 @@ def build_dashboard(cases, grades, results, validation, out_dir):
         ds_rows=ds["rows_read"],
         ds_places=ds["place_rows_usable"],
         check_rows=check_rows or "<li>Not run yet.</li>",
-        check_summary=html.escape(checks.get("summary", "not run")),
+        check_summary=html.escape(checks.get("summary", "not run") + f"; manual verification (pilot): "
+                                  f"{results['manual_verification']['verified']} of "
+                                  f"{results['manual_verification']['pilot_cases']} cases"),
         chart_data=chart_data,
         generated=html.escape(results["generated_utc"]),
         clear_de=f"{palette['clear']['measured_delta_e']:.1f}",

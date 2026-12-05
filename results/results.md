@@ -1,5 +1,7 @@
 # Results
 
+**Manual verification (pilot):** 0 of 10 cases verified; 10 pending.
+
 Cases: 60  |  Model: `gemini-3.1-flash-lite`  |  Temperature: 0
 
 ## Per level

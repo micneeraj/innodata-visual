@@ -1,5 +1,10 @@
 {
-  "generated_utc": "2026-12-05T04:43:15+00:00",
+  "manual_verification": {
+    "pilot_cases": 10,
+    "verified": 0,
+    "pending": 10
+  },
+  "generated_utc": "2026-12-05T04:49:40+00:00",
   "run": {
     "mode": "replay",
     "provider": "gemini",
@@ -10,7 +15,7 @@
     "max_retries": 2,
     "seed": 20261204,
     "cases": 60,
-    "generated_utc": "2026-12-05T04:43:15+00:00"
+    "generated_utc": "2026-12-05T04:49:40+00:00"
   },
   "dataset": {
     "name": "US Census Bureau, Vintage 2023 city and town population totals (sub-est2023.csv)",
