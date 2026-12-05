@@ -1,4 +1,8 @@
-# Visual Task Factory: colour gap and chart reading
+# Legend Blindness
+
+A Visual Task Factory that shows vision AI reads bar position, not the legend.
+
+## Colour gap and chart reading
 
 Innodata AI Hackathon 2026, Visual Task Factory track.
 

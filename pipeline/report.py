@@ -329,7 +329,7 @@ def write_review_sheet(cases, grades, palette, pilot_ids, csv_path, html_path):
             f'<tr><th>Grade</th>{grade_cells}</tr></table></section>')
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Review sheet | Visual Task Factory</title>
+<title>Legend Blindness · Manual review sheet</title>
 <style>
 :root{{--bg:#f5f6fa;--panel:#fff;--ink:#121826;--muted:#5b6578;--line:#e4e8f0;--brand:#16397a;--ok:#17683f;--ok-bg:#e3f4eb;--warn:#8a5a00;--warn-bg:#fff3dc}}
 @media (prefers-color-scheme: dark){{:root:not([data-theme="light"]){{--bg:#0a0f1d;--panel:#131b2e;--ink:#e8edf7;--muted:#97a3b8;--line:#243050;--brand:#9dbfff;--ok:#6fe0a6;--ok-bg:#133227;--warn:#ffc978;--warn-bg:#3a2e14}}}}
@@ -355,7 +355,7 @@ tr:first-child th{{border-top:none;font-size:12px;text-transform:uppercase;lette
 </style></head><body>
 <header class="top"><div class="wrap">
 <p class="eyebrow">Visual Task Factory &middot; Manual review</p>
-<h1>Review sheet</h1>
+<h1>Legend Blindness &middot; Manual review sheet</h1>
 <p class="lead">Source values, expected answers, all colour versions, raw model answers and grader decisions. Each case shows its current manual check mark.</p>
 </div></header>
 <main class="wrap">

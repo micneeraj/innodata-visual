@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Colour Gap and Chart Reading | Visual Task Factory</title>
+<title>Legend Blindness</title>
 <meta name="description" content="How reducing the colour difference between two chart series changes a vision model's accuracy.">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
@@ -109,7 +109,8 @@ a{color:var(--accent)}
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow">Innodata AI Hackathon 2026 &middot; Visual Task Factory</p>
-    <h1>Does a smaller colour gap make a vision model misread a chart?</h1>
+    <h1>Legend Blindness</h1>
+    <p class="lead subtitle">Vision AI reads bar position, not the legend. Same chart, same question: swap which year sits on the left, and Gemini's answer flips from right to wrong.</p>
     <p class="lead">Which city had the largest decline from 2022 to 2023? Same data, same question, same layout. Only the colour of the 2023 bars changes, and each level is measured in CIEDE2000.</p>
     <div class="strip">
       <span>60 paired cases</span>
@@ -207,10 +208,10 @@ a{color:var(--accent)}
     </div>
     <div class="card">
       <h2>Validation</h2>
-      <p class="sub">20 of 20 automated checks passed; run 2026-12-05T06:04:58+00:00; manual verification (pilot): 10 of 10 cases</p>
+      <p class="sub">20 of 20 automated checks passed; run 2026-12-05T06:17:35+00:00; manual verification (pilot): 10 of 10 cases</p>
       <ul class="plain" style="list-style:none;padding-left:0"><li><span class='badge ok'>PASS</span> Left-bar split equals a fresh recount from grades.csv over complete cases; reversed matches never exceed wrong answers.</li><li><span class='badge ok'>PASS</span> The years-reversed answer is the city with the largest change; it differs from the expected answer.</li><li><span class='badge ok'>PASS</span> CIEDE2000 agrees with the published Sharma et al. (2005) test pair 1 (dE = 2.0425).</li><li><span class='badge ok'>PASS</span> Close and very-close palettes reach their target dE; both series keep 3:1 contrast on white.</li><li><span class='badge ok'>PASS</span> For every case: values match the Census file, the answer is the most negative change, it is unique,</li><li><span class='badge ok'>PASS</span> The Census snapshot opens and contains every field the pipeline uses.</li><li><span class='badge ok'>PASS</span> Each case is a different group of cities, and display names are unique inside each case.</li><li><span class='badge ok'>PASS</span> Transient HTTP errors are retried twice with backoff, then recorded as api_error.</li><li><span class='badge ok'>PASS</span> &#x27;New York city&#x27;, &#x27;NYC&#x27;, &#x27;St. Louis&#x27; and &#x27;Saint Louis&#x27; are graded as the same place.</li><li><span class='badge ok'>PASS</span> Correct, wrong, refusal and unparseable are scored; API failures are excluded.</li><li><span class='badge ok'>PASS</span> Safety blocks are refusals; empty, truncated or non-JSON text is unparseable; valid JSON is ok.</li><li><span class='badge ok'>PASS</span> Transition counts in results.json equal a fresh count from grades.csv.</li><li><span class='badge ok'>PASS</span> Net change equals (incorrect-to-correct minus correct-to-incorrect) / matched n, and the</li><li><span class='badge ok'>PASS</span> Re-rendering a case gives pixel-identical output.</li><li><span class='badge ok'>PASS</span> Clear, close and very-close images have identical size, and every differing pixel sits on a blend between</li><li><span class='badge ok'>PASS</span> Every colour version of a case shares one left-bar series; only the 2023 colour differs.</li><li><span class='badge ok'>PASS</span> Each case&#x27;s left-bar series is recomputed from the seed and both orders occur.</li><li><span class='badge ok'>PASS</span> `run_pipeline.py --replay --no-tests` completes and rewrites the outputs from recorded responses.</li><li><span class='badge ok'>PASS</span> For each order and colour level, scored + api_error + not_run equals the planned 30 requests.</li><li><span class='badge ok'>PASS</span> Original and swapped images of each pilot case differ only at bar pixels, at both colour levels.</li></ul>
       <p class="note">Dataset: 81374 rows read, 4781 usable place rows. Snapshot SHA-256 <code>493161c5f342e587b10fcbfbfca6768f8b828c80ff9ac2283ef16225ccd653e9</code>. Fields used: SUMLEV, STATE, PLACE, NAME, STNAME, FUNCSTAT, POPESTIMATE2022, POPESTIMATE2023.</p>
-      <p class="note">Generated 2026-12-05T06:06:59+00:00.</p>
+      <p class="note">Generated 2026-12-05T06:19:14+00:00.</p>
     </div>
   </section>
 </main>

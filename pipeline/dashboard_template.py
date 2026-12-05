@@ -5,7 +5,7 @@ DASHBOARD_TEMPLATE = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Colour Gap and Chart Reading | Visual Task Factory</title>
+<title>Legend Blindness</title>
 <meta name="description" content="How reducing the colour difference between two chart series changes a vision model's accuracy.">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
@@ -111,7 +111,8 @@ a{color:var(--accent)}
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow">Innodata AI Hackathon 2026 &middot; Visual Task Factory</p>
-    <h1>Does a smaller colour gap make a vision model misread a chart?</h1>
+    <h1>Legend Blindness</h1>
+    <p class="lead subtitle">Vision AI reads bar position, not the legend. Same chart, same question: swap which year sits on the left, and Gemini's answer flips from right to wrong.</p>
     <p class="lead">@@QUESTION@@ Same data, same question, same layout. Only the colour of the 2023 bars changes, and each level is measured in CIEDE2000.</p>
     <div class="strip">
       <span>@@CASES@@ paired cases</span>
