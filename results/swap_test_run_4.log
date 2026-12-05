@@ -1,0 +1,18 @@
+structure check: pass
+Key from GEMINI_API_KEY (.env file). Requests to send: 14 of 120.
+[1/14] VTF-004 swapped  close  run3 -> ok          'None'
+[2/14] VTF-010 swapped  clear  run1 -> ok          'Ionia'
+[3/14] VTF-006 swapped  close  run3 -> ok          'Willow Park'
+[4/14] VTF-009 swapped  close  run2 -> ok          'Summit'
+[5/14] VTF-006 swapped  clear  run2 -> ok          'Willow Park'
+[6/14] VTF-002 original clear  run1 -> ok          'Mount Pleasant'
+[7/14] VTF-002 swapped  close  run2 -> ok          'Mascotte'
+[8/14] VTF-009 original clear  run3 -> ok          'Tallulah'
+[9/14] VTF-003 original clear  run3 -> ok          'Moberly'
+[10/14] VTF-001 swapped  close  run2 -> ok          'St. Joseph'
+[11/14] VTF-004 swapped  close  run1 -> ok          'None'
+[12/14] VTF-001 original clear  run2 -> ok          'Bulverde'
+[13/14] VTF-006 original clear  run3 -> ok          'Fort Myers Beach'
+[14/14] VTF-008 swapped  close  run1 -> ok          'Crescent'
+stopped at request: None; requests remaining: 0 of 120
+summary written: C:\Users\neeraj\Desktop\innodata-visual\results\swap_test\summary.json

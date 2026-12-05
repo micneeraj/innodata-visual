@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-05T05:46:37+00:00",
+  "generated_utc": "2026-12-05T05:52:57+00:00",
   "design": "order-swap-test-v1",
   "model": "gemini-3.1-flash-lite",
   "temperature": 0,
@@ -10,15 +10,15 @@
       "order": "original",
       "level": "clear",
       "requests": 30,
-      "scored": 25,
-      "correct": 20,
+      "scored": 30,
+      "correct": 24,
       "accuracy_pct": 80.0,
-      "wrong": 5,
-      "wrong_matching_reversed": 5,
+      "wrong": 6,
+      "wrong_matching_reversed": 6,
       "api_errors": 0,
-      "not_run": 5,
+      "not_run": 0,
       "pairwise_agreement_pct": 100.0,
-      "cases_all_runs_agree": 5,
+      "cases_all_runs_agree": 10,
       "cases": 10
     },
     {
@@ -40,30 +40,30 @@
       "order": "swapped",
       "level": "clear",
       "requests": 30,
-      "scored": 28,
-      "correct": 14,
+      "scored": 30,
+      "correct": 15,
       "accuracy_pct": 50.0,
-      "wrong": 14,
-      "wrong_matching_reversed": 11,
+      "wrong": 15,
+      "wrong_matching_reversed": 12,
       "api_errors": 0,
-      "not_run": 2,
+      "not_run": 0,
       "pairwise_agreement_pct": 100.0,
-      "cases_all_runs_agree": 8,
+      "cases_all_runs_agree": 10,
       "cases": 10
     },
     {
       "order": "swapped",
       "level": "close",
       "requests": 30,
-      "scored": 23,
-      "correct": 10,
-      "accuracy_pct": 43.48,
-      "wrong": 13,
-      "wrong_matching_reversed": 9,
-      "api_errors": 1,
-      "not_run": 6,
+      "scored": 30,
+      "correct": 12,
+      "accuracy_pct": 40.0,
+      "wrong": 18,
+      "wrong_matching_reversed": 12,
+      "api_errors": 0,
+      "not_run": 0,
       "pairwise_agreement_pct": 100.0,
-      "cases_all_runs_agree": 4,
+      "cases_all_runs_agree": 10,
       "cases": 10
     }
   ],
@@ -150,8 +150,7 @@
     "VTF-010": "Ionia"
   },
   "status_counts": {
-    "ok": 106,
-    "api_error": 1
+    "ok": 120
   },
   "run": {},
   "structure_check": "pass",
@@ -159,8 +158,8 @@
     {
       "left": "2022",
       "level": "clear",
-      "scored": 25,
-      "correct": 25,
+      "scored": 30,
+      "correct": 30,
       "accuracy_pct": 100.0,
       "wrong": 0,
       "wrong_matching_reversed": 0
@@ -168,8 +167,8 @@
     {
       "left": "2022",
       "level": "close",
-      "scored": 28,
-      "correct": 28,
+      "scored": 30,
+      "correct": 30,
       "accuracy_pct": 100.0,
       "wrong": 0,
       "wrong_matching_reversed": 0
@@ -177,20 +176,20 @@
     {
       "left": "2023",
       "level": "clear",
-      "scored": 28,
+      "scored": 30,
       "correct": 9,
-      "accuracy_pct": 32.14,
-      "wrong": 19,
-      "wrong_matching_reversed": 16
+      "accuracy_pct": 30.0,
+      "wrong": 21,
+      "wrong_matching_reversed": 18
     },
     {
       "left": "2023",
       "level": "close",
-      "scored": 25,
+      "scored": 30,
       "correct": 0,
       "accuracy_pct": 0.0,
-      "wrong": 25,
-      "wrong_matching_reversed": 18
+      "wrong": 30,
+      "wrong_matching_reversed": 21
     }
   ]
 }
